@@ -27,9 +27,9 @@ EXPECT = HERE / "romfs" / "expect.tsv"
 ANSWERS = HERE / "romfs" / "answers.bin"
 PLATFORMS = ["console", "software", "opengl", "vulkan"]
 NAMES = ["pass", "fail", "noans", "guard", "shape", "time", "skip", "corr", "ub", "crash"]
-HEADER = """# PICA200 KATs expected statuses (expect.py, source/expect.c). Each line holds a test id, a platform and the statuses
-# separated by |, each a status with +corr when the canary after the test changes. A test without a line expects
-# ub (undefined behaviour), crash (crashes the emulator, on Azahar), noans (no answer, on Azahar) or pass.
+HEADER = """# test\tplatform\tstatuses
+#\t\tPICA200 KATs expected statuses (expect.py, source/expect.c), separated by |, each with +corr when the canary after the test changes
+#\t\tA test without a line expects ub (undefined behaviour), crash (crashes the emulator, on Azahar), noans (no answer, on Azahar) or pass
 """
 
 

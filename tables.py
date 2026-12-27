@@ -10,8 +10,9 @@
   inputs.tsv    the sets of inputs, a row per case: set, then the x y z w of each of the three inputs
   coverage.tsv  the registers the tests cover (coverage.py)
 
-Columns are separated by one tab, and lines that start with # are comments. A mistake in a table stops the build. The
-Makefile runs this, and the other scripts read the tables through it.
+Columns are separated by one tab. Lines that start with # are comments, with the text in the last column. Every line has
+the same columns, or GitHub does not show the file as a table. A mistake in a table stops the build. The Makefile runs
+this, and the other scripts read the tables through it.
 """
 import math
 import re
@@ -44,11 +45,12 @@ def fail(where, message):
 def rows(name, columns):
     """(where, fields) of every row of a table."""
     for n, line in enumerate((HERE / name).read_text().splitlines(), 1):
-        if not line or line.startswith("#"):
-            continue
         fields = line.split("\t")
-        if len(fields) != columns or not all(f and f == f.strip() for f in fields):
-            fail(f"{name}:{n}", f"{columns} columns separated by one tab are needed")
+        comment = line.startswith("#")
+        if len(fields) != columns or not (comment or all(f and f == f.strip() for f in fields)):
+            fail(f"{name}:{n}", f"{columns} columns separated by one tab are needed, also in comments")
+        if comment:
+            continue
         yield f"{name}:{n}", fields
 
 

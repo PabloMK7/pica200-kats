@@ -1,10 +1,10 @@
-# Tests whose target holds values. Columns are the test id, the set in inputs.tsv, the scale and offset that turn a value into
-# 16 bits, and the operands the test reads, t1 to t3 from temporary registers or i1 to i3 from the input ones (tables.py)
+# id	inputs	scale	offset	operands
+#				Tests whose target holds values. The inputs are a set of inputs.tsv, the scale and offset turn a value into 16 bits, and the operands the test reads are t1 to t3 from temporary registers or i1 to i3 from the input ones (tables.py)
 vs.encode.general	general	4096	32768	i1
 vs.encode.special	special	4096	32768	i1
 vs.op.add.general	general	4096	32768	t1 t2
 vs.op.add.special	special	4096	32768	t1 t2
-# Products and dot products of the general inputs stay within 64
+#				Products and dot products of the general inputs stay within 64
 vs.op.mul.general	general	512	32768	t1 t2
 vs.op.mul.special	special	4096	32768	t1 t2
 vs.op.dp3.general	general	512	32768	t1 t2

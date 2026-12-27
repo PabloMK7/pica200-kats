@@ -119,7 +119,7 @@ removed test. Create the file if it does not exist. The scripts read every run t
 
 ### The tables
 
-The tables have one tab between columns, and a line that starts with `#` is a comment. A mistake in `tests.tsv`, `values.tsv` or `inputs.tsv` stops the build and shows its line.
+The tables have one tab between columns, and a line that starts with `#` is a comment, with its text in the last column. Every line needs the same number of columns, because GitHub only shows such files as tables. A mistake in `tests.tsv`, `values.tsv` or `inputs.tsv` stops the build and shows its line.
 The build does not read `coverage.tsv`, which `coverage.py` checks.
 
 `tests.tsv` has a row per test:

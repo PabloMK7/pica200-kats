@@ -1,6 +1,6 @@
-# PICA200 KATs expected statuses (expect.py, source/expect.c). Each line holds a test id, a platform and the statuses
-# separated by |, each a status with +corr when the canary after the test changes. A test without a line expects
-# ub (undefined behaviour), crash (crashes the emulator, on Azahar), noans (no answer, on Azahar) or pass.
+# test	platform	statuses
+#		PICA200 KATs expected statuses (expect.py, source/expect.c), separated by |, each with +corr when the canary after the test changes
+#		A test without a line expects ub (undefined behaviour), crash (crashes the emulator, on Azahar), noans (no answer, on Azahar) or pass
 raster.viewport.wrap.below_1024_c32	console	time
 raster.viewport.wrap.band.c1020	console	time
 raster.viewport.wrap.band.hang_c24	console	time

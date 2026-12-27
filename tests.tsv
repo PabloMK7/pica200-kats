@@ -1,5 +1,5 @@
-# The tests, in the order of their registration. Columns are the id, the class, the tolerance as channel/pixels, the flags
-# and the description (tables.py). CONTRIBUTING.md says what each means and how to add a test
+# id	class	tolerance	flags	description
+#				The tests, in the order of their registration. CONTRIBUTING.md says what each column means and how to add a test
 base.prefill	spec	0/0	-	Target clear colour with nothing drawn
 base.flat	spec	0/0	-	Full target quad of one colour
 base.gradient	spec	2/0	-	Full target quad with a colour gradient
@@ -114,7 +114,7 @@ raster.depthmap.transform.offset_only	spec	2/0	-	Depth map offset of 0.25 with a
 raster.depthmap.transform.scale_only	spec	2/0	-	Depth map scale of -0.5 with an offset of 0
 raster.depthmap.transform.off	quirk	2/0	-	Depth map scale and offset with the depth map transform off
 raster.perspective	spec	2/0	-	Perspective correct colour interpolation
-# Azahar keeps the gradients, so the answers are the console's
+#				Azahar keeps the gradients, so the answers are the console's
 raster.flat.list	spec	2/0	-	Flat shading of a triangle list
 raster.flat.strip	spec	2/8	-	Flat shading of a triangle strip
 raster.flat.fan	spec	2/8	-	Flat shading of a triangle fan
@@ -151,7 +151,7 @@ raster.pixel_mask.mode1	spec	2/0	-	Pixel mask mode 1, even columns
 raster.pixel_mask.mode2	spec	2/0	-	Pixel mask mode 2, even columns and odd rows
 raster.pixel_mask.mode3	spec	2/0	-	Pixel mask mode 3, every pixel
 raster.pixel_mask.bit0	quirk	2/0	-	Bit 0 alone of the pixel mask register
-# Later draws lose their first two pixels until a reset (raster.flat.list, raster.flat.bit8)
+#				Later draws lose their first two pixels until a reset (raster.flat.list, raster.flat.bit8)
 raster.pixel_mask.mode2_lod_on	illdef	2/0	ub,reset_after	Pixel mask mode 2 with the texture LOD calculation on
 raster.earlydepth.func.disabled	spec	2/0	-	Early depth test disabled, quads far before to far after the reference
 raster.earlydepth.func.ge	spec	2/0	-	Early depth test greater or equal, quads far before to far after the reference
@@ -168,7 +168,7 @@ raster.earlydepth.draws.far_then_near	spec	2/0	-	Early depth test of a red far q
 raster.earlydepth.draws.clear_between	spec	2/0	-	Early depth cleared between a red near quad and a green far one
 raster.earlydepth.draws.ge_far_then_near	spec	2/0	-	Early depth test greater or equal, a red far quad, then a green near one
 raster.earlydepth.draws.ge_near_then_far	spec	2/0	-	Early depth test greater or equal, a red near quad, then a green far one
-# Its clear is lost, or not, by the speed of the CPU
+#				Its clear is lost, or not, by the speed of the CPU
 raster.earlydepth.draws.off_first	illdef	2/0	ub	Early depth test off for the red near quad, on for the green far one
 raster.earlydepth.draws.off_first_test1_kept	quirk	2/0	-	Early depth test off for the red near quad with only TEST2, on for the green far one
 raster.earlydepth.draws.off_first_reclear	spec	2/0	-	Early depth test off for the red near quad, on and cleared again for the green far one
@@ -201,8 +201,7 @@ raster.earlydepth.update.disabled_lower_right	spec	2/0	-	Early depth test disabl
 raster.earlydepth.update.disabled_upper_left	spec	2/0	-	Early depth test disabled, upper left triangle of the full quad last
 raster.earlydepth.update.disabled_up4	spec	2/0	-	Early depth test disabled, left, right and full quad moved 4 pixels up
 raster.earlydepth.update.disabled_right8	spec	2/0	-	Early depth test disabled, left, right and full quad moved 8 pixels right
-# up4 varies from run to run despite the early depth clear, after any draw or a GPU reset. right8 varies with targets in
-# FCRAM, base and c_lower_right on an Old 3DS
+#				up4 varies from run to run despite the early depth clear, after any draw or a GPU reset. right8 varies with targets in FCRAM, base and c_lower_right on an Old 3DS
 raster.earlydepth.update.base	illdef	2/0	ub	Early depth update, left quad, right quad, then full quad
 raster.earlydepth.update.a_c	illdef	2/0	-	Early depth update, left quad, then full quad
 raster.earlydepth.update.b_c	illdef	2/0	-	Early depth update, right quad, then full quad
@@ -231,10 +230,10 @@ raster.earlydepth.big.disabled_row0	spec	2/0	-	Early depth test disabled, near t
 raster.earlydepth.big.disabled_half_all	spec	2/0	-	Early depth test disabled, near left half, far full quad, then one quad per tile
 raster.earlydepth.big.col0_full	illdef	2/0	-	Early depth of a near left column, probed by one quad
 raster.earlydepth.big.col0_tiles	illdef	2/0	-	Early depth of a near left column, probed by one quad per tile
-# It varies with targets in FCRAM
+#				It varies with targets in FCRAM
 raster.earlydepth.big.half_right_tiles	illdef	2/0	ub	Early depth of a near left half and a far right half, probed by one quad per tile
 raster.earlydepth.big.block_full	illdef	2/0	-	Early depth of a near 2x2 tile block, probed by one quad
-# It gives one of two images on the console, also right after a GPU reset
+#				It gives one of two images on the console, also right after a GPU reset
 raster.earlydepth.big.block_tiles	illdef	2/0	ub	Early depth of a near 2x2 tile block, probed by one quad per tile
 raster.earlydepth.big.row0_full	illdef	2/0	-	Early depth of a near top row, probed by one quad
 raster.earlydepth.big.row0_tiles	illdef	2/0	-	Early depth of a near top row, probed by one quad per tile
@@ -250,7 +249,7 @@ raster.position_values.attribute.x.denorm_max	quirk	2/8	-	Largest float32 denorm
 raster.position_values.attribute.x.tiny	quirk	2/8	-	Value below the smallest normal f24 in position x from vertex data
 raster.position_values.attribute.x.huge	quirk	2/8	-	Huge finite value in position x from vertex data
 raster.position_values.attribute.x.over	quirk	2/8	-	Value past the largest f24 in position x from vertex data
-# A NaN in y or w hangs the GPU
+#				A NaN in y or w hangs the GPU
 raster.position_values.attribute.y.nan	illdef	2/8	-	NaN in position y from vertex data
 raster.position_values.attribute.y.nnan	illdef	2/8	-	Negative NaN in position y from vertex data
 raster.position_values.attribute.y.inf	quirk	2/8	-	Infinity in position y from vertex data
@@ -341,11 +340,11 @@ vinput.layout.count14	quirk	2/0	-	Attribute count 14, past the 12 that have a fo
 vinput.layout.count15	quirk	2/0	-	Attribute count 15, past the 12 that have a format, position and colour from a loader
 vinput.layout.count16	illdef	2/0	-	Attribute count 16, past the 12 that have a format, position and colour from a loader
 vinput.layout.stride0	illdef	2/0	-	Colour loader with stride 0
-# Garbled on the console, differently from run to run, also right after a GPU reset
+#				Garbled on the console, differently from run to run, also right after a GPU reset
 vinput.layout.twelve_loaders	spec	2/8	-	Twelve attributes from twelve loaders of strides 1 to 16
 vinput.layout.twelve_in_one	spec	2/8	-	Twelve attributes from one loader
 vinput.gap.u8.codes	spec	2/8	-	Stride gap filled with padding codes, byte colour
-# The f32 gap gives the same wrong vertices after any test, the two loader gap does not
+#				The f32 gap gives the same wrong vertices after any test, the two loader gap does not
 vinput.gap.f32.gap	quirk	2/8	-	Stride longer than the components, float colour
 vinput.gap.f32.codes	spec	2/8	-	Stride gap filled with padding codes, float colour
 vinput.gap.f32.sum	quirk	2/8	-	Stride of the components alone over data with gaps, float colour
@@ -358,9 +357,7 @@ vinput.index.u16_list	spec	2/8	-	Triangle list with 16-bit indices
 vinput.index.u16_strip	spec	2/8	-	Triangle strip with 16-bit indices
 vinput.index.u8_fan	spec	2/8	-	Triangle fan with 8-bit indices
 vinput.index.u16_high	spec	2/8	-	Triangle list with 16-bit indices above 255
-# Through indices a padding entry first reads memory the test does not write, left by earlier draws. Of the layouts that break the
-# rule of t_loader, padding first is right without indices, and two loaders with a wrong stride hang without indices but always
-# read the same wrong vertices through them
+#				Through indices a padding entry first reads memory the test does not write, left by earlier draws. Of the layouts that break the rule of t_loader, padding first is right without indices, and two loaders with a wrong stride hang without indices but always read the same wrong vertices through them
 vinput.loader.f4_b4.arrays	spec	2/8	-	Float4 position, byte4 colour, array list
 vinput.loader.f4_b4.u8_list	spec	2/8	-	Float4 position, byte4 colour, 8-bit index list
 vinput.loader.f4_b4.u16_list	spec	2/8	-	Float4 position, byte4 colour, 16-bit index list
@@ -430,7 +427,7 @@ vinput.loader.two.s3_b3.u16_strip	quirk	2/8	-	Short3 position, byte3 colour in t
 vinput.mix.list_list.gap0	spec	2/8	-	Draw of an array list right after an array list
 vinput.mix.list_ilist8.gap0	illdef	2/8	reset_after	Draw of an 8-bit index list right after an array list
 vinput.mix.list_ilist16.gap0	illdef	2/8	reset_after	Draw of a 16-bit index list right after an array list
-# What an array draw does to an indexed one after it depends on the draws before them
+#				What an array draw does to an indexed one after it depends on the draws before them
 vinput.mix.list_ilist16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 1 register write after an array list
 vinput.mix.list_ilist16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 2 register writes after an array list
 vinput.mix.list_ilist16.gap3	spec	2/8	-	Draw of a 16-bit index list 3 register writes after an array list
@@ -489,7 +486,7 @@ vinput.vertex_cache.rows	spec	2/8	-	Vertex cache hits, grid cells indexed row by
 vinput.vertex_cache.scattered	spec	2/8	-	Vertex cache replacement, grid cells indexed in a scattered order
 vinput.vertex_cache.size	spec	2/8	-	Vertex cache size, green where a vertex is still cached after 2 to 9 others
 vinput.vertex_cache.replacement	spec	2/8	-	Vertex cache replacement, green where a vertex used twice is cached after 2 to 5 others
-# The GPU reset puts back the cache size the test changed
+#				The GPU reset puts back the cache size the test changed
 vinput.vertex_cache.num_0	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 0
 vinput.vertex_cache.num_1	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 1
 vinput.vertex_cache.num_2	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 2
@@ -498,8 +495,7 @@ vinput.vertex_cache.num_8	quirk	2/8	reset_after	Vertex cache size with POST_VERT
 vinput.vertex_cache.num_8_low	quirk	2/8	reset_after	Vertex cache size with the low byte of POST_VERTEX_CACHE_NUM at 8
 vinput.immediate.list	spec	2/0	-	Triangle list in immediate mode
 vinput.immediate.strip	spec	2/0	-	Triangle strip in immediate mode
-# The descriptions of vs. name registers by kind, i1-i3 the inputs v1-v3, t1-t3 their copies r4-r6, t4 the r1 of vs.hazard, u the
-# float uniforms and o the result r0
+#				The descriptions of vs. name registers by kind, i1-i3 the inputs v1-v3, t1-t3 their copies r4-r6, t4 the r1 of vs.hazard, u the float uniforms and o the result r0
 vs.encode.general	spec	2/0	-	Move (MOV), i1, ordinary values
 vs.encode.special	spec	2/0	-	Move (MOV), i1, NaN, inf and extreme values
 vs.op.add.general	spec	2/0	-	Addition (ADD), t1 + t2, ordinary values
@@ -618,7 +614,7 @@ vs.flow.loop_256	spec	0/0	-	Loop (LOOP), 256 times { x += 0.25 }, longest loop
 vs.flow.entry_offset	spec	2/0	-	Program entry point after another program
 vs.outmap.gap	spec	2/0	-	Disabled output register between position and colour
 vs.outmap.split_color	spec	2/0	-	Colour split over two output registers
-# Unmapped semantics keep what an earlier draw left
+#				Unmapped semantics keep what an earlier draw left
 vs.outmap.unmapped_alpha	illdef	2/0	ub	Colour alpha mapped by no output
 vs.outmap.unmapped_color	illdef	2/0	ub	Colour mapped by no output
 vs.outmap.duplicate	quirk	2/0	-	Colour red mapped by two outputs
@@ -626,7 +622,7 @@ vs.outmap.o15	spec	2/0	-	Colour from output register o15
 vs.outmap.position_reversed	spec	2/0	-	Position components mapped in reverse order
 vs.outmap.semantic_0x11	quirk	2/0	-	Constant output mapped to the undefined semantic 0x11, after the colour
 vs.outmap.semantic_0x15	quirk	2/0	-	Constant output mapped to the undefined semantic 0x15, after the colour
-# Azahar asserts on the semantics from 0x18 on
+#				Azahar asserts on the semantics from 0x18 on
 vs.outmap.semantic_0x18	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x18, after the colour
 vs.outmap.semantic_0x19	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x19, after the colour
 vs.outmap.semantic_0x1a	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1A, after the colour
@@ -634,7 +630,7 @@ vs.outmap.semantic_0x1b	quirk	2/0	crash_emu	Constant output mapped to the undefi
 vs.outmap.semantic_0x1c	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1C, after the colour
 vs.outmap.semantic_0x1d	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1D, after the colour
 vs.outmap.semantic_0x1e	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1E, after the colour
-# Attributes with their clock off keep what an earlier draw left
+#				Attributes with their clock off keep what an earlier draw left
 vs.clock.color_off	illdef	2/0	ub	Colour attribute clock off
 vs.clock.texcoord0_off	illdef	2/0	ub	Texture coordinate 0 attribute clock off
 vs.output.first.o0_x	quirk	2/8	-	Position x written again after a full write
@@ -649,7 +645,7 @@ vs.output.split.o1	spec	2/8	-	Colour output written in two halves
 vs.output.split.o1_overlap	quirk	2/8	-	Colour output written in two parts that share green
 vs.output.split.o1_xy_twice	quirk	2/8	-	Colour red and green written twice before the other half
 vs.output.split.o1_then_x	quirk	2/8	-	Colour red written again after both halves
-# These two draw or hang depending on the draws before them
+#				These two draw or hang depending on the draws before them
 vs.output.hang.o1	illdef	2/8	ub	Whole colour output written twice
 vs.output.hang.o0	illdef	2/8	ub	Whole position output written twice
 vs.output.hang.o1_nops	quirk	2/8	-	Whole colour output written twice, 8 NOPs apart
@@ -663,14 +659,14 @@ vs.output.hang.two_draws_mov5	quirk	2/8	-	Whole colour output written twice, 5 M
 vs.output.unwritten.plain	spec	2/8	-	Reference with every output component written
 vs.output.unwritten.ifc_all	spec	2/8	-	Colour output written inside an IFC that every vertex takes
 vs.output.unwritten.ifc_else	spec	2/8	-	Colour output written in both branches of an IFC
-# An unmasked output's semantic keeps the last value an earlier draw wrote
+#				An unmasked output's semantic keeps the last value an earlier draw wrote
 vs.output.unwritten.unmasked	illdef	2/8	ub	Unwritten colour output outside the output mask
 vs.output.unwritten.w_unmapped	illdef	2/8	-	Unwritten colour alpha that no semantic maps
 vs.output.unwritten.never_o1	illdef	2/8	-	Colour output never written
 vs.output.unwritten.w_unwritten	illdef	2/8	-	Colour alpha never written
 vs.output.unwritten.y_unwritten	illdef	2/8	-	Colour green never written
 vs.stale.temp.never	illdef	2/8	ub	Vertex shader temporary left by an earlier draw
-# The same draw writes what this one and temp.chain read
+#				The same draw writes what this one and temp.chain read
 vs.stale.temp.once	quirk	2/8	-	Vertex shader temporary written by the first vertices only
 vs.stale.temp.chain	quirk	2/8	-	Vertex shader temporary left by an earlier vertex
 vs.stale.input.same_list	illdef	2/8	ub	Input register not loaded, left by an earlier draw
@@ -687,7 +683,7 @@ gs.loop.i0	spec	2/8	-	Geometry shader loop on integer uniform 0 that emits a tri
 gs.loop.i1	spec	2/8	-	Geometry shader loop on integer uniform 1 that emits a triangle in cells 1, 3 and 5 of 8
 gs.loop.i2	spec	2/8	-	Geometry shader loop on integer uniform 2 that emits a triangle in cells 0, 2, 4 and 6 of 8
 gs.loop.i3	spec	2/8	-	Geometry shader loop on integer uniform 3 that emits a triangle in cells 3 to 7 of 8
-# Azahar asserts on the undefined geometry stage and primitive modes
+#				Azahar asserts on the undefined geometry stage and primitive modes
 gs.mode.stage1	quirk	2/8	crash_emu	Undefined geometry stage mode 1 with a geometry shader set up
 gs.mode.primitive3	quirk	2/8	crash_emu	Undefined geometry shader primitive mode 3
 gs.mode.stage3	quirk	2/8	crash_emu	Undefined geometry stage mode 3 with a geometry shader set up
@@ -718,7 +714,7 @@ tex.format.unit0.l4	spec	0/0	-	L4 texture on unit 0
 tex.format.unit0.a4	spec	0/0	-	A4 texture on unit 0
 tex.format.unit0.etc1	spec	0/0	-	ETC1 texture on unit 0
 tex.format.unit0.etc1a4	spec	0/0	-	ETC1A4 texture on unit 0
-# Azahar's rasterizer cache asserts on the undefined formats
+#				Azahar's rasterizer cache asserts on the undefined formats
 tex.format.unit0.mode14	quirk	0/0	crash_emu	Undefined texture format 14 on unit 0, RGBA8 texture
 tex.format.unit0.mode15	quirk	0/0	crash_emu	Undefined texture format 15 on unit 0, RGBA8 texture
 tex.format.unit1.rgba8	spec	0/0	-	RGBA8 texture on unit 1
@@ -771,7 +767,7 @@ tex.unit.disabled.a8	quirk	0/0	-	A8 16x16 above, unit 0 disabled lower left, top
 tex.unit.disabled.l4	quirk	0/0	-	L4 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
 tex.unit.disabled.etc1	quirk	0/0	-	ETC1 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
 tex.unit.disabled.etc1a4	quirk	0/0	-	ETC1A4 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
-# One unit of rounding per stage
+#				One unit of rounding per stage
 tex.unit.all.rgba8	spec	3/0	-	RGBA8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
 tex.unit.all.rgb8	spec	3/0	-	RGB8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
 tex.unit.all.rgb5a1	spec	3/0	-	RGB5A1, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
@@ -786,15 +782,15 @@ tex.unit.all.l4	spec	3/0	-	L4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrore
 tex.unit.all.a4	spec	3/0	-	A4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
 tex.unit.all.etc1	spec	3/0	-	ETC1, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
 tex.unit.all.etc1a4	spec	3/0	-	ETC1A4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
-# The software renderer reads level 0 here
+#				The software renderer reads level 0 here
 tex.unit.params.1	spec	0/0	-	Unit 1 with a wrap, border and minimum level unlike unit 0
 tex.unit.params.2	spec	0/0	-	Unit 2 with a wrap, border and minimum level unlike unit 0
 tex.mix4.safe.l4_a4.aa	spec	2/0	-	4-bit textures together, L4 and A4 in VRAM bank A
 tex.mix4.safe.l4_rgba8.ab	spec	2/0	-	4-bit texture with a wider one, L4 and RGBA8 in different VRAM banks
-# Azahar's software renderer can crash with one texture in VRAM and the other in FCRAM
+#				Azahar's software renderer can crash with one texture in VRAM and the other in FCRAM
 tex.mix4.safe.l4_rgba8.af	spec	2/0	crash_emu	4-bit texture with a wider one, L4 in VRAM, RGBA8 in FCRAM
 tex.mix4.safe.l4_rgba8.ff	spec	2/0	-	4-bit texture with a wider one, L4 and RGBA8 in FCRAM
-# The corruption can carry over to later tests
+#				The corruption can carry over to later tests
 tex.mix4.corrupt.l4_rgba8.aa	illdef	2/0	reset_after	4-bit texture corruption, L4 and RGBA8 in VRAM bank A
 tex.mix4.corrupt.l4_rgba8.bb	illdef	2/0	reset_after	4-bit texture corruption, L4 and RGBA8 in VRAM bank B
 tex.mix4.corrupt.rgba8_l4.aa	illdef	2/0	ub,reset_after	4-bit texture corruption, RGBA8 and L4 in VRAM bank A
@@ -880,7 +876,7 @@ tex.wrap.wide_repeat	spec	0/0	-	Repeat of a 32x8 texture on t
 tex.wrap.tall_mirror	spec	0/0	-	Mirrored repeat of an 8x32 texture on s
 tex.border.rgba8	spec	1/0	-	RGBA8 texture inside a border colour
 tex.border.rgb8	spec	1/0	-	RGB8 texture inside a border colour
-# OpenGL rounds some RGB5A1 texels of this texture differently by 1
+#				OpenGL rounds some RGB5A1 texels of this texture differently by 1
 tex.border.rgb5a1	spec	1/0	-	RGB5A1 texture inside a border colour
 tex.border.rgb565	spec	1/0	-	RGB565 texture inside a border colour
 tex.border.rgba4	spec	1/0	-	RGBA4 texture inside a border colour
@@ -914,7 +910,7 @@ tex.mip_format.la4	spec	2/8	-	LA4 mipmap levels 1 and 2
 tex.mip_format.l4	spec	2/8	-	L4 mipmap levels 1 and 2
 tex.mip_format.etc1	spec	2/8	-	ETC1 mipmap levels 1 and 2
 tex.mip_format.etc1a4	spec	2/8	-	ETC1A4 mipmap levels 1 and 2
-# Azahar's software renderer reads outside the texture with a side of 0
+#				Azahar's software renderer reads outside the texture with a side of 0
 tex.size.w0	quirk	0/0	crash_emu	Unsupported texture size 0x16
 tex.size.h0	quirk	0/0	crash_emu	Unsupported texture size 16x0
 tex.size.w12	quirk	0/0	-	Unsupported texture size 12x16
@@ -943,11 +939,11 @@ tex.rtt.rgb5a1	spec	2/0	-	RGB5A1 render target sampled as a texture
 tex.rtt.rgb565	spec	2/0	-	RGB565 render target sampled as a texture
 tex.rtt.rgba4	spec	2/0	-	RGBA4 render target sampled as a texture
 tex.rtt.rgb565_as_la8	spec	0/0	-	RGB565 render target sampled as LA8
-# The depth differs by a few units between renderers
+#				The depth differs by a few units between renderers
 tex.rtt.d24s8_as_rgba8	spec	4/0	-	D24S8 depth buffer sampled as RGBA8
 tex.rtt.no_flush	illdef	2/0	-	Render target sampled without a framebuffer flush
 tex.rtt.stale_cache	illdef	2/0	-	Render target sampled with a stale texture cache
-# Dot products are within 3 (see ColorCombine), scales multiply the rounding, chains of stages add up
+#				Dot products are within 3 (see ColorCombine), scales multiply the rounding, chains of stages add up
 tev.func.replace	spec	0/0	-	Combiner replace operation
 tev.func.modulate	spec	2/0	-	Combiner modulate operation
 tev.func.add	spec	2/0	-	Combiner add operation
@@ -991,7 +987,7 @@ tev.operand.rgb_green	spec	0/0	-	Colour operand source green
 tev.operand.rgb_inv_green	spec	0/0	-	Colour operand one minus source green
 tev.operand.rgb_blue	spec	0/0	-	Colour operand source blue
 tev.operand.rgb_inv_blue	spec	0/0	-	Colour operand one minus source blue
-# Azahar's software renderer reaches UNREACHABLE on the undefined operands
+#				Azahar's software renderer reaches UNREACHABLE on the undefined operands
 tev.operand.rgb_0x06	quirk	0/0	crash_emu	Colour operand undefined value 0x06
 tev.operand.rgb_0x07	quirk	0/0	crash_emu	Colour operand undefined value 0x07
 tev.operand.rgb_0x0A	quirk	0/0	crash_emu	Colour operand undefined value 0x0A
@@ -1026,7 +1022,7 @@ tev.source.mode9	quirk	2/0	-	Undefined combiner source 9
 tev.source.mode10	quirk	2/0	-	Undefined combiner source 10
 tev.source.mode11	quirk	2/0	-	Undefined combiner source 11
 tev.source.mode12	quirk	2/0	-	Undefined combiner source 12
-# Texture 3 with procedural texture off reads a colour earlier draws leave, which changes with the tests run before
+#				Texture 3 with procedural texture off reads a colour earlier draws leave, which changes with the tests run before
 tev.source.tex3_disabled	illdef	0/0	ub	Texture 3 as the first stage source with procedural texture off
 tev.stage0_previous.slot1_third_tex1	quirk	0/0	-	Replace with previous in slot 1 of the first stage, texture 1 in slot 3
 tev.stage0_previous.slot2_third_tex1	quirk	0/0	-	Add with texture 0 in slot 1 and previous in slot 2 of the first stage, texture 1 in slot 3
@@ -1069,7 +1065,7 @@ tev.stage.2	spec	4/0	-	Stage 2 modulate of one minus previous and the constant's
 tev.stage.3	spec	4/0	-	Stage 3 modulate of one minus previous and the constant's red (green for alpha), scale 2
 tev.stage.4	spec	4/0	-	Stage 4 modulate of one minus previous and the constant's red (green for alpha), scale 2
 tev.stage.5	spec	4/0	-	Stage 5 modulate of one minus previous and the constant's red (green for alpha), scale 2
-# Lighting is float math on every path, colours within 2 and a few pixels near LUT entry boundaries more
+#				Lighting is float math on every path, colours within 2 and a few pixels near LUT entry boundaries more
 light.basic.directional	spec	2/4	-	One directional light, every LUT disabled
 light.basic.positional	spec	2/4	-	One positional light, every LUT disabled
 light.basic.one_sided_back	spec	2/4	-	One-sided light on a surface seen from behind
@@ -1242,7 +1238,7 @@ light.lut.disabled.uploaded_while_disabled	spec	2/4	-	Every LUT disabled and hol
 light.lut.disabled.each	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA at 0.5, disabled above, enabled below, RB RG RR together
 light.lut.table.mode2	quirk	2/4	-	Every LUT on and holding 1, after writing 0.25 to LUT table 2, unused with CONFIG0 bit 31 set
 light.lut.table.mode7	quirk	2/4	-	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 7
-# Azahar writes past its 24 tables from table 24 on
+#				Azahar writes past its 24 tables from table 24 on
 light.lut.table.mode24	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 24
 light.lut.table.mode25	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 25
 light.lut.table.mode26	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 26
@@ -1336,7 +1332,7 @@ light.shadow.alpha	spec	2/4	-	Shadow on the alpha
 light.shadow.light_excluded	spec	2/4	-	Shadow on the primary colour, light 0 set to ignore shadows
 light.shadow.tex1	spec	2/4	-	Shadow from texture 1
 light.shadow.tex2	spec	2/4	-	Shadow from texture 2
-# Azahar's Vulkan renderer reads past its texture units
+#				Azahar's Vulkan renderer reads past its texture units
 light.shadow.unit3	quirk	2/4	crash_emu	Shadow from the undefined texture selector 3
 light.shadow.alpha_light_excluded	spec	2/4	-	Shadow on the alpha, light 0 set to ignore shadows
 proctex.combiner.u	spec	2/8	-	Procedural texture combiner u
@@ -1381,7 +1377,7 @@ proctex.filter.nearest_mip_nearest	spec	2/8	-	Procedural texture filter nearest 
 proctex.filter.linear_mip_nearest	spec	2/8	-	Procedural texture filter linear with nearest mipmap
 proctex.filter.nearest_mip_linear	spec	2/8	-	Procedural texture filter nearest with linear mipmap
 proctex.filter.linear_mip_linear	spec	2/8	-	Procedural texture filter linear with linear mipmap
-# Azahar's Vulkan renderer generates an invalid shader for the undefined filters and for a filter with separate alpha
+#				Azahar's Vulkan renderer generates an invalid shader for the undefined filters and for a filter with separate alpha
 proctex.filter.mode6	quirk	2/8	crash_emu	Undefined procedural texture filter 6
 proctex.filter.mode7	quirk	2/8	crash_emu	Undefined procedural texture filter 7
 proctex.filter.alpha_nearest_mip_linear	spec	2/8	crash_emu	Procedural texture filter nearest with linear mipmap, with u as the alpha
@@ -1425,8 +1421,7 @@ fog.mode2	quirk	2/4	-	Undefined fog mode 2
 fog.mode3	quirk	2/4	-	Undefined fog mode 3
 fog.mode4	quirk	2/4	-	Undefined fog mode 4
 fog.mode6	quirk	2/4	-	Undefined fog mode 6
-# Densities are float16, a step of 1 in the interpolated red density is 8 units there. Depth densities near zero differ by more units,
-# since the fragment depth precision differs between renderers
+#				Densities are float16, a step of 1 in the interpolated red density is 8 units there. Depth densities near zero differ by more units, since the fragment depth precision differs between renderers
 gas.accumulate.never	spec	32/32	-	Gas accumulation with function never
 gas.accumulate.always	spec	32/32	-	Gas accumulation with function always
 gas.accumulate.greater	spec	32/32	-	Gas accumulation with function greater
@@ -1442,7 +1437,7 @@ gas.shade.negative_depth	quirk	2/4	-	Gas shading by negative depth densities
 gas.feedback.update	spec	2/4	-	Gas maximum density fed back to the shading
 gas.feedback.reset	spec	2/4	-	Gas maximum density reset between two accumulations
 gas.feedback.keep	spec	2/4	-	Gas maximum density kept over two accumulations
-# Which LUT writes are lost varies from run to run
+#				Which LUT writes are lost varies from run to run
 gas.feedback.no_flag_lut_immediate	illdef	2/4	ub	Gas without the GSP update flag, colour LUT written right after the accumulation
 gas.feedback.reset_outside	quirk	2/4	-	Gas maximum density reset between two accumulations, outside gas mode
 gas.feedback.no_flag_lut_delayed	spec	2/4	-	Gas without the GSP update flag, colour LUT written 32 writes after the accumulation
@@ -1591,15 +1586,15 @@ fb.rgba4.blend	spec	2/4	-	RGBA4 target, alpha blending
 fb.rgba4.blend_dst_alpha	spec	2/4	-	RGBA4 target, blending by the destination alpha
 fb.rgba4.xor	spec	0/0	-	RGBA4 target, XOR logic operation
 fb.rgba4.mask_rb	spec	2/4	-	RGBA4 target, writes to red and blue only
-# Azahar's software renderer reaches UNREACHABLE on the undefined colour formats
+#				Azahar's software renderer reaches UNREACHABLE on the undefined colour formats
 fb.color_format.mode5	quirk	0/0	crash_emu	Undefined colour buffer format 5 with 32-bit pixels, texture copy
 fb.color_format.mode6	quirk	0/0	crash_emu	Undefined colour buffer format 6 with 32-bit pixels, texture copy
 fb.color_format.mode7	quirk	0/0	crash_emu	Undefined colour buffer format 7 with 32-bit pixels, texture copy
-# Every renderer of Azahar asserts on it
+#				Every renderer of Azahar asserts on it
 fb.depth_format.mode1	illdef	2/4	crash_emu	Undefined depth buffer format 1, depth test less in front of and behind the buffer
 fb.pixel_size.rgba8_size0	quirk	0/0	-	RGBA8 colour buffer with the pixel size field 0
 fb.pixel_size.rgba8_size1	quirk	0/0	-	RGBA8 colour buffer with the pixel size field 1
-# The canary after a pixel size field of 3 is wrong on hardware until a reset
+#				The canary after a pixel size field of 3 is wrong on hardware until a reset
 fb.pixel_size.rgba8_size3	illdef	0/0	reset_after	RGBA8 colour buffer with the pixel size field 3
 fb.pixel_size.rgb565_size1	quirk	0/0	-	RGB565 colour buffer with the pixel size field 1
 fb.pixel_size.rgb565_size2	quirk	0/0	-	RGB565 colour buffer with the pixel size field 2
