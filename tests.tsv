@@ -1,0 +1,1633 @@
+# The tests, in the order of their registration. Columns are the id, the class, the tolerance as channel/pixels, the flags
+# and the description (tables.py). CONTRIBUTING.md says what each means and how to add a test
+base.prefill	spec	0/0	-	Target clear colour with nothing drawn
+base.flat	spec	0/0	-	Full target quad of one colour
+base.gradient	spec	2/0	-	Full target quad with a colour gradient
+raster.cull.none	spec	0/0	-	Culling off, counter-clockwise in green and clockwise in red
+raster.cull.front_ccw	spec	0/0	-	Culling of front faces, only the clockwise red ones are left
+raster.cull.back_ccw	spec	0/0	-	Culling of back faces, only the counter-clockwise green ones are left
+raster.cull.mode3	quirk	0/0	-	Undocumented culling mode 3
+raster.scissor.off	spec	2/0	-	Scissor rectangle set with the scissor disabled
+raster.scissor.outside	spec	2/0	-	Scissor keeping the pixels outside its rectangle
+raster.scissor.mode2	quirk	2/0	-	Undocumented scissor mode 2
+raster.scissor.inside	spec	2/0	-	Scissor keeping the pixels inside its rectangle
+raster.scissor.empty	quirk	0/0	-	Scissor whose end lies before its start
+raster.scissor.reversed_x	quirk	2/0	-	Scissor from x 23 to 8 and y 4 to 19
+raster.scissor.reversed_y	quirk	2/0	-	Scissor from x 8 to 23 and y 19 to 4
+raster.scissor.reversed_outside	quirk	2/0	-	Scissor keeping the pixels outside x 23 to 8 and y 19 to 4
+raster.viewport.offset	spec	2/0	-	16x16 viewport at (4, 8)
+raster.viewport.wide	spec	2/0	-	32x16 viewport at (0, 8)
+raster.viewport.tall	spec	2/0	-	8x32 viewport at (12, 0)
+raster.viewport.negative	spec	2/0	-	Viewport at the negative corner (-8, -12)
+raster.viewport.past_target	spec	2/0	-	Viewport that extends past the target
+raster.viewport.larger	spec	2/0	-	64x64 viewport over a 32x32 target
+raster.viewport.larger_scissor	spec	2/0	-	64x64 viewport with a scissor from 4 to 27
+raster.viewport.wrap.corner_x	quirk	2/0	-	Viewport wrap at 1024 with the corner at x 1016
+raster.viewport.wrap.corner_y	quirk	2/0	-	Viewport wrap at 1024 with the corner at y 1012
+raster.viewport.wrap.corner_both	quirk	2/0	-	64x64 viewport wrap at 1024 with the corner at (1000, 1000)
+raster.viewport.wrap.all_x	quirk	2/8	-	Triangle entirely past x 1024
+raster.viewport.wrap.all_y	quirk	2/8	-	Triangle entirely past y 1024
+raster.viewport.wrap.keep_x	quirk	2/8	-	Triangle across x 1024 that keeps its winding when wrapped
+raster.viewport.wrap.keep_x_rev	quirk	2/8	-	Clockwise triangle across x 1024 that keeps its winding when wrapped
+raster.viewport.wrap.keep_x_cull_front	quirk	2/8	-	Triangle across x 1024 that keeps its winding, front faces culled
+raster.viewport.wrap.keep_x_cull_back	quirk	2/8	-	Triangle across x 1024 that keeps its winding, back faces culled
+raster.viewport.wrap.flip_x	quirk	2/8	-	Triangle across x 1024 whose winding flips when wrapped
+raster.viewport.wrap.flip_x_cull_front	quirk	2/8	-	Triangle across x 1024 whose winding flips, front faces culled
+raster.viewport.wrap.flip_x_cull_back	quirk	2/8	-	Triangle across x 1024 whose winding flips, back faces culled
+raster.viewport.wrap.end_1024	quirk	2/8	-	Triangle that ends exactly at x 1024 of the viewport
+raster.viewport.wrap.cross_y	quirk	2/8	-	Triangle across y 1024
+raster.viewport.wrap.cross_y_tall	quirk	2/8	-	Tall triangle across y 1024, from y 10 to 1100
+raster.viewport.wrap.cross_y_corner12	quirk	2/8	-	Triangle across y 1024, viewport corner at y 12
+raster.viewport.wrap.cross_y_up4	quirk	2/8	-	Triangle across y 1024, moved 4 pixels up
+raster.viewport.wrap.cross_y_low_a	quirk	2/8	-	Triangle across y 1024 with vertex A at y 1008
+raster.viewport.wrap.cross_y_high_b	quirk	2/8	-	Triangle across y 1024 with vertex B at y 1048
+raster.viewport.wrap.cross_y_high_c	quirk	2/8	-	Triangle across y 1024 with vertex C at y 1036
+raster.viewport.wrap.cross_y_narrow	quirk	2/8	-	Narrow triangle across y 1024
+raster.viewport.wrap.cross_y_swapped	quirk	2/8	-	Triangle across y 1024 with vertices B and C swapped
+raster.viewport.wrap.cross_y_a_top	quirk	2/8	-	Triangle across y 1024 with vertex A at the top
+raster.viewport.wrap.cross_y_tall60	quirk	2/8	-	60 pixel tall triangle across y 1024
+raster.viewport.wrap.cross_y_tall60_c32	quirk	2/8	-	60 pixel tall triangle across y 1024, viewport corner at y 32
+raster.viewport.wrap.below_1024_c32	illdef	2/8	-	Triangle at y 1000 to 1023, viewport corner at y 32
+raster.viewport.wrap.sat_cross	quirk	2/8	-	Triangle across x 4096, where positions saturate
+raster.viewport.wrap.sat_past	quirk	2/8	-	Triangle entirely past x 4096, where positions saturate
+raster.viewport.wrap.interp.tex_x	quirk	2/8	-	Texture coordinates of a triangle past x 1024
+raster.viewport.wrap.interp.tex_y	quirk	2/8	-	Texture coordinates of a triangle past y 1024
+raster.viewport.wrap.interp.depth_x	quirk	2/8	-	Depth of a triangle past x 1024
+raster.viewport.wrap.interp.depth_y	quirk	2/8	-	Depth of a triangle past y 1024
+raster.viewport.wrap.interp.persp_x	quirk	2/8	-	Perspective correct colour of a triangle past x 1024
+raster.viewport.wrap.band.c1016	quirk	2/8	-	Triangle around y 1024 with vertex C at y 1016
+raster.viewport.wrap.band.c1020	illdef	2/8	-	Triangle around y 1024 with vertex C at y 1020
+raster.viewport.wrap.band.c1024	quirk	2/8	-	Triangle around y 1024 with vertex C at y 1024
+raster.viewport.wrap.band.c1026	quirk	2/8	-	Triangle around y 1024 with vertex C at y 1026
+raster.viewport.wrap.band.c1030	quirk	2/8	-	Triangle around y 1024 with vertex C at y 1030
+raster.viewport.wrap.band.c1032	quirk	2/8	-	Triangle around y 1024 with vertex C at y 1032
+raster.viewport.wrap.band.c1034	quirk	2/8	-	Triangle around y 1024 with vertex C at y 1034
+raster.viewport.wrap.band.a1004	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1004
+raster.viewport.wrap.band.a1010	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1010
+raster.viewport.wrap.band.a1012	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1012
+raster.viewport.wrap.band.a1014	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1014
+raster.viewport.wrap.band.a1018	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1018
+raster.viewport.wrap.band.a1020	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1020
+raster.viewport.wrap.band.a1022	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1022
+raster.viewport.wrap.band.a1024	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1024
+raster.viewport.wrap.band.a1026	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1026
+raster.viewport.wrap.band.b1036	quirk	2/8	-	Triangle around y 1024 with vertex B at y 1036
+raster.viewport.wrap.band.b1044	quirk	2/8	-	Triangle around y 1024 with vertex B at y 1044
+raster.viewport.wrap.band.b1056	quirk	2/8	-	Triangle around y 1024 with vertex B at y 1056
+raster.viewport.wrap.band.b1064	quirk	2/8	-	Triangle around y 1024 with vertex B at y 1064
+raster.viewport.wrap.band.ax10	quirk	2/8	-	Triangle around y 1024 with vertex A at x 10
+raster.viewport.wrap.band.ax20	quirk	2/8	-	Triangle around y 1024 with vertex A at x 20
+raster.viewport.wrap.band.ax29	quirk	2/8	-	Triangle around y 1024 with vertex A at x 29
+raster.viewport.wrap.band.bx20	quirk	2/8	-	Triangle around y 1024 with vertex B at x 20
+raster.viewport.wrap.band.cx20	quirk	2/8	-	Triangle around y 1024 with vertex C at x 20
+raster.viewport.wrap.band.a_right	quirk	2/8	-	Triangle around y 1024 with vertex A on the right
+raster.viewport.wrap.band.tall_a	quirk	2/8	-	Triangle around y 1024 with vertex A at y 1000
+raster.viewport.wrap.band.tall_b	quirk	2/8	-	Triangle around y 1024 with vertex B at y 1080
+raster.viewport.wrap.band.hang_c32_far	quirk	2/8	-	Triangle at y 900 to 960, viewport corner at y 32
+raster.viewport.wrap.band.hang_c24	illdef	2/8	-	Triangle at y 1000 to 1023, viewport corner at y 24
+raster.viewport.wrap.band.hang_c8	illdef	2/8	-	Triangle at y 1000 to 1023, viewport corner at y 8
+raster.viewport.wrap.band.hang_c32_cross	quirk	2/8	-	Triangle at y 980 to 1003, viewport corner at y 32
+raster.clip.plane.xy	spec	2/8	-	User clip plane on x and y
+raster.clip.plane.diag	spec	2/8	-	User clip plane along the diagonal
+raster.clip.plane.z	spec	2/8	-	User clip plane on z
+raster.clip.z_range	spec	2/8	-	Clipping of depths outside the -w to 0 range
+raster.clip.w_cross	spec	2/8	-	Triangle with one vertex behind the eye, clipped to a wedge that opens upwards
+raster.depthmap.d16.z	spec	2/0	-	D16 z-buffer
+raster.depthmap.d16.w	spec	2/0	-	D16 w-buffer
+raster.depthmap.d16.z_scale_offset	spec	2/0	-	D16 z-buffer with scale -0.5 and offset 0.25
+raster.depthmap.d16.w_scale_offset	spec	2/0	-	D16 w-buffer with scale -0.5 and offset 0.25
+raster.depthmap.d24.z	spec	2/0	-	D24 z-buffer
+raster.depthmap.d24.w	spec	2/0	-	D24 w-buffer
+raster.depthmap.d24.z_scale_offset	spec	2/0	-	D24 z-buffer with scale -0.5 and offset 0.25
+raster.depthmap.d24.w_scale_offset	spec	2/0	-	D24 w-buffer with scale -0.5 and offset 0.25
+raster.depthmap.d24s8.z	spec	2/0	-	D24S8 z-buffer
+raster.depthmap.d24s8.w	spec	2/0	-	D24S8 w-buffer
+raster.depthmap.d24s8.z_scale_offset	spec	2/0	-	D24S8 z-buffer with scale -0.5 and offset 0.25
+raster.depthmap.d24s8.w_scale_offset	spec	2/0	-	D24S8 w-buffer with scale -0.5 and offset 0.25
+raster.depthmap.range.d16.over_one	spec	2/0	-	D16 depth above 1
+raster.depthmap.range.d16.under_zero	spec	2/0	-	D16 depth below 0
+raster.depthmap.range.d24.over_one	spec	2/0	-	D24 depth above 1
+raster.depthmap.range.d24.under_zero	spec	2/0	-	D24 depth below 0
+raster.depthmap.range.d24s8.over_one	spec	2/0	-	D24S8 depth above 1
+raster.depthmap.range.d24s8.under_zero	spec	2/0	-	D24S8 depth below 0
+raster.depthmap.transform.offset_only	spec	2/0	-	Depth map offset of 0.25 with a scale of -1
+raster.depthmap.transform.scale_only	spec	2/0	-	Depth map scale of -0.5 with an offset of 0
+raster.depthmap.transform.off	quirk	2/0	-	Depth map scale and offset with the depth map transform off
+raster.perspective	spec	2/0	-	Perspective correct colour interpolation
+# Azahar keeps the gradients, so the answers are the console's
+raster.flat.list	spec	2/0	-	Flat shading of a triangle list
+raster.flat.strip	spec	2/8	-	Flat shading of a triangle strip
+raster.flat.fan	spec	2/8	-	Flat shading of a triangle fan
+raster.flat.elements	spec	2/8	-	Flat shading of an indexed triangle list
+raster.flat.texcoord	spec	2/0	-	Texture coordinates under flat shading
+raster.flat.bit8	quirk	2/0	-	Bit 8 alone of the flat shading register
+raster.topology.list	spec	2/8	-	Triangle list
+raster.topology.strip	spec	2/8	-	Triangle strip of 8 vertices
+raster.topology.fan	spec	2/8	-	Triangle fan
+raster.topology.restart.list	spec	2/8	-	Triangle list in two draws with a primitive restart between them
+raster.topology.restart.strip	spec	2/8	-	Triangle strip in two draws with a primitive restart between them
+raster.topology.restart.fan	spec	2/8	-	Triangle fan in two draws with a primitive restart between them
+raster.topology.no_restart.list	quirk	2/8	-	Triangle list in two draws without a primitive restart between them
+raster.topology.no_restart.strip	quirk	2/8	-	Triangle strip in two draws without a primitive restart between them
+raster.topology.no_restart.fan	quirk	2/8	-	Triangle fan in two draws without a primitive restart between them
+raster.topology.partial.list	quirk	2/8	-	Triangle list whose second triangle lacks a vertex
+raster.topology.partial.strip_fan	quirk	2/8	-	Strip and fan of only two vertices
+raster.edge_tie.diag	spec	0/0	-	Shared diagonal edge through pixel centres
+raster.edge_tie.diag_swapped	spec	0/0	-	Shared diagonal edge through pixel centres, second triangle first
+raster.edge_tie.antidiag	spec	0/0	-	Shared antidiagonal edge through pixel centres
+raster.edge_tie.antidiag_swapped	spec	0/0	-	Shared antidiagonal edge through pixel centres, second triangle first
+raster.edge_tie.vertical	spec	0/0	-	Shared vertical edge through pixel centres
+raster.edge_tie.vertical_swapped	spec	0/0	-	Shared vertical edge through pixel centres, second quad first
+raster.edge_tie.horizontal	spec	0/0	-	Shared horizontal edge through pixel centres
+raster.edge_tie.horizontal_swapped	spec	0/0	-	Shared horizontal edge through pixel centres, second quad first
+raster.edge_tie.rect	spec	0/0	-	Quad whose four edges run through pixel centres
+raster.edge_tie.slope2	spec	0/0	-	Shared edge of slope 2 through pixel centres
+raster.edge_tie.slope_half	spec	0/0	-	Shared edge of slope 1/2 through pixel centres
+raster.edge_tie.slope_m2	spec	0/0	-	Shared edge of slope -2 through pixel centres
+raster.edge_tie.diag_x1	spec	0/0	-	Shared diagonal edge moved 1 pixel right
+raster.edge_tie.diag_x2	spec	0/0	-	Shared diagonal edge moved 2 pixels right
+raster.edge_tie.diag_y1	spec	0/0	-	Shared diagonal edge moved 1 pixel up
+raster.pixel_mask.mode1	spec	2/0	-	Pixel mask mode 1, even columns
+raster.pixel_mask.mode2	spec	2/0	-	Pixel mask mode 2, even columns and odd rows
+raster.pixel_mask.mode3	spec	2/0	-	Pixel mask mode 3, every pixel
+raster.pixel_mask.bit0	quirk	2/0	-	Bit 0 alone of the pixel mask register
+# Later draws lose their first two pixels until a reset (raster.flat.list, raster.flat.bit8)
+raster.pixel_mask.mode2_lod_on	illdef	2/0	ub,reset_after	Pixel mask mode 2 with the texture LOD calculation on
+raster.earlydepth.func.disabled	spec	2/0	-	Early depth test disabled, quads far before to far after the reference
+raster.earlydepth.func.ge	spec	2/0	-	Early depth test greater or equal, quads far before to far after the reference
+raster.earlydepth.func.gt	spec	2/0	-	Early depth test greater, quads far before to far after the reference
+raster.earlydepth.func.le	spec	2/0	-	Early depth test less or equal, quads far before to far after the reference
+raster.earlydepth.func.lt	spec	2/0	-	Early depth test less, quads far before to far after the reference
+raster.earlydepth.enable.test1_only	quirk	2/0	-	Early depth test less with only TEST1 enabled
+raster.earlydepth.enable.test2_only	quirk	2/0	-	Early depth test less with only TEST2 enabled
+raster.earlydepth.draws.disabled	spec	2/0	-	Early depth test disabled, a red quad, a green one, then blue ones
+raster.earlydepth.draws.disabled_corner	spec	2/0	-	Early depth test disabled, a red corner, a green full quad, then blue ones
+raster.earlydepth.draws.near_then_far	spec	2/0	-	Early depth test of a red near quad, a green far one, then blue ones between
+raster.earlydepth.draws.corner_then_full	spec	2/0	-	Early depth test of a red near corner, a green far full quad, then blue ones between
+raster.earlydepth.draws.far_then_near	spec	2/0	-	Early depth test of a red far quad, a green near one, then blue ones between
+raster.earlydepth.draws.clear_between	spec	2/0	-	Early depth cleared between a red near quad and a green far one
+raster.earlydepth.draws.ge_far_then_near	spec	2/0	-	Early depth test greater or equal, a red far quad, then a green near one
+raster.earlydepth.draws.ge_near_then_far	spec	2/0	-	Early depth test greater or equal, a red near quad, then a green far one
+# Its clear is lost, or not, by the speed of the CPU
+raster.earlydepth.draws.off_first	illdef	2/0	ub	Early depth test off for the red near quad, on for the green far one
+raster.earlydepth.draws.off_first_test1_kept	quirk	2/0	-	Early depth test off for the red near quad with only TEST2, on for the green far one
+raster.earlydepth.draws.off_first_reclear	spec	2/0	-	Early depth test off for the red near quad, on and cleared again for the green far one
+raster.earlydepth.draws.nowrite_first	spec	2/0	-	Early depth test with depth writes off for the red near quad
+raster.earlydepth.draws.gradient_first	spec	2/0	-	Early depth test of a red quad with a depth gradient, then a green flat one
+raster.earlydepth.draws.one_draw	spec	2/0	-	Early depth test of a red near quad and a green far one in a single draw
+raster.earlydepth.draws.nearer_second	spec	2/0	-	Early depth test of a red near quad, then a green nearer one
+raster.earlydepth.clear.disabled	spec	2/0	-	Early depth test disabled, the quads of the early depth clears
+raster.earlydepth.clear.test_off	quirk	2/0	-	Early depth clears while the early depth test is off
+raster.earlydepth.clear.test_on	spec	2/0	-	Early depth clears while the early depth test is on
+raster.earlydepth.clear.next_list	spec	2/0	-	Early depth clears in one command list, used by the draws of the next one
+raster.earlydepth.clear.data_only	quirk	2/0	-	Early depth clear value changed without a clear
+raster.earlydepth.clear.test1_only	quirk	2/0	-	Early depth clears while only TEST1 of the early depth test is on
+raster.earlydepth.clear.test2_only	quirk	2/0	-	Early depth clears while only TEST2 of the early depth test is on
+raster.earlydepth.clear.kept	spec	2/0	-	Early depth value kept by a draw without a new clear
+raster.earlydepth.grain.disabled_sizes	spec	2/0	-	Early depth test disabled, rows of quads of 2, 4, 8 and 16 pixels over a gradient
+raster.earlydepth.grain.disabled_vertical_sizes	spec	2/0	-	Early depth test disabled, columns of quads of 2 to 16 pixels, vertical gradient
+raster.earlydepth.grain.disabled_triangles	spec	2/0	-	Early depth test disabled, a green and a red triangle per quad
+raster.earlydepth.grain.disabled_two_flat	spec	2/0	-	Early depth test disabled, near and far quads meeting inside a tile
+raster.earlydepth.grain.sizes_ge	spec	2/0	-	Early depth test greater or equal, rows of quads of 2, 4, 8 and 16 pixels over a gradient
+raster.earlydepth.grain.sizes_lt	spec	2/0	-	Early depth test less, rows of quads of 2, 4, 8 and 16 pixels over a gradient
+raster.earlydepth.grain.vertical_sizes_ge	spec	2/0	-	Early depth test greater or equal, columns of quads of 2 to 16 pixels, vertical gradient
+raster.earlydepth.grain.vertical_sizes_lt	spec	2/0	-	Early depth test less, columns of quads of 2 to 16 pixels, vertical gradient
+raster.earlydepth.grain.triangles_ge	spec	2/0	-	Early depth test greater or equal, per quad a green triangle fails and a red one passes
+raster.earlydepth.grain.triangles_lt	spec	2/0	-	Early depth test less, per quad a green triangle fails and a red one passes
+raster.earlydepth.grain.two_flat_lt	spec	2/0	-	Early depth test less, near and far quads meeting inside a tile, one draw
+raster.earlydepth.grain.two_flat_lt_draws	spec	2/0	-	Early depth test less, near and far quads meeting inside a tile, two draws
+raster.earlydepth.update.disabled	spec	2/0	-	Early depth test disabled, left quad, right quad, then full quad
+raster.earlydepth.update.disabled_lower_right	spec	2/0	-	Early depth test disabled, lower right triangle of the full quad last
+raster.earlydepth.update.disabled_upper_left	spec	2/0	-	Early depth test disabled, upper left triangle of the full quad last
+raster.earlydepth.update.disabled_up4	spec	2/0	-	Early depth test disabled, left, right and full quad moved 4 pixels up
+raster.earlydepth.update.disabled_right8	spec	2/0	-	Early depth test disabled, left, right and full quad moved 8 pixels right
+# up4 varies from run to run despite the early depth clear, after any draw or a GPU reset. right8 varies with targets in
+# FCRAM, base and c_lower_right on an Old 3DS
+raster.earlydepth.update.base	illdef	2/0	ub	Early depth update, left quad, right quad, then full quad
+raster.earlydepth.update.a_c	illdef	2/0	-	Early depth update, left quad, then full quad
+raster.earlydepth.update.b_c	illdef	2/0	-	Early depth update, right quad, then full quad
+raster.earlydepth.update.b_a_c	illdef	2/0	-	Early depth update, right quad, left quad, then full quad
+raster.earlydepth.update.ab_one_draw_c	illdef	2/0	-	Early depth update, left and right quads in one draw, then full quad
+raster.earlydepth.update.c_lower_right	illdef	2/0	ub	Early depth update, lower right triangle of the full quad last
+raster.earlydepth.update.c_upper_left	illdef	2/0	-	Early depth update, upper left triangle of the full quad last
+raster.earlydepth.update.a_far	illdef	2/0	-	Early depth update, farther left quad, right quad, then full quad
+raster.earlydepth.update.up4	illdef	2/0	ub	Early depth update, every quad moved 4 pixels up
+raster.earlydepth.update.right8	illdef	2/0	ub	Early depth update, every quad moved 8 pixels right
+raster.earlydepth.update.c_a_c	illdef	2/0	-	Early depth update, full quad, left quad, then full quad again
+raster.earlydepth.map.disabled	spec	2/0	-	Early depth test disabled, near quad on one tile, far quad, then a quad per tile
+raster.earlydepth.map.disabled_no_far	spec	2/0	-	Early depth test disabled, near quad on one tile, then a quad per tile
+raster.earlydepth.map.disabled_far_right	spec	2/0	-	Early depth test disabled, near quad on one tile, far right half, then a quad per tile
+raster.earlydepth.map.near_tile_then_far	quirk	2/0	-	Early depth after a near quad on one tile and a far quad, nothing rejected
+raster.earlydepth.map.no_far	quirk	2/0	-	Early depth after a near quad on one tile alone, nothing rejected
+raster.earlydepth.map.far_test_off	quirk	2/0	-	Early depth, near quad on one tile, far quad with the test off, nothing rejected
+raster.earlydepth.map.far_right_w1_1	quirk	2/0	-	Early depth, near quad on tile (1, 1), far right half, nothing rejected
+raster.earlydepth.block32.near_left	spec	2/0	-	Early depth in 32x32 blocks, near left half rejects a farther full quad
+raster.earlydepth.block32.near_quarter	spec	2/0	-	Early depth in 32x32 blocks, near top left quarter rejects a farther full quad
+raster.earlydepth.big.disabled_full	spec	2/0	-	Early depth test disabled, near column, far rest, then one quad over them
+raster.earlydepth.big.disabled_col0	spec	2/0	-	Early depth test disabled, near left column, far rest, then one quad per tile
+raster.earlydepth.big.disabled_half_right	spec	2/0	-	Early depth test disabled, near left half, far right half, then one quad per tile
+raster.earlydepth.big.disabled_block	spec	2/0	-	Early depth test disabled, near 2x2 tile block, far right half, then one quad per tile
+raster.earlydepth.big.disabled_row0	spec	2/0	-	Early depth test disabled, near top row, far rest, then one quad per tile
+raster.earlydepth.big.disabled_half_all	spec	2/0	-	Early depth test disabled, near left half, far full quad, then one quad per tile
+raster.earlydepth.big.col0_full	illdef	2/0	-	Early depth of a near left column, probed by one quad
+raster.earlydepth.big.col0_tiles	illdef	2/0	-	Early depth of a near left column, probed by one quad per tile
+# It varies with targets in FCRAM
+raster.earlydepth.big.half_right_tiles	illdef	2/0	ub	Early depth of a near left half and a far right half, probed by one quad per tile
+raster.earlydepth.big.block_full	illdef	2/0	-	Early depth of a near 2x2 tile block, probed by one quad
+# It gives one of two images on the console, also right after a GPU reset
+raster.earlydepth.big.block_tiles	illdef	2/0	ub	Early depth of a near 2x2 tile block, probed by one quad per tile
+raster.earlydepth.big.row0_full	illdef	2/0	-	Early depth of a near top row, probed by one quad
+raster.earlydepth.big.row0_tiles	illdef	2/0	-	Early depth of a near top row, probed by one quad per tile
+raster.earlydepth.big.half_all_full	illdef	2/0	-	Early depth of a near left half behind a full quad, probed by one quad
+raster.earlydepth.big.half_all_tiles	illdef	2/0	-	Early depth of a near left half behind a full quad, probed by one quad per tile
+raster.position_values.attribute.normal	spec	2/8	-	Triangle with normal position values from vertex data
+raster.position_values.attribute.x.nan	quirk	2/8	-	NaN in position x from vertex data
+raster.position_values.attribute.x.nnan	quirk	2/8	-	Negative NaN in position x from vertex data
+raster.position_values.attribute.x.inf	quirk	2/8	-	Infinity in position x from vertex data
+raster.position_values.attribute.x.ninf	quirk	2/8	-	Negative infinity in position x from vertex data
+raster.position_values.attribute.x.denorm	quirk	2/8	-	Smallest float32 denormal in position x from vertex data
+raster.position_values.attribute.x.denorm_max	quirk	2/8	-	Largest float32 denormal in position x from vertex data
+raster.position_values.attribute.x.tiny	quirk	2/8	-	Value below the smallest normal f24 in position x from vertex data
+raster.position_values.attribute.x.huge	quirk	2/8	-	Huge finite value in position x from vertex data
+raster.position_values.attribute.x.over	quirk	2/8	-	Value past the largest f24 in position x from vertex data
+# A NaN in y or w hangs the GPU
+raster.position_values.attribute.y.nan	illdef	2/8	-	NaN in position y from vertex data
+raster.position_values.attribute.y.nnan	illdef	2/8	-	Negative NaN in position y from vertex data
+raster.position_values.attribute.y.inf	quirk	2/8	-	Infinity in position y from vertex data
+raster.position_values.attribute.y.ninf	quirk	2/8	-	Negative infinity in position y from vertex data
+raster.position_values.attribute.y.denorm	quirk	2/8	-	Smallest float32 denormal in position y from vertex data
+raster.position_values.attribute.y.denorm_max	quirk	2/8	-	Largest float32 denormal in position y from vertex data
+raster.position_values.attribute.y.tiny	quirk	2/8	-	Value below the smallest normal f24 in position y from vertex data
+raster.position_values.attribute.y.huge	quirk	2/8	-	Huge finite value in position y from vertex data
+raster.position_values.attribute.y.over	quirk	2/8	-	Value past the largest f24 in position y from vertex data
+raster.position_values.attribute.z.nan	quirk	2/8	-	NaN in position z from vertex data
+raster.position_values.attribute.z.nnan	quirk	2/8	-	Negative NaN in position z from vertex data
+raster.position_values.attribute.z.inf	quirk	2/8	-	Infinity in position z from vertex data
+raster.position_values.attribute.z.ninf	quirk	2/8	-	Negative infinity in position z from vertex data
+raster.position_values.attribute.z.denorm	quirk	2/8	-	Smallest float32 denormal in position z from vertex data
+raster.position_values.attribute.z.denorm_max	quirk	2/8	-	Largest float32 denormal in position z from vertex data
+raster.position_values.attribute.z.tiny	quirk	2/8	-	Value below the smallest normal f24 in position z from vertex data
+raster.position_values.attribute.z.huge	quirk	2/8	-	Huge finite value in position z from vertex data
+raster.position_values.attribute.z.over	quirk	2/8	-	Value past the largest f24 in position z from vertex data
+raster.position_values.attribute.w.nan	illdef	2/8	-	NaN in position w from vertex data
+raster.position_values.attribute.w.nnan	illdef	2/8	-	Negative NaN in position w from vertex data
+raster.position_values.attribute.w.inf	quirk	2/8	-	Infinity in position w from vertex data
+raster.position_values.attribute.w.ninf	quirk	2/8	-	Negative infinity in position w from vertex data
+raster.position_values.attribute.w.denorm	quirk	2/8	-	Smallest float32 denormal in position w from vertex data
+raster.position_values.attribute.w.denorm_max	quirk	2/8	-	Largest float32 denormal in position w from vertex data
+raster.position_values.attribute.w.tiny	quirk	2/8	-	Value below the smallest normal f24 in position w from vertex data
+raster.position_values.attribute.w.huge	quirk	2/8	-	Huge finite value in position w from vertex data
+raster.position_values.attribute.w.over	quirk	2/8	-	Value past the largest f24 in position w from vertex data
+raster.position_values.uniform.normal	spec	2/8	-	Triangle with normal position values from the vertex shader
+raster.position_values.uniform.x.nan	quirk	2/8	-	NaN in position x from the vertex shader
+raster.position_values.uniform.x.inf	quirk	2/8	-	Infinity in position x from the vertex shader
+raster.position_values.uniform.x.ninf	quirk	2/8	-	Negative infinity in position x from the vertex shader
+raster.position_values.uniform.x.denorm	quirk	2/8	-	Smallest f24 denormal in position x from the vertex shader
+raster.position_values.uniform.x.denorm_max	quirk	2/8	-	Largest f24 denormal in position x from the vertex shader
+raster.position_values.uniform.x.max	quirk	2/8	-	Largest finite f24 in position x from the vertex shader
+raster.position_values.uniform.x.zero	spec	2/8	-	Zero in position x from the vertex shader
+raster.position_values.uniform.x.nzero	spec	2/8	-	Negative zero in position x from the vertex shader
+raster.position_values.uniform.y.nan	illdef	2/8	-	NaN in position y from the vertex shader
+raster.position_values.uniform.y.inf	quirk	2/8	-	Infinity in position y from the vertex shader
+raster.position_values.uniform.y.ninf	quirk	2/8	-	Negative infinity in position y from the vertex shader
+raster.position_values.uniform.y.denorm	quirk	2/8	-	Smallest f24 denormal in position y from the vertex shader
+raster.position_values.uniform.y.denorm_max	quirk	2/8	-	Largest f24 denormal in position y from the vertex shader
+raster.position_values.uniform.y.max	quirk	2/8	-	Largest finite f24 in position y from the vertex shader
+raster.position_values.uniform.y.zero	spec	2/8	-	Zero in position y from the vertex shader
+raster.position_values.uniform.y.nzero	spec	2/8	-	Negative zero in position y from the vertex shader
+raster.position_values.uniform.z.nan	quirk	2/8	-	NaN in position z from the vertex shader
+raster.position_values.uniform.z.inf	quirk	2/8	-	Infinity in position z from the vertex shader
+raster.position_values.uniform.z.ninf	quirk	2/8	-	Negative infinity in position z from the vertex shader
+raster.position_values.uniform.z.denorm	quirk	2/8	-	Smallest f24 denormal in position z from the vertex shader
+raster.position_values.uniform.z.denorm_max	quirk	2/8	-	Largest f24 denormal in position z from the vertex shader
+raster.position_values.uniform.z.max	quirk	2/8	-	Largest finite f24 in position z from the vertex shader
+raster.position_values.uniform.z.zero	spec	2/8	-	Zero in position z from the vertex shader
+raster.position_values.uniform.z.nzero	spec	2/8	-	Negative zero in position z from the vertex shader
+raster.position_values.uniform.w.nan	illdef	2/8	-	NaN in position w from the vertex shader
+raster.position_values.uniform.w.inf	quirk	2/8	-	Infinity in position w from the vertex shader
+raster.position_values.uniform.w.ninf	quirk	2/8	-	Negative infinity in position w from the vertex shader
+raster.position_values.uniform.w.denorm	quirk	2/8	-	Smallest f24 denormal in position w from the vertex shader
+raster.position_values.uniform.w.denorm_max	quirk	2/8	-	Largest f24 denormal in position w from the vertex shader
+raster.position_values.uniform.w.max	quirk	2/8	-	Largest finite f24 in position w from the vertex shader
+raster.position_values.uniform.w.zero	quirk	2/8	-	Zero in position w from the vertex shader
+raster.position_values.uniform.w.nzero	quirk	2/8	-	Negative zero in position w from the vertex shader
+vinput.format.s8.1	spec	2/0	-	Attribute of 1 signed byte component
+vinput.format.s8.2	spec	2/0	-	Attribute of 2 signed byte components
+vinput.format.s8.3	spec	2/0	-	Attribute of 3 signed byte components
+vinput.format.s8.4	spec	2/0	-	Attribute of 4 signed byte components
+vinput.format.u8.1	spec	2/0	-	Attribute of 1 unsigned byte component
+vinput.format.u8.2	spec	2/0	-	Attribute of 2 unsigned byte components
+vinput.format.u8.3	spec	2/0	-	Attribute of 3 unsigned byte components
+vinput.format.u8.4	spec	2/0	-	Attribute of 4 unsigned byte components
+vinput.format.s16.1	spec	2/0	-	Attribute of 1 short component
+vinput.format.s16.2	spec	2/0	-	Attribute of 2 short components
+vinput.format.s16.3	spec	2/0	-	Attribute of 3 short components
+vinput.format.s16.4	spec	2/0	-	Attribute of 4 short components
+vinput.format.f32.1	spec	2/0	-	Attribute of 1 float component
+vinput.format.f32.2	spec	2/0	-	Attribute of 2 float components
+vinput.format.f32.3	spec	2/0	-	Attribute of 3 float components
+vinput.format.f32.4	spec	2/0	-	Attribute of 4 float components
+vinput.layout.align	spec	2/0	-	Position aligned to 4 bytes after a 3 byte colour
+vinput.layout.padding	spec	2/0	-	Loader with padding entries after each attribute
+vinput.layout.two_buffers	spec	2/0	-	Position and colour from two loaders
+vinput.layout.permutation	spec	2/0	-	Attributes swapped by the input register permutation
+vinput.layout.fixed	spec	2/0	-	Colour from a fixed attribute
+vinput.layout.fixed_index12	quirk	2/0	-	Colour from a fixed attribute after a write to the undefined fixed attribute 12
+vinput.layout.fixed_index13	quirk	2/0	-	Colour from a fixed attribute after a write to the undefined fixed attribute 13
+vinput.layout.fixed_index14	quirk	2/0	-	Colour from a fixed attribute after a write to the undefined fixed attribute 14
+vinput.layout.vertex_offset	spec	2/0	-	Array draw that starts at vertex 6
+vinput.layout.count13	quirk	2/0	-	Attribute count 13, past the 12 that have a format, position and colour from a loader
+vinput.layout.count14	quirk	2/0	-	Attribute count 14, past the 12 that have a format, position and colour from a loader
+vinput.layout.count15	quirk	2/0	-	Attribute count 15, past the 12 that have a format, position and colour from a loader
+vinput.layout.count16	illdef	2/0	-	Attribute count 16, past the 12 that have a format, position and colour from a loader
+vinput.layout.stride0	illdef	2/0	-	Colour loader with stride 0
+# Garbled on the console, differently from run to run, also right after a GPU reset
+vinput.layout.twelve_loaders	spec	2/8	-	Twelve attributes from twelve loaders of strides 1 to 16
+vinput.layout.twelve_in_one	spec	2/8	-	Twelve attributes from one loader
+vinput.gap.u8.codes	spec	2/8	-	Stride gap filled with padding codes, byte colour
+# The f32 gap gives the same wrong vertices after any test, the two loader gap does not
+vinput.gap.f32.gap	quirk	2/8	-	Stride longer than the components, float colour
+vinput.gap.f32.codes	spec	2/8	-	Stride gap filled with padding codes, float colour
+vinput.gap.f32.sum	quirk	2/8	-	Stride of the components alone over data with gaps, float colour
+vinput.gap.offset.codes	spec	2/8	-	Stride gap filled with padding codes, byte colour from vertex 6
+vinput.gap.two_loaders.gap	illdef	2/8	ub	Stride longer than the components, colour in its own loader
+vinput.gap.two_loaders.codes	spec	2/8	-	Stride gap filled with padding codes, colour in its own loader
+vinput.gap.two_loaders.sum	quirk	2/8	-	Stride of the components alone over data with gaps, colour in its own loader
+vinput.index.u8_list	spec	2/8	-	Triangle list with 8-bit indices
+vinput.index.u16_list	spec	2/8	-	Triangle list with 16-bit indices
+vinput.index.u16_strip	spec	2/8	-	Triangle strip with 16-bit indices
+vinput.index.u8_fan	spec	2/8	-	Triangle fan with 8-bit indices
+vinput.index.u16_high	spec	2/8	-	Triangle list with 16-bit indices above 255
+# Through indices a padding entry first reads memory the test does not write, left by earlier draws. Of the layouts that break the
+# rule of t_loader, padding first is right without indices, and two loaders with a wrong stride hang without indices but always
+# read the same wrong vertices through them
+vinput.loader.f4_b4.arrays	spec	2/8	-	Float4 position, byte4 colour, array list
+vinput.loader.f4_b4.u8_list	spec	2/8	-	Float4 position, byte4 colour, 8-bit index list
+vinput.loader.f4_b4.u16_list	spec	2/8	-	Float4 position, byte4 colour, 16-bit index list
+vinput.loader.f4_b4.u16_strip	spec	2/8	-	Float4 position, byte4 colour, 16-bit index strip
+vinput.loader.f4_b4.pad0.arrays	spec	2/8	-	Float4 position, byte4 colour, padding first, array list
+vinput.loader.f4_b4.pad0.u8_list	illdef	2/8	ub	Float4 position, byte4 colour, padding first, 8-bit index list
+vinput.loader.f4_b4.pad0.u16_list	illdef	2/8	ub	Float4 position, byte4 colour, padding first, 16-bit index list
+vinput.loader.f4_b4.pad0.u16_strip	illdef	2/8	ub	Float4 position, byte4 colour, padding first, 16-bit index strip
+vinput.loader.f4_b4.pad1.arrays	spec	2/8	-	Float4 position, byte4 colour, padding between, array list
+vinput.loader.f4_b4.pad1.u8_list	spec	2/8	-	Float4 position, byte4 colour, padding between, 8-bit index list
+vinput.loader.f4_b4.pad1.u16_list	spec	2/8	-	Float4 position, byte4 colour, padding between, 16-bit index list
+vinput.loader.f4_b4.pad1.u16_strip	spec	2/8	-	Float4 position, byte4 colour, padding between, 16-bit index strip
+vinput.loader.f4_b4.pad2.arrays	spec	2/8	-	Float4 position, byte4 colour, padding last, array list
+vinput.loader.f4_b4.pad2.u8_list	spec	2/8	-	Float4 position, byte4 colour, padding last, 8-bit index list
+vinput.loader.f4_b4.pad2.u16_list	spec	2/8	-	Float4 position, byte4 colour, padding last, 16-bit index list
+vinput.loader.f4_b4.pad2.u16_strip	spec	2/8	-	Float4 position, byte4 colour, padding last, 16-bit index strip
+vinput.loader.f4_b3.arrays	spec	2/8	-	Float4 position, byte3 colour, array list
+vinput.loader.f4_b3.u8_list	spec	2/8	-	Float4 position, byte3 colour, 8-bit index list
+vinput.loader.f4_b3.u16_list	spec	2/8	-	Float4 position, byte3 colour, 16-bit index list
+vinput.loader.f4_b3.u16_strip	spec	2/8	-	Float4 position, byte3 colour, 16-bit index strip
+vinput.loader.f4_b3.pad1.arrays	spec	2/8	-	Float4 position, byte3 colour, padding between, array list
+vinput.loader.f4_b3.pad1.u8_list	spec	2/8	-	Float4 position, byte3 colour, padding between, 8-bit index list
+vinput.loader.f4_b3.pad1.u16_list	spec	2/8	-	Float4 position, byte3 colour, padding between, 16-bit index list
+vinput.loader.f4_b3.pad1.u16_strip	spec	2/8	-	Float4 position, byte3 colour, padding between, 16-bit index strip
+vinput.loader.f4_h3.arrays	spec	2/8	-	Float4 position, short3 colour, array list
+vinput.loader.f4_h3.u8_list	spec	2/8	-	Float4 position, short3 colour, 8-bit index list
+vinput.loader.f4_h3.u16_list	spec	2/8	-	Float4 position, short3 colour, 16-bit index list
+vinput.loader.f4_h3.u16_strip	spec	2/8	-	Float4 position, short3 colour, 16-bit index strip
+vinput.loader.s4_b4.arrays	spec	2/8	-	Short4 position, byte4 colour, array list
+vinput.loader.s4_b4.u8_list	spec	2/8	-	Short4 position, byte4 colour, 8-bit index list
+vinput.loader.s4_b4.u16_list	spec	2/8	-	Short4 position, byte4 colour, 16-bit index list
+vinput.loader.s4_b4.u16_strip	spec	2/8	-	Short4 position, byte4 colour, 16-bit index strip
+vinput.loader.s3_b4.arrays	illdef	2/8	-	Short3 position, byte4 colour, stride 12 for 10 bytes, array list
+vinput.loader.s3_b4.u8_list	illdef	2/8	-	Short3 position, byte4 colour, stride 12 for 10 bytes, 8-bit index list
+vinput.loader.s3_b4.u16_list	illdef	2/8	-	Short3 position, byte4 colour, stride 12 for 10 bytes, 16-bit index list
+vinput.loader.s3_b4.u16_strip	illdef	2/8	-	Short3 position, byte4 colour, stride 12 for 10 bytes, 16-bit index strip
+vinput.loader.s3_b4.tight.arrays	spec	2/8	-	Short3 position, byte4 colour, stride 10, array list
+vinput.loader.s3_b4.tight.u16_list	spec	2/8	-	Short3 position, byte4 colour, stride 10, 16-bit index list
+vinput.loader.s3_b4.pad0.arrays	spec	2/8	-	Short3 position, byte4 colour, padding first, stride 16 for 14 bytes, array list
+vinput.loader.s3_b4.pad0.u8_list	illdef	2/8	ub	Short3 position, byte4 colour, padding first, stride 16 for 14 bytes, 8-bit index list
+vinput.loader.s3_b4.pad0.u16_list	illdef	2/8	ub	Short3 position, byte4 colour, padding first, stride 16 for 14 bytes, 16-bit index list
+vinput.loader.s3_b4.pad0.u16_strip	illdef	2/8	ub	Short3 position, byte4 colour, padding first, stride 16 for 14 bytes, 16-bit index strip
+vinput.loader.two.f4_b4.arrays	spec	2/8	-	Float4 position, byte4 colour in two loaders, array list
+vinput.loader.two.f4_b4.u8_list	spec	2/8	-	Float4 position, byte4 colour in two loaders, 8-bit index list
+vinput.loader.two.f4_b4.u16_list	spec	2/8	-	Float4 position, byte4 colour in two loaders, 16-bit index list
+vinput.loader.two.f4_b4.u16_strip	spec	2/8	-	Float4 position, byte4 colour in two loaders, 16-bit index strip
+vinput.loader.two.f4_b4.pad1.arrays	spec	2/8	-	Float4 position, byte4 colour in two loaders, padding after position, array list
+vinput.loader.two.f4_b4.pad1.u8_list	spec	2/8	-	Float4 position, byte4 colour in two loaders, padding after position, 8-bit index list
+vinput.loader.two.f4_b4.pad1.u16_list	spec	2/8	-	Float4 position, byte4 colour in two loaders, padding after position, 16-bit index list
+vinput.loader.two.f4_b4.pad1.u16_strip	spec	2/8	-	Float4 position, byte4 colour in two loaders, padding after position, 16-bit index strip
+vinput.loader.two.f4_b3.arrays	illdef	2/8	-	Float4 position, byte3 colour in two loaders, stride 4 for 3 bytes, array list
+vinput.loader.two.f4_b3.u8_list	quirk	2/8	-	Float4 position, byte3 colour in two loaders, stride 4 for 3 bytes, 8-bit index list
+vinput.loader.two.f4_b3.u16_list	quirk	2/8	-	Float4 position, byte3 colour in two loaders, stride 4 for 3 bytes, 16-bit index list
+vinput.loader.two.f4_b3.u16_strip	quirk	2/8	-	Float4 position, byte3 colour in two loaders, stride 4 for 3 bytes, 16-bit index strip
+vinput.loader.two.s4_b4.arrays	spec	2/8	-	Short4 position, byte4 colour in two loaders, array list
+vinput.loader.two.s4_b4.u8_list	spec	2/8	-	Short4 position, byte4 colour in two loaders, 8-bit index list
+vinput.loader.two.s4_b4.u16_list	spec	2/8	-	Short4 position, byte4 colour in two loaders, 16-bit index list
+vinput.loader.two.s4_b4.u16_strip	spec	2/8	-	Short4 position, byte4 colour in two loaders, 16-bit index strip
+vinput.loader.two.s3_b4.arrays	illdef	2/8	-	Short3 position, byte4 colour in two loaders, stride 8 for 6 bytes, array list
+vinput.loader.two.s3_b4.u8_list	quirk	2/8	-	Short3 position, byte4 colour in two loaders, stride 8 for 6 bytes, 8-bit index list
+vinput.loader.two.s3_b4.u16_list	quirk	2/8	-	Short3 position, byte4 colour in two loaders, stride 8 for 6 bytes, 16-bit index list
+vinput.loader.two.s3_b4.u16_strip	quirk	2/8	-	Short3 position, byte4 colour in two loaders, stride 8 for 6 bytes, 16-bit index strip
+vinput.loader.two.s3_b3.arrays	illdef	2/8	-	Short3 position, byte3 colour in two loaders, strides 8 and 4 for 6 and 3, array list
+vinput.loader.two.s3_b3.u8_list	quirk	2/8	-	Short3 position, byte3 colour in two loaders, strides 8 and 4 for 6 and 3, 8-bit index list
+vinput.loader.two.s3_b3.u16_list	quirk	2/8	-	Short3 position, byte3 colour in two loaders, strides 8 and 4 for 6 and 3, 16-bit index list
+vinput.loader.two.s3_b3.u16_strip	quirk	2/8	-	Short3 position, byte3 colour in two loaders, strides 8 and 4 for 6 and 3, 16-bit index strip
+vinput.mix.list_list.gap0	spec	2/8	-	Draw of an array list right after an array list
+vinput.mix.list_ilist8.gap0	illdef	2/8	reset_after	Draw of an 8-bit index list right after an array list
+vinput.mix.list_ilist16.gap0	illdef	2/8	reset_after	Draw of a 16-bit index list right after an array list
+# What an array draw does to an indexed one after it depends on the draws before them
+vinput.mix.list_ilist16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 1 register write after an array list
+vinput.mix.list_ilist16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 2 register writes after an array list
+vinput.mix.list_ilist16.gap3	spec	2/8	-	Draw of a 16-bit index list 3 register writes after an array list
+vinput.mix.list_ilist16.gap4	spec	2/8	-	Draw of a 16-bit index list 4 register writes after an array list
+vinput.mix.list_ilist16.gap16	spec	2/8	-	Draw of a 16-bit index list 16 register writes after an array list
+vinput.mix.list_ilist16.gap64	spec	2/8	-	Draw of a 16-bit index list 64 register writes after an array list
+vinput.mix.list_ilist16.gap256	spec	2/8	-	Draw of a 16-bit index list 256 register writes after an array list
+vinput.mix.list_istrip16.gap0	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip right after an array list
+vinput.mix.list_istrip16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip 1 register write after an array list
+vinput.mix.list_istrip16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip 2 register writes after an array list
+vinput.mix.list_istrip16.gap3	spec	2/8	-	Draw of a 16-bit index strip 3 register writes after an array list
+vinput.mix.list_istrip16.gap4	spec	2/8	-	Draw of a 16-bit index strip 4 register writes after an array list
+vinput.mix.list_ifan16.gap0	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan right after an array list
+vinput.mix.list_ifan16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan 1 register write after an array list
+vinput.mix.list_ifan16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan 2 register writes after an array list
+vinput.mix.list_ifan16.gap3	spec	2/8	-	Draw of a 16-bit index fan 3 register writes after an array list
+vinput.mix.list_ifan16.gap4	spec	2/8	-	Draw of a 16-bit index fan 4 register writes after an array list
+vinput.mix.strip_ilist16.gap0	illdef	2/8	reset_after	Draw of a 16-bit index list right after an array strip
+vinput.mix.strip_ilist16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 1 register write after an array strip
+vinput.mix.strip_ilist16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 2 register writes after an array strip
+vinput.mix.strip_ilist16.gap3	spec	2/8	-	Draw of a 16-bit index list 3 register writes after an array strip
+vinput.mix.strip_ilist16.gap4	spec	2/8	-	Draw of a 16-bit index list 4 register writes after an array strip
+vinput.mix.strip_ilist16.gap16	spec	2/8	-	Draw of a 16-bit index list 16 register writes after an array strip
+vinput.mix.strip_ilist16.gap64	spec	2/8	-	Draw of a 16-bit index list 64 register writes after an array strip
+vinput.mix.strip_istrip16.gap0	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip right after an array strip
+vinput.mix.strip_istrip16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip 1 register write after an array strip
+vinput.mix.strip_istrip16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip 2 register writes after an array strip
+vinput.mix.strip_istrip16.gap3	spec	2/8	-	Draw of a 16-bit index strip 3 register writes after an array strip
+vinput.mix.strip_istrip16.gap4	spec	2/8	-	Draw of a 16-bit index strip 4 register writes after an array strip
+vinput.mix.strip_ifan16.gap0	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan right after an array strip
+vinput.mix.strip_ifan16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan 1 register write after an array strip
+vinput.mix.strip_ifan16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan 2 register writes after an array strip
+vinput.mix.strip_ifan16.gap3	spec	2/8	-	Draw of a 16-bit index fan 3 register writes after an array strip
+vinput.mix.strip_ifan16.gap4	spec	2/8	-	Draw of a 16-bit index fan 4 register writes after an array strip
+vinput.mix.fan_ilist16.gap0	illdef	2/8	reset_after	Draw of a 16-bit index list right after an array fan
+vinput.mix.fan_ilist16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 1 register write after an array fan
+vinput.mix.fan_ilist16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index list 2 register writes after an array fan
+vinput.mix.fan_ilist16.gap3	spec	2/8	-	Draw of a 16-bit index list 3 register writes after an array fan
+vinput.mix.fan_ilist16.gap4	spec	2/8	-	Draw of a 16-bit index list 4 register writes after an array fan
+vinput.mix.fan_ilist16.gap16	spec	2/8	-	Draw of a 16-bit index list 16 register writes after an array fan
+vinput.mix.fan_ilist16.gap64	spec	2/8	-	Draw of a 16-bit index list 64 register writes after an array fan
+vinput.mix.fan_istrip16.gap0	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip right after an array fan
+vinput.mix.fan_istrip16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip 1 register write after an array fan
+vinput.mix.fan_istrip16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index strip 2 register writes after an array fan
+vinput.mix.fan_istrip16.gap3	spec	2/8	-	Draw of a 16-bit index strip 3 register writes after an array fan
+vinput.mix.fan_istrip16.gap4	spec	2/8	-	Draw of a 16-bit index strip 4 register writes after an array fan
+vinput.mix.fan_ifan16.gap0	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan right after an array fan
+vinput.mix.fan_ifan16.gap1	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan 1 register write after an array fan
+vinput.mix.fan_ifan16.gap2	illdef	2/8	ub,reset_after	Draw of a 16-bit index fan 2 register writes after an array fan
+vinput.mix.fan_ifan16.gap3	spec	2/8	-	Draw of a 16-bit index fan 3 register writes after an array fan
+vinput.mix.fan_ifan16.gap4	spec	2/8	-	Draw of a 16-bit index fan 4 register writes after an array fan
+vinput.mix.ilist16_ilist16.gap0	spec	2/8	-	Draw of a 16-bit index list right after a 16-bit index list
+vinput.mix.istrip16_ilist16.gap0	spec	2/8	-	Draw of a 16-bit index list right after a 16-bit index strip
+vinput.mix.ilist16_list.gap0	spec	2/8	-	Draw of an array list right after a 16-bit index list
+vinput.vertex_cache.rows	spec	2/8	-	Vertex cache hits, grid cells indexed row by row
+vinput.vertex_cache.scattered	spec	2/8	-	Vertex cache replacement, grid cells indexed in a scattered order
+vinput.vertex_cache.size	spec	2/8	-	Vertex cache size, green where a vertex is still cached after 2 to 9 others
+vinput.vertex_cache.replacement	spec	2/8	-	Vertex cache replacement, green where a vertex used twice is cached after 2 to 5 others
+# The GPU reset puts back the cache size the test changed
+vinput.vertex_cache.num_0	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 0
+vinput.vertex_cache.num_1	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 1
+vinput.vertex_cache.num_2	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 2
+vinput.vertex_cache.num_4	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 4
+vinput.vertex_cache.num_8	quirk	2/8	reset_after	Vertex cache size with POST_VERTEX_CACHE_NUM at 8
+vinput.vertex_cache.num_8_low	quirk	2/8	reset_after	Vertex cache size with the low byte of POST_VERTEX_CACHE_NUM at 8
+vinput.immediate.list	spec	2/0	-	Triangle list in immediate mode
+vinput.immediate.strip	spec	2/0	-	Triangle strip in immediate mode
+# The descriptions of vs. name registers by kind, i1-i3 the inputs v1-v3, t1-t3 their copies r4-r6, t4 the r1 of vs.hazard, u the
+# float uniforms and o the result r0
+vs.encode.general	spec	2/0	-	Move (MOV), i1, ordinary values
+vs.encode.special	spec	2/0	-	Move (MOV), i1, NaN, inf and extreme values
+vs.op.add.general	spec	2/0	-	Addition (ADD), t1 + t2, ordinary values
+vs.op.add.special	spec	2/0	-	Addition (ADD), t1 + t2, NaN, inf and extreme values
+vs.op.mul.general	spec	2/0	-	Multiplication (MUL), t1 * t2, ordinary values
+vs.op.mul.special	spec	2/0	-	Multiplication (MUL), t1 * t2, NaN, inf and extreme values
+vs.op.dp3.general	spec	2/0	-	3 component dot product (DP3), t1.xyz . t2.xyz, ordinary values
+vs.op.dp3.special	spec	2/0	-	3 component dot product (DP3), t1.xyz . t2.xyz, NaN, inf and extreme values
+vs.op.dp4.general	spec	2/0	-	4 component dot product (DP4), t1 . t2, ordinary values
+vs.op.dp4.special	spec	2/0	-	4 component dot product (DP4), t1 . t2, NaN, inf and extreme values
+vs.op.dph.general	spec	2/0	-	Homogeneous dot product (DPH), t1.xyz1 . t2, ordinary values
+vs.op.dph.special	spec	2/0	-	Homogeneous dot product (DPH), t1.xyz1 . t2, NaN, inf and extreme values
+vs.op.dphi.general	spec	2/0	-	Homogeneous dot product, inverted (DPHI), t1.xyz1 . t2, ordinary values
+vs.op.dphi.special	spec	2/0	-	Homogeneous dot product, inverted (DPHI), t1.xyz1 . t2, NaN, inf and extreme values
+vs.op.dst.general	spec	2/0	-	Distance vector (DST), (1, t1.y * t2.y, t1.z, t2.w), ordinary values
+vs.op.dst.special	spec	2/0	-	Distance vector (DST), (1, t1.y * t2.y, t1.z, t2.w), NaN, inf and extreme values
+vs.op.dsti.general	spec	2/0	-	Distance, inverted (DSTI), (1, t1.y * t2.y, t1.z, t2.w), ordinary values
+vs.op.dsti.special	spec	2/0	-	Distance, inverted (DSTI), (1, t1.y * t2.y, t1.z, t2.w), NaN, inf and extreme values
+vs.op.sge.general	spec	2/0	-	Set on greater or equal (SGE), t1 >= t2, ordinary values
+vs.op.sge.special	spec	2/0	-	Set on greater or equal (SGE), t1 >= t2, NaN, inf and extreme values
+vs.op.sgei.general	spec	2/0	-	Set on greater or equal, inverted (SGEI), t1 >= t2, ordinary values
+vs.op.sgei.special	spec	2/0	-	Set on greater or equal, inverted (SGEI), t1 >= t2, NaN, inf and extreme values
+vs.op.slt.general	spec	2/0	-	Set on less than (SLT), t1 < t2, ordinary values
+vs.op.slt.special	spec	2/0	-	Set on less than (SLT), t1 < t2, NaN, inf and extreme values
+vs.op.slti.general	spec	2/0	-	Set on less than, inverted (SLTI), t1 < t2, ordinary values
+vs.op.slti.special	spec	2/0	-	Set on less than, inverted (SLTI), t1 < t2, NaN, inf and extreme values
+vs.op.max.general	spec	2/0	-	Maximum (MAX), max(t1, t2), ordinary values
+vs.op.max.special	spec	2/0	-	Maximum (MAX), max(t1, t2), NaN, inf and extreme values
+vs.op.min.general	spec	2/0	-	Minimum (MIN), min(t1, t2), ordinary values
+vs.op.min.special	spec	2/0	-	Minimum (MIN), min(t1, t2), NaN, inf and extreme values
+vs.op.mad.general	spec	2/0	-	Multiply-add (MAD), t1 * t2 + t3, ordinary values
+vs.op.mad.special	spec	2/0	-	Multiply-add (MAD), t1 * t2 + t3, NaN, inf and extreme values
+vs.op.madi.general	spec	2/0	-	Multiply-add, inverted (MADI), t1 * t2 + t3, ordinary values
+vs.op.flr.general	spec	2/0	-	Floor (FLR), floor(t1), ordinary values
+vs.op.flr.special	spec	2/0	-	Floor (FLR), floor(t1), NaN, inf and extreme values
+vs.op.litp.general	spec	2/0	-	Lighting (LITP), (max(t1.x, 0), t1.y, 0, max(t1.w, 0)), ordinary values
+vs.op.litp.special	spec	2/0	-	Lighting (LITP), (max(t1.x, 0), t1.y, 0, max(t1.w, 0)), NaN, inf and extreme values
+vs.op.rcp.positive	spec	16/0	-	Reciprocal (RCP), 1 / t1, positive values
+vs.op.rcp.general	spec	16/0	-	Reciprocal (RCP), 1 / t1, ordinary values
+vs.op.rcp.special	spec	16/0	-	Reciprocal (RCP), 1 / t1, NaN, inf and extreme values
+vs.op.rsq.positive	spec	16/0	-	Reciprocal square root (RSQ), 1 / sqrt(t1), positive values
+vs.op.rsq.special	spec	16/0	-	Reciprocal square root (RSQ), 1 / sqrt(t1), NaN, inf and extreme values
+vs.op.ex2.range	spec	16/0	-	Power of two (EX2), 2^t1, exponents from -20 to 3
+vs.op.ex2.special	spec	16/0	-	Power of two (EX2), 2^t1, NaN, inf and extreme values
+vs.op.lg2.positive	spec	16/0	-	Base 2 logarithm (LG2), log2(t1), positive values
+vs.op.lg2.special	spec	16/0	-	Base 2 logarithm (LG2), log2(t1), NaN, inf and extreme values
+vs.modifier.swizzle_src1	spec	2/0	-	Addition (ADD), t1.wzyx + t2, swizzled first source
+vs.modifier.swizzle_src2	spec	2/0	-	Multiplication (MUL), t1 * t2.yxwz, swizzled second source
+vs.modifier.negate_src1	spec	2/0	-	Addition (ADD), -t1 + t2, negated first source
+vs.modifier.negate_src2	spec	2/0	-	Multiplication (MUL), t1 * -t2.zwxy, negated and swizzled second source
+vs.modifier.mad_negate_src3	spec	2/0	-	Multiply-add (MAD), t1 * t2 - t3, negated third source
+vs.modifier.mad_swizzles	spec	2/0	-	Multiply-add (MAD), -t1.yyxx * t2.wzyx + t3.zxwy, swizzles on every source
+vs.modifier.mask_xz	spec	2/0	-	Move then masked addition (MOV, ADD), o = t3, o.xz = t1 + t2
+vs.modifier.mask_w	spec	2/0	-	Move then masked addition (MOV, ADD), o = t3, o.w = t1 + t2
+vs.modifier.mask_yzw	spec	2/0	-	Move then masked addition (MOV, ADD), o = t3, o.yzw = t1 + t2
+vs.modifier.swizzle_repeat	spec	2/0	-	Addition (ADD), t1.xxxx + t2.wwww, one component repeated
+vs.input.add_i1_i2	quirk	2/0	-	Addition (ADD), i1 + i2, the GPU reads i1 for both
+vs.input.add_i2_i1	quirk	2/0	-	Addition (ADD), i2 + i1, the GPU reads i2 for both
+vs.input.mad_i1_i2_i3	quirk	2/0	-	Multiply-add (MAD), i1 * i2 + i3, the GPU reads i1 for all three
+vs.input.mad_i1_i3_i1	quirk	2/0	-	Multiply-add (MAD), i1 * i3 + i1, the GPU reads i1 for all three
+vs.input.add_i1_i1	spec	2/0	-	Addition (ADD), i1 + i1.wzyx, one input register
+vs.input.add_i1_i2_nops	quirk	2/0	-	Addition (ADD), i1 + i2 after 8 NOPs, the GPU reads i1 for both
+vs.hazard.mul_add	spec	2/0	-	Multiplication then addition (MUL, ADD), t4 = t1 * t2, t4 + t1, no gap
+vs.hazard.dp4_mul	spec	2/0	-	Dot product then multiplication (DP4, MUL), t4 = t1 . t2, t4 * t3, no gap
+vs.hazard.rcp_mul	spec	2/0	-	Reciprocal then multiplication (RCP, MUL), t4 = 1 / t2.y, t4 * t1, no gap
+vs.hazard.ex2_add	spec	2/0	-	Power of two then addition (EX2, ADD), t4 = 2^t3.z, t4 + t1, no gap
+vs.hazard.mask_read	spec	2/0	-	Partial move then addition (MOV, ADD), t4 = t1, t4.xz = t2.xz, t4 + t4.wzyx, no gap
+vs.hazard.mul_add_nops	spec	2/0	-	Multiplication then addition (MUL, ADD), t4 = t1 * t2, t4 + t1, 8 NOPs apart
+vs.hazard.dp4_mul_nops	spec	2/0	-	Dot product then multiplication (DP4, MUL), t4 = t1 . t2, t4 * t3, 8 NOPs apart
+vs.hazard.rcp_mul_nops	spec	2/0	-	Reciprocal then multiplication (RCP, MUL), t4 = 1 / t2.y, t4 * t1, 8 NOPs apart
+vs.hazard.ex2_add_nops	spec	2/0	-	Power of two then addition (EX2, ADD), t4 = 2^t3.z, t4 + t1, 8 NOPs apart
+vs.hazard.mask_read_nops	spec	2/0	-	Partial move then addition (MOV, ADD), t4 = t1, t4.xz = t2.xz, t4 + t4.wzyx, 8 NOPs apart
+vs.uniform.src1	spec	2/0	-	Addition (ADD), u5 + t1, uniform as the first source
+vs.uniform.src2_inverted	spec	0/0	-	Set on greater or equal, inverted (SGEI), t1 >= u3.zyxw, uniform as the second source
+vs.uniform.mad_src2	spec	2/0	-	Multiply-add (MAD), t1 * u7 + t2, uniform as the second source
+vs.uniform.madi_src3	spec	2/0	-	Multiply-add, inverted (MADI), t1 * t2 + u2, uniform as the third source
+vs.uniform.c95	spec	2/0	-	Addition (ADD), u95 + t1, last float uniform
+vs.uniform.f24_transfer	spec	2/0	-	Float uniforms uploaded as float24
+vs.uniform.index96	quirk	2/0	-	Every float uniform after a write to the undefined index 96
+vs.uniform.index127	quirk	2/0	-	Every float uniform after a write to the undefined index 127
+vs.uniform.index128	quirk	2/0	-	Every float uniform after a write to the undefined index 128
+vs.uniform.index255	quirk	2/0	-	Every float uniform after a write to the undefined index 255
+vs.uniform.past_c95	quirk	2/0	-	Every float uniform after a transfer that goes past u95
+vs.relative.a0	spec	0/0	-	Relative uniforms (MOVA), a0 = t1.xy, o = u[10 + a0.x], o.zw += u[2 + a0.y].zw * 0.25
+vs.relative.inverted	spec	0/0	-	Relative uniform, inverted (DPHI), as relative.a0, then o.w = t1.xyz1 . u[4 + a0.x]
+vs.relative.mova_x_only	illdef	0/0	-	Relative uniforms (MOVA), a0 = u48.xy, a0.x = t1.x, then as relative.a0, a0.y stays -1
+vs.cmp.eq	spec	0/0	-	Compare (CMP), a = t1.x == t2.x, b = t1.y == t2.y, gives a, b, a || b, a && b
+vs.cmp.ne	spec	0/0	-	Compare (CMP), a = t1.x != t2.x, b = t1.y != t2.y, gives a, b, a || b, a && b
+vs.cmp.lt	spec	0/0	-	Compare (CMP), a = t1.x < t2.x, b = t1.y < t2.y, gives a, b, a || b, a && b
+vs.cmp.le	spec	0/0	-	Compare (CMP), a = t1.x <= t2.x, b = t1.y <= t2.y, gives a, b, a || b, a && b
+vs.cmp.gt	spec	0/0	-	Compare (CMP), a = t1.x > t2.x, b = t1.y > t2.y, gives a, b, a || b, a && b
+vs.cmp.ge	spec	0/0	-	Compare (CMP), a = t1.x >= t2.x, b = t1.y >= t2.y, gives a, b, a || b, a && b
+vs.cmp.unk6	quirk	0/0	-	Compare (CMP), a = t1.x op6 t2.x, b = t1.y op6 t2.y, gives a, b, a || b, a && b
+vs.cmp.unk7	quirk	0/0	-	Compare (CMP), a = t1.x op7 t2.x, b = t1.y op7 t2.y, gives a, b, a || b, a && b
+vs.cmp.mixed_lt_eq	spec	0/0	-	Compare (CMP), a = t1.y < t2.w, b = t1.x == t2.z, gives !a, !b, !a || b, a && !b
+vs.cmp.mixed_ge_ne	spec	0/0	-	Compare (CMP), a = t1.y >= t2.w, b = t1.x != t2.z, gives !a, !b, !a || b, a && !b
+vs.flow.ifu_true	spec	0/0	-	If on a uniform (IFU), b0 true { x += 3 }, y += 1
+vs.flow.ifu_false	spec	0/0	-	If on a uniform (IFU), b1 false { x += 3 }, y += 1
+vs.flow.ifu_else	spec	0/0	-	If else on a uniform (IFU), b1 false { x += 3 } else { y += 5, z += 2 }, w += 1
+vs.flow.ifu_nested	spec	0/0	-	Nested IFU, b0 true { x += 2, b1 false { y += 7 } else { z += 4 }, w += 3 }
+vs.flow.ifc_else	spec	0/0	-	If else on CMP (IFC), t1.x < t2.x && t1.y >= t2.y { xy += 6 } else { zw += 9 }
+vs.flow.call	spec	0/0	-	Subroutine (CALL), x += 1, call { y += 2 }, w += 2
+vs.flow.callu	spec	0/0	-	Call on a uniform (CALLU), x += 1, b0 true { y += 2 }, b1 false { z += 6 }, w += 2
+vs.flow.callc	spec	0/0	-	Call on CMP (CALLC), x += 1, t1.x > t2.x { y += 2 }, !(t1.y > t2.y) { z += 6 }, w += 2
+vs.flow.call_nested	spec	0/0	-	Nested CALL, x += 1, call { y += 2, call { z += 3 }, y += 4 }, w += 2
+vs.flow.jmpu	spec	0/0	-	Jump on a uniform (JMPU), b0 true skips { x += 3, y += 4 }, z += 5
+vs.flow.jmpu_not	spec	0/0	-	Jump on a uniform, inverted (JMPU), !b2 false skips { x += 3, y += 4 }, z += 5
+vs.flow.jmpc	spec	0/0	-	Jump on CMP (JMPC), t1.x <= t2.x || t1.y <= t2.y skips { xy += 3 }, zw += 2
+vs.flow.loop	spec	0/0	-	Loop (LOOP), 3 times { x += 1, y += t1.x }
+vs.flow.loop_al	spec	0/0	-	Loop (LOOP), aL = 1, 4, 7 { xyz += u[aL].xzw }, uniforms indexed by aL
+vs.flow.loop_zero	spec	0/0	-	Loop (LOOP), count 0 runs once { x += 1, y += t1.x }
+vs.flow.loop_nested	spec	0/0	-	Nested LOOP, aL = 1, 4, 7 { x += 1, aL = 0, 2, 4, 6 { y += u[aL].x }, z += u[aL].x }
+vs.flow.breakc	spec	0/0	-	Break on CMP (BREAKC), 256 times { x += 1, break if x >= t1.x, y += 1 }
+vs.flow.break_in_if	spec	0/0	-	Break inside an IFC (BREAK), 256 times { x += 1, if x >= t1.x { break }, y += 1 }
+vs.flow.loop_256	spec	0/0	-	Loop (LOOP), 256 times { x += 0.25 }, longest loop
+vs.flow.entry_offset	spec	2/0	-	Program entry point after another program
+vs.outmap.gap	spec	2/0	-	Disabled output register between position and colour
+vs.outmap.split_color	spec	2/0	-	Colour split over two output registers
+# Unmapped semantics keep what an earlier draw left
+vs.outmap.unmapped_alpha	illdef	2/0	ub	Colour alpha mapped by no output
+vs.outmap.unmapped_color	illdef	2/0	ub	Colour mapped by no output
+vs.outmap.duplicate	quirk	2/0	-	Colour red mapped by two outputs
+vs.outmap.o15	spec	2/0	-	Colour from output register o15
+vs.outmap.position_reversed	spec	2/0	-	Position components mapped in reverse order
+vs.outmap.semantic_0x11	quirk	2/0	-	Constant output mapped to the undefined semantic 0x11, after the colour
+vs.outmap.semantic_0x15	quirk	2/0	-	Constant output mapped to the undefined semantic 0x15, after the colour
+# Azahar asserts on the semantics from 0x18 on
+vs.outmap.semantic_0x18	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x18, after the colour
+vs.outmap.semantic_0x19	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x19, after the colour
+vs.outmap.semantic_0x1a	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1A, after the colour
+vs.outmap.semantic_0x1b	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1B, after the colour
+vs.outmap.semantic_0x1c	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1C, after the colour
+vs.outmap.semantic_0x1d	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1D, after the colour
+vs.outmap.semantic_0x1e	quirk	2/0	crash_emu	Constant output mapped to the undefined semantic 0x1E, after the colour
+# Attributes with their clock off keep what an earlier draw left
+vs.clock.color_off	illdef	2/0	ub	Colour attribute clock off
+vs.clock.texcoord0_off	illdef	2/0	ub	Texture coordinate 0 attribute clock off
+vs.output.first.o0_x	quirk	2/8	-	Position x written again after a full write
+vs.output.first.o0_x_nops	quirk	2/8	-	Position x written again 8 NOPs after a full write
+vs.output.first.o0_x_last	quirk	2/8	-	Position x written again at the end of the program
+vs.output.first.o1_x	quirk	2/8	-	Colour red written again after a full write
+vs.output.first.o1_x_mad	quirk	2/8	-	Colour red written again by a MAD after a full write
+vs.output.first.o1_ifc_one	quirk	2/8	-	Colour red written again for one vertex inside an IFC
+vs.output.first.o1_xy	quirk	2/8	-	Colour red and green written again after a full write
+vs.output.first.o1_xyz	quirk	2/8	-	Colour red, green and blue written again after a full write
+vs.output.split.o1	spec	2/8	-	Colour output written in two halves
+vs.output.split.o1_overlap	quirk	2/8	-	Colour output written in two parts that share green
+vs.output.split.o1_xy_twice	quirk	2/8	-	Colour red and green written twice before the other half
+vs.output.split.o1_then_x	quirk	2/8	-	Colour red written again after both halves
+# These two draw or hang depending on the draws before them
+vs.output.hang.o1	illdef	2/8	ub	Whole colour output written twice
+vs.output.hang.o0	illdef	2/8	ub	Whole position output written twice
+vs.output.hang.o1_nops	quirk	2/8	-	Whole colour output written twice, 8 NOPs apart
+vs.output.hang.o1_one_vertex	quirk	2/8	-	Whole colour output written twice for one vertex
+vs.output.hang.two_draws	illdef	2/8	-	Whole colour output written twice, in two draws
+vs.output.hang.unmasked	illdef	2/8	-	Output outside the output mask written twice
+vs.output.hang.two_draws_nop4	illdef	2/8	-	Whole colour output written twice, 4 NOPs apart, in two draws
+vs.output.hang.two_draws_nop5	quirk	2/8	-	Whole colour output written twice, 5 NOPs apart, in two draws
+vs.output.hang.two_draws_mov4	illdef	2/8	-	Whole colour output written twice, 4 MOVs apart, in two draws
+vs.output.hang.two_draws_mov5	quirk	2/8	-	Whole colour output written twice, 5 MOVs apart, in two draws
+vs.output.unwritten.plain	spec	2/8	-	Reference with every output component written
+vs.output.unwritten.ifc_all	spec	2/8	-	Colour output written inside an IFC that every vertex takes
+vs.output.unwritten.ifc_else	spec	2/8	-	Colour output written in both branches of an IFC
+# An unmasked output's semantic keeps the last value an earlier draw wrote
+vs.output.unwritten.unmasked	illdef	2/8	ub	Unwritten colour output outside the output mask
+vs.output.unwritten.w_unmapped	illdef	2/8	-	Unwritten colour alpha that no semantic maps
+vs.output.unwritten.never_o1	illdef	2/8	-	Colour output never written
+vs.output.unwritten.w_unwritten	illdef	2/8	-	Colour alpha never written
+vs.output.unwritten.y_unwritten	illdef	2/8	-	Colour green never written
+vs.stale.temp.never	illdef	2/8	ub	Vertex shader temporary left by an earlier draw
+# The same draw writes what this one and temp.chain read
+vs.stale.temp.once	quirk	2/8	-	Vertex shader temporary written by the first vertices only
+vs.stale.temp.chain	quirk	2/8	-	Vertex shader temporary left by an earlier vertex
+vs.stale.input.same_list	illdef	2/8	ub	Input register not loaded, left by an earlier draw
+vs.stale.input.submit	illdef	2/8	ub	Input register not loaded, left by an earlier command list
+gs.point.pass	spec	2/8	-	Geometry shader passing its triangles through
+gs.point.subdivide	spec	2/8	-	Geometry shader splitting each triangle in four
+gs.point.winding	spec	2/8	-	Geometry shader inverted winding under culling
+gs.point.bool_uniform	spec	2/8	-	Geometry shader branches on boolean uniforms
+gs.point.two_primitives	spec	2/8	-	Geometry shader emitting two triangles per input
+gs.point.slot_reuse	spec	2/8	-	Geometry shader triangles that reuse earlier emit slots
+gs.point.no_prim_flag	spec	2/8	-	Geometry shader triangles emitted without the primitive flag, only their moved copies show
+gs.point.two_inputs	quirk	2/8	-	Geometry shader instructions reading two input registers
+gs.loop.i0	spec	2/8	-	Geometry shader loop on integer uniform 0 that emits a triangle in cells 0 and 1 of 8
+gs.loop.i1	spec	2/8	-	Geometry shader loop on integer uniform 1 that emits a triangle in cells 1, 3 and 5 of 8
+gs.loop.i2	spec	2/8	-	Geometry shader loop on integer uniform 2 that emits a triangle in cells 0, 2, 4 and 6 of 8
+gs.loop.i3	spec	2/8	-	Geometry shader loop on integer uniform 3 that emits a triangle in cells 3 to 7 of 8
+# Azahar asserts on the undefined geometry stage and primitive modes
+gs.mode.stage1	quirk	2/8	crash_emu	Undefined geometry stage mode 1 with a geometry shader set up
+gs.mode.primitive3	quirk	2/8	crash_emu	Undefined geometry shader primitive mode 3
+gs.mode.stage3	quirk	2/8	crash_emu	Undefined geometry stage mode 3 with a geometry shader set up
+gs.variable.fan	spec	2/8	-	Fans from the geometry shader variable primitive mode
+gs.fixed.quad	illdef	2/8	-	Quads from the geometry shader fixed primitive mode
+gs.fixed.winding_cull	illdef	2/8	-	Geometry shader fixed primitive mode, inverted winding under culling
+gs.stale.skip1	quirk	2/8	-	Geometry shader colour not written before the second emit
+gs.stale.only0	quirk	2/8	-	Geometry shader colour written before the first emit only
+gs.stale.none	illdef	2/8	ub	Geometry shader colour never written
+gs.stale.partial	quirk	2/8	-	Geometry shader colour with only red written before the second emit
+gs.stale.pos_skip1	quirk	2/8	-	Geometry shader position not written before the second emit
+gs.stale.temp	quirk	2/8	-	Geometry shader temporary left by the previous invocation
+gs.stale.six_emits	quirk	2/8	-	Geometry shader colour written for the first three of six emits
+gs.stale.control	spec	2/8	-	Reference with every geometry shader output written
+gs.output.o1_x_twice	quirk	2/8	-	Geometry shader colour red written again before an emit
+gs.output.o1_twice	quirk	2/8	-	Whole geometry shader colour written twice before an emit
+tex.format.unit0.rgba8	spec	0/0	-	RGBA8 texture on unit 0
+tex.format.unit0.rgb8	spec	0/0	-	RGB8 texture on unit 0
+tex.format.unit0.rgb5a1	spec	0/0	-	RGB5A1 texture on unit 0
+tex.format.unit0.rgb565	spec	0/0	-	RGB565 texture on unit 0
+tex.format.unit0.rgba4	spec	0/0	-	RGBA4 texture on unit 0
+tex.format.unit0.la8	spec	0/0	-	LA8 texture on unit 0
+tex.format.unit0.hilo8	spec	0/0	-	HILO8 texture on unit 0
+tex.format.unit0.l8	spec	0/0	-	L8 texture on unit 0
+tex.format.unit0.a8	spec	0/0	-	A8 texture on unit 0
+tex.format.unit0.la4	spec	0/0	-	LA4 texture on unit 0
+tex.format.unit0.l4	spec	0/0	-	L4 texture on unit 0
+tex.format.unit0.a4	spec	0/0	-	A4 texture on unit 0
+tex.format.unit0.etc1	spec	0/0	-	ETC1 texture on unit 0
+tex.format.unit0.etc1a4	spec	0/0	-	ETC1A4 texture on unit 0
+# Azahar's rasterizer cache asserts on the undefined formats
+tex.format.unit0.mode14	quirk	0/0	crash_emu	Undefined texture format 14 on unit 0, RGBA8 texture
+tex.format.unit0.mode15	quirk	0/0	crash_emu	Undefined texture format 15 on unit 0, RGBA8 texture
+tex.format.unit1.rgba8	spec	0/0	-	RGBA8 texture on unit 1
+tex.format.unit1.rgb8	spec	0/0	-	RGB8 texture on unit 1
+tex.format.unit1.rgb5a1	spec	0/0	-	RGB5A1 texture on unit 1
+tex.format.unit1.rgb565	spec	0/0	-	RGB565 texture on unit 1
+tex.format.unit1.rgba4	spec	0/0	-	RGBA4 texture on unit 1
+tex.format.unit1.la8	spec	0/0	-	LA8 texture on unit 1
+tex.format.unit1.hilo8	spec	0/0	-	HILO8 texture on unit 1
+tex.format.unit1.l8	spec	0/0	-	L8 texture on unit 1
+tex.format.unit1.a8	spec	0/0	-	A8 texture on unit 1
+tex.format.unit1.la4	spec	0/0	-	LA4 texture on unit 1
+tex.format.unit1.l4	spec	0/0	-	L4 texture on unit 1
+tex.format.unit1.a4	spec	0/0	-	A4 texture on unit 1
+tex.format.unit1.etc1	spec	0/0	-	ETC1 texture on unit 1
+tex.format.unit1.etc1a4	spec	0/0	-	ETC1A4 texture on unit 1
+tex.format.unit1.mode14	quirk	0/0	crash_emu	Undefined texture format 14 on unit 1, RGBA8 texture
+tex.format.unit1.mode15	quirk	0/0	crash_emu	Undefined texture format 15 on unit 1, RGBA8 texture
+tex.format.unit2.rgba8	spec	0/0	-	RGBA8 texture on unit 2
+tex.format.unit2.rgb8	spec	0/0	-	RGB8 texture on unit 2
+tex.format.unit2.rgb5a1	spec	0/0	-	RGB5A1 texture on unit 2
+tex.format.unit2.rgb565	spec	0/0	-	RGB565 texture on unit 2
+tex.format.unit2.rgba4	spec	0/0	-	RGBA4 texture on unit 2
+tex.format.unit2.la8	spec	0/0	-	LA8 texture on unit 2
+tex.format.unit2.hilo8	spec	0/0	-	HILO8 texture on unit 2
+tex.format.unit2.l8	spec	0/0	-	L8 texture on unit 2
+tex.format.unit2.a8	spec	0/0	-	A8 texture on unit 2
+tex.format.unit2.la4	spec	0/0	-	LA4 texture on unit 2
+tex.format.unit2.l4	spec	0/0	-	L4 texture on unit 2
+tex.format.unit2.a4	spec	0/0	-	A4 texture on unit 2
+tex.format.unit2.etc1	spec	0/0	-	ETC1 texture on unit 2
+tex.format.unit2.etc1a4	spec	0/0	-	ETC1A4 texture on unit 2
+tex.format.unit2.mode14	quirk	0/0	crash_emu	Undefined texture format 14 on unit 2, RGBA8 texture
+tex.format.unit2.mode15	quirk	0/0	crash_emu	Undefined texture format 15 on unit 2, RGBA8 texture
+tex.etc1_flag.etc1_0	quirk	0/0	-	ETC1 texture with the ETC1 bits of the parameter register at 0
+tex.etc1_flag.etc1_1	quirk	0/0	-	ETC1 texture with the ETC1 bits of the parameter register at 1
+tex.etc1_flag.etc1_3	quirk	0/0	-	ETC1 texture with the ETC1 bits of the parameter register at 3
+tex.etc1_flag.rgba8_2	quirk	0/0	-	RGBA8 texture with the ETC1 bits of the parameter register at 2
+tex.etc1_flag.rgba8_3	quirk	0/0	-	RGBA8 texture with the ETC1 bits of the parameter register at 3
+tex.unit.coord.unit1	spec	0/0	-	Texture unit 1 with its own coordinates
+tex.unit.coord.unit2	spec	0/0	-	Texture unit 2 with its own coordinates
+tex.unit.coord.unit2_from_tc1	spec	0/0	-	Texture unit 2 with the coordinates of unit 1
+tex.unit.disabled.rgba8_8x8	quirk	0/0	-	RGBA8 8x8 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.rgba8_32x32	quirk	0/0	-	RGBA8 32x32 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.rgba8_64x16	quirk	0/0	-	RGBA8 64x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.rgb565	quirk	0/0	-	RGB565 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.rgb8	quirk	0/0	-	RGB8 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.la4	quirk	0/0	-	LA4 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.a8	quirk	0/0	-	A8 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.l4	quirk	0/0	-	L4 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.etc1	quirk	0/0	-	ETC1 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+tex.unit.disabled.etc1a4	quirk	0/0	-	ETC1A4 16x16 above, unit 0 disabled lower left, top right texel lower right, same colour
+# One unit of rounding per stage
+tex.unit.all.rgba8	spec	3/0	-	RGBA8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.rgb8	spec	3/0	-	RGB8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.rgb5a1	spec	3/0	-	RGB5A1, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.rgb565	spec	3/0	-	RGB565, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.rgba4	spec	3/0	-	RGBA4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.la8	spec	3/0	-	LA8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.hilo8	spec	3/0	-	HILO8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.l8	spec	3/0	-	L8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.a8	spec	3/0	-	A8, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.la4	spec	3/0	-	LA4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.l4	spec	3/0	-	L4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.a4	spec	3/0	-	A4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.etc1	spec	3/0	-	ETC1, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+tex.unit.all.etc1a4	spec	3/0	-	ETC1A4, unit0 / 3 + unit1 / 3 + unit2 / 3, unit 1 mirrored in u, unit 2 in v
+# The software renderer reads level 0 here
+tex.unit.params.1	spec	0/0	-	Unit 1 with a wrap, border and minimum level unlike unit 0
+tex.unit.params.2	spec	0/0	-	Unit 2 with a wrap, border and minimum level unlike unit 0
+tex.mix4.safe.l4_a4.aa	spec	2/0	-	4-bit textures together, L4 and A4 in VRAM bank A
+tex.mix4.safe.l4_rgba8.ab	spec	2/0	-	4-bit texture with a wider one, L4 and RGBA8 in different VRAM banks
+# Azahar's software renderer can crash with one texture in VRAM and the other in FCRAM
+tex.mix4.safe.l4_rgba8.af	spec	2/0	crash_emu	4-bit texture with a wider one, L4 in VRAM, RGBA8 in FCRAM
+tex.mix4.safe.l4_rgba8.ff	spec	2/0	-	4-bit texture with a wider one, L4 and RGBA8 in FCRAM
+# The corruption can carry over to later tests
+tex.mix4.corrupt.l4_rgba8.aa	illdef	2/0	reset_after	4-bit texture corruption, L4 and RGBA8 in VRAM bank A
+tex.mix4.corrupt.l4_rgba8.bb	illdef	2/0	reset_after	4-bit texture corruption, L4 and RGBA8 in VRAM bank B
+tex.mix4.corrupt.rgba8_l4.aa	illdef	2/0	ub,reset_after	4-bit texture corruption, RGBA8 and L4 in VRAM bank A
+tex.mix4.corrupt.l4_l8.aa	illdef	2/0	reset_after	4-bit texture corruption, L4 and L8 in VRAM bank A
+tex.mix4.corrupt.l4_la4.aa	illdef	2/0	reset_after	4-bit texture corruption, L4 and LA4 in VRAM bank A
+tex.mix4.corrupt.la4_l4.aa	illdef	2/0	ub,reset_after	4-bit texture corruption, LA4 and L4 in VRAM bank A
+tex.mix4.corrupt.la4_l4_a4.aba	illdef	2/0	ub,reset_after	4-bit texture corruption, LA4 and A4 in VRAM bank A, L4 in bank B
+tex.mix4.corrupt.la4_l4_a4.aaa	illdef	2/0	ub,reset_after	4-bit texture corruption, LA4, L4 and A4 in VRAM bank A
+tex.mix4.corrupt.l4_la4_a4.aaa	illdef	2/0	reset_after	4-bit texture corruption, L4, LA4 and A4 in VRAM bank A
+tex.mix4.corrupt.la4_a4_l4.aaa	illdef	2/0	ub,reset_after	4-bit texture corruption, LA4, A4 and L4 in VRAM bank A
+tex.mix4.corrupt.l4_a4_la4.aaa	illdef	2/0	ub,reset_after	4-bit texture corruption, L4, A4 and LA4 in VRAM bank A
+tex.mix4.corrupt.a4_la4_l4.aaa	illdef	2/0	reset_after	4-bit texture corruption, A4, LA4 and L4 in VRAM bank A
+tex.mix4.corrupt.a4_l4_la4.aaa	illdef	2/0	ub,reset_after	4-bit texture corruption, A4, L4 and LA4 in VRAM bank A
+tex.mix4.corrupt.l4_rgba8_8x8.s0	illdef	2/0	reset_after	4-bit texture corruption, 8x8 L4 and RGBA8, L4 aligned to 128 bytes
+tex.mix4.corrupt.l4_rgba8_8x8.s16	illdef	2/0	reset_after	4-bit texture corruption, 8x8 L4 and RGBA8, L4 16 bytes past alignment
+tex.mix4.corrupt.l4_rgba8_8x8.s32	illdef	2/0	reset_after	4-bit texture corruption, 8x8 L4 and RGBA8, L4 32 bytes past alignment
+tex.mix4.corrupt.l4_rgba8_8x8.s48	illdef	2/0	reset_after	4-bit texture corruption, 8x8 L4 and RGBA8, L4 48 bytes past alignment
+tex.wrap.s_clamp_edge.t_clamp_edge	spec	2/8	-	Wrap modes, clamp to edge on s, clamp to edge on t
+tex.wrap.s_clamp_edge.t_clamp_border	spec	2/8	-	Wrap modes, clamp to edge on s, clamp to border on t
+tex.wrap.s_clamp_edge.t_repeat	spec	2/8	-	Wrap modes, clamp to edge on s, repeat on t
+tex.wrap.s_clamp_edge.t_mirror	spec	2/8	-	Wrap modes, clamp to edge on s, mirrored repeat on t
+tex.wrap.s_clamp_edge.t_mode4	quirk	2/8	-	Wrap modes, clamp to edge on s, undocumented mode 4 on t
+tex.wrap.s_clamp_edge.t_mode5	quirk	2/8	-	Wrap modes, clamp to edge on s, undocumented mode 5 on t
+tex.wrap.s_clamp_edge.t_mode6	quirk	2/8	-	Wrap modes, clamp to edge on s, undocumented mode 6 on t
+tex.wrap.s_clamp_edge.t_mode7	quirk	2/8	-	Wrap modes, clamp to edge on s, undocumented mode 7 on t
+tex.wrap.s_clamp_border.t_clamp_edge	spec	2/8	-	Wrap modes, clamp to border on s, clamp to edge on t
+tex.wrap.s_clamp_border.t_clamp_border	spec	2/8	-	Wrap modes, clamp to border on s, clamp to border on t
+tex.wrap.s_clamp_border.t_repeat	spec	2/8	-	Wrap modes, clamp to border on s, repeat on t
+tex.wrap.s_clamp_border.t_mirror	spec	2/8	-	Wrap modes, clamp to border on s, mirrored repeat on t
+tex.wrap.s_clamp_border.t_mode4	quirk	2/8	-	Wrap modes, clamp to border on s, undocumented mode 4 on t
+tex.wrap.s_clamp_border.t_mode5	quirk	2/8	-	Wrap modes, clamp to border on s, undocumented mode 5 on t
+tex.wrap.s_clamp_border.t_mode6	quirk	2/8	-	Wrap modes, clamp to border on s, undocumented mode 6 on t
+tex.wrap.s_clamp_border.t_mode7	quirk	2/8	-	Wrap modes, clamp to border on s, undocumented mode 7 on t
+tex.wrap.s_repeat.t_clamp_edge	spec	2/8	-	Wrap modes, repeat on s, clamp to edge on t
+tex.wrap.s_repeat.t_clamp_border	spec	2/8	-	Wrap modes, repeat on s, clamp to border on t
+tex.wrap.s_repeat.t_repeat	spec	2/8	-	Wrap modes, repeat on s, repeat on t
+tex.wrap.s_repeat.t_mirror	spec	2/8	-	Wrap modes, repeat on s, mirrored repeat on t
+tex.wrap.s_repeat.t_mode4	quirk	2/8	-	Wrap modes, repeat on s, undocumented mode 4 on t
+tex.wrap.s_repeat.t_mode5	quirk	2/8	-	Wrap modes, repeat on s, undocumented mode 5 on t
+tex.wrap.s_repeat.t_mode6	quirk	2/8	-	Wrap modes, repeat on s, undocumented mode 6 on t
+tex.wrap.s_repeat.t_mode7	quirk	2/8	-	Wrap modes, repeat on s, undocumented mode 7 on t
+tex.wrap.s_mirror.t_clamp_edge	spec	2/8	-	Wrap modes, mirrored repeat on s, clamp to edge on t
+tex.wrap.s_mirror.t_clamp_border	spec	2/8	-	Wrap modes, mirrored repeat on s, clamp to border on t
+tex.wrap.s_mirror.t_repeat	spec	2/8	-	Wrap modes, mirrored repeat on s, repeat on t
+tex.wrap.s_mirror.t_mirror	spec	2/8	-	Wrap modes, mirrored repeat on s, mirrored repeat on t
+tex.wrap.s_mirror.t_mode4	quirk	2/8	-	Wrap modes, mirrored repeat on s, undocumented mode 4 on t
+tex.wrap.s_mirror.t_mode5	quirk	2/8	-	Wrap modes, mirrored repeat on s, undocumented mode 5 on t
+tex.wrap.s_mirror.t_mode6	quirk	2/8	-	Wrap modes, mirrored repeat on s, undocumented mode 6 on t
+tex.wrap.s_mirror.t_mode7	quirk	2/8	-	Wrap modes, mirrored repeat on s, undocumented mode 7 on t
+tex.wrap.s_mode4.t_clamp_edge	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, clamp to edge on t
+tex.wrap.s_mode4.t_clamp_border	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, clamp to border on t
+tex.wrap.s_mode4.t_repeat	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, repeat on t
+tex.wrap.s_mode4.t_mirror	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, mirrored repeat on t
+tex.wrap.s_mode4.t_mode4	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, undocumented mode 4 on t
+tex.wrap.s_mode4.t_mode5	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, undocumented mode 5 on t
+tex.wrap.s_mode4.t_mode6	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, undocumented mode 6 on t
+tex.wrap.s_mode4.t_mode7	quirk	2/8	-	Wrap modes, undocumented mode 4 on s, undocumented mode 7 on t
+tex.wrap.s_mode5.t_clamp_edge	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, clamp to edge on t
+tex.wrap.s_mode5.t_clamp_border	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, clamp to border on t
+tex.wrap.s_mode5.t_repeat	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, repeat on t
+tex.wrap.s_mode5.t_mirror	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, mirrored repeat on t
+tex.wrap.s_mode5.t_mode4	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, undocumented mode 4 on t
+tex.wrap.s_mode5.t_mode5	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, undocumented mode 5 on t
+tex.wrap.s_mode5.t_mode6	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, undocumented mode 6 on t
+tex.wrap.s_mode5.t_mode7	quirk	2/8	-	Wrap modes, undocumented mode 5 on s, undocumented mode 7 on t
+tex.wrap.s_mode6.t_clamp_edge	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, clamp to edge on t
+tex.wrap.s_mode6.t_clamp_border	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, clamp to border on t
+tex.wrap.s_mode6.t_repeat	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, repeat on t
+tex.wrap.s_mode6.t_mirror	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, mirrored repeat on t
+tex.wrap.s_mode6.t_mode4	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, undocumented mode 4 on t
+tex.wrap.s_mode6.t_mode5	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, undocumented mode 5 on t
+tex.wrap.s_mode6.t_mode6	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, undocumented mode 6 on t
+tex.wrap.s_mode6.t_mode7	quirk	2/8	-	Wrap modes, undocumented mode 6 on s, undocumented mode 7 on t
+tex.wrap.s_mode7.t_clamp_edge	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, clamp to edge on t
+tex.wrap.s_mode7.t_clamp_border	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, clamp to border on t
+tex.wrap.s_mode7.t_repeat	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, repeat on t
+tex.wrap.s_mode7.t_mirror	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, mirrored repeat on t
+tex.wrap.s_mode7.t_mode4	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, undocumented mode 4 on t
+tex.wrap.s_mode7.t_mode5	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, undocumented mode 5 on t
+tex.wrap.s_mode7.t_mode6	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, undocumented mode 6 on t
+tex.wrap.s_mode7.t_mode7	quirk	2/8	-	Wrap modes, undocumented mode 7 on s, undocumented mode 7 on t
+tex.wrap.wide_repeat	spec	0/0	-	Repeat of a 32x8 texture on t
+tex.wrap.tall_mirror	spec	0/0	-	Mirrored repeat of an 8x32 texture on s
+tex.border.rgba8	spec	1/0	-	RGBA8 texture inside a border colour
+tex.border.rgb8	spec	1/0	-	RGB8 texture inside a border colour
+# OpenGL rounds some RGB5A1 texels of this texture differently by 1
+tex.border.rgb5a1	spec	1/0	-	RGB5A1 texture inside a border colour
+tex.border.rgb565	spec	1/0	-	RGB565 texture inside a border colour
+tex.border.rgba4	spec	1/0	-	RGBA4 texture inside a border colour
+tex.border.la8	spec	1/0	-	LA8 texture inside a border colour
+tex.border.hilo8	spec	1/0	-	HILO8 texture inside a border colour
+tex.border.l8	spec	1/0	-	L8 texture inside a border colour
+tex.border.a8	spec	1/0	-	A8 texture inside a border colour
+tex.border.la4	spec	1/0	-	LA4 texture inside a border colour
+tex.border.l4	spec	1/0	-	L4 texture inside a border colour
+tex.border.a4	spec	1/0	-	A4 texture inside a border colour
+tex.border.etc1	spec	1/0	-	ETC1 texture inside a border colour
+tex.border.etc1a4	spec	1/0	-	ETC1A4 texture inside a border colour
+tex.filter.mag_linear	spec	4/16	-	Linear magnification filter
+tex.filter.min_linear	spec	4/16	-	Linear minification filter
+tex.filter.mag_linear_repeat	spec	4/16	-	Linear magnification filter across a repeat edge
+tex.filter.mip_level1	spec	4/16	-	Mipmap level 1 picked by the minification
+tex.filter.mip_level2	spec	4/16	-	Mipmap level 2 picked by the minification
+tex.filter.mip_linear	spec	4/16	-	Linear blend between two mipmap levels
+tex.filter.mip_bias	spec	4/16	-	Mipmap level bias of 1
+tex.filter.mip_negative_bias	spec	4/16	-	Mipmap level bias of -1
+tex.filter.mip_min_level	spec	4/16	-	Minimum mipmap level 3
+tex.filter.mip_max_level	spec	4/16	-	Maximum mipmap level 1
+tex.filter.mip_trilinear	spec	4/16	-	Trilinear filter over a checkerboard
+tex.lod_off.min_linear	quirk	4/16	-	Linear minification filter with the LOD calculation off
+tex.lod_off.mip_level2	quirk	4/16	-	Mipmap level selection with the LOD calculation off
+tex.lod_off.min_level	quirk	4/16	-	Minimum mipmap level with the LOD calculation off
+tex.lod_off.bias	quirk	4/16	-	Mipmap level bias with the LOD calculation off
+tex.mip_format.rgb8	spec	2/8	-	RGB8 mipmap levels 1 and 2
+tex.mip_format.rgb565	spec	2/8	-	RGB565 mipmap levels 1 and 2
+tex.mip_format.la4	spec	2/8	-	LA4 mipmap levels 1 and 2
+tex.mip_format.l4	spec	2/8	-	L4 mipmap levels 1 and 2
+tex.mip_format.etc1	spec	2/8	-	ETC1 mipmap levels 1 and 2
+tex.mip_format.etc1a4	spec	2/8	-	ETC1A4 mipmap levels 1 and 2
+# Azahar's software renderer reads outside the texture with a side of 0
+tex.size.w0	quirk	0/0	crash_emu	Unsupported texture size 0x16
+tex.size.h0	quirk	0/0	crash_emu	Unsupported texture size 16x0
+tex.size.w12	quirk	0/0	-	Unsupported texture size 12x16
+tex.size.h12	quirk	0/0	-	Unsupported texture size 16x12
+tex.size.w24_h24	quirk	0/0	-	Unsupported texture size 24x24
+tex.size.w4_h4	quirk	0/0	-	Unsupported texture size 4x4
+tex.size.w1536	quirk	0/0	-	Unsupported texture size 1536x8
+tex.size.h1536	quirk	0/0	-	Unsupported texture size 8x1536
+tex.level_limits.ordered	spec	2/8	-	Quads at mipmap levels 1 to 4 with the limits 1 and 3
+tex.level_limits.reversed	quirk	2/8	-	Quads at mipmap levels 1 to 4 with the minimum 3 above the maximum 1
+tex.cube.faces	spec	2/8	-	The six faces of a cube map
+tex.cube.shadow	spec	4/16	-	Shadow cube map comparison
+tex.cube.shadow_faces	spec	0/0	-	Shadow cube map with a different density on each face
+tex.cube.shadow_linear	spec	4/16	-	Shadow cube map with the linear filter
+tex.cube.mip_min_level	spec	2/8	-	Mipmap level 1 of a cube map
+tex.shadow2d.orthographic	spec	4/16	-	Orthographic 2D shadow map comparison
+tex.shadow2d.bias	spec	4/16	-	2D shadow map comparison with a bias
+tex.shadow2d.perspective	spec	4/16	-	Perspective 2D shadow map comparison
+tex.shadow2d.linear	spec	4/16	-	2D shadow map with the linear filter
+tex.projection	spec	2/8	-	Projected texture, coordinates divided by w
+tex.type.mode6	quirk	2/8	-	Undefined texture type 6 with a cube map bound and projected coordinates
+tex.type.mode7	quirk	2/8	-	Undefined texture type 7 with a cube map bound and projected coordinates
+tex.rtt.rgba8	spec	2/0	-	RGBA8 render target sampled as a texture
+tex.rtt.rgb8	spec	2/0	-	RGB8 render target sampled as a texture
+tex.rtt.rgb5a1	spec	2/0	-	RGB5A1 render target sampled as a texture
+tex.rtt.rgb565	spec	2/0	-	RGB565 render target sampled as a texture
+tex.rtt.rgba4	spec	2/0	-	RGBA4 render target sampled as a texture
+tex.rtt.rgb565_as_la8	spec	0/0	-	RGB565 render target sampled as LA8
+# The depth differs by a few units between renderers
+tex.rtt.d24s8_as_rgba8	spec	4/0	-	D24S8 depth buffer sampled as RGBA8
+tex.rtt.no_flush	illdef	2/0	-	Render target sampled without a framebuffer flush
+tex.rtt.stale_cache	illdef	2/0	-	Render target sampled with a stale texture cache
+# Dot products are within 3 (see ColorCombine), scales multiply the rounding, chains of stages add up
+tev.func.replace	spec	0/0	-	Combiner replace operation
+tev.func.modulate	spec	2/0	-	Combiner modulate operation
+tev.func.add	spec	2/0	-	Combiner add operation
+tev.func.add_signed	spec	2/0	-	Combiner signed add operation
+tev.func.lerp	spec	2/0	-	Combiner interpolate operation
+tev.func.subtract	spec	2/0	-	Combiner subtract operation
+tev.func.dot3_rgb	spec	3/0	-	Combiner RGB dot product operation
+tev.func.mad	spec	2/0	-	Combiner multiply then add operation
+tev.func.add_mul	spec	2/0	-	Combiner add then multiply operation
+tev.func.mode10	illdef	2/0	-	Undefined combiner operation 10 on the right, after a constant orange on the left
+tev.func.mode11	illdef	2/0	-	Undefined combiner operation 11 on the right, after a constant orange on the left
+tev.func.mode12	illdef	2/0	-	Undefined combiner operation 12 on the right, after a constant orange on the left
+tev.func.mode13	illdef	2/0	-	Undefined combiner operation 13 on the right, after a constant orange on the left
+tev.func.mode14	illdef	2/0	-	Undefined combiner operation 14 on the right, after a constant orange on the left
+tev.func.mode15	illdef	2/0	-	Undefined combiner operation 15 on the right, after a constant orange on the left
+tev.dot3.dot3_rgb_dot3_rgb	spec	3/0	-	RGB dot product for colour and alpha
+tev.dot3.dot3_rgba_dot3_rgba	spec	3/0	-	RGBA dot product for colour and alpha
+tev.dot3.dot3_rgba_dot3_rgb	quirk	3/0	-	RGBA dot product for colour, RGB dot product for alpha
+tev.dot3.dot3_rgb_dot3_rgba	quirk	3/0	-	RGB dot product for colour, RGBA dot product for alpha
+tev.dot3.replace_dot3_rgb	illdef	3/0	ub	Replace for colour, RGB dot product for alpha
+tev.dot3.replace_dot3_rgba	illdef	3/0	ub	Replace for colour, RGBA dot product for alpha
+tev.dot3.modulate_dot3_rgb	illdef	3/0	ub	Modulate for colour, RGB dot product for alpha
+tev.dot3.modulate_dot3_rgba	illdef	3/0	ub	Modulate for colour, RGBA dot product for alpha
+tev.dot3.dot3_rgba_replace	illdef	0/0	ub	RGBA dot product for colour, replace for alpha
+tev.dot3.dot3_rgba_modulate	illdef	0/0	ub	RGBA dot product for colour, modulate for alpha
+tev.dot3.seeded.replace_dot3_rgb	illdef	3/0	-	Replace for colour, RGB dot product for alpha, after a known dot product
+tev.dot3.seeded.replace_dot3_rgba	illdef	3/0	-	Replace for colour, RGBA dot product for alpha, after a known dot product
+tev.dot3.seeded.modulate_dot3_rgb	illdef	3/0	-	Modulate for colour, RGB dot product for alpha, after a known dot product
+tev.dot3.seeded.modulate_dot3_rgba	illdef	3/0	-	Modulate for colour, RGBA dot product for alpha, after a known dot product
+tev.dot3.seeded.dot3_rgba_replace	illdef	0/0	ub	RGBA dot product for colour, replace for alpha, after a known dot product
+tev.dot3.seeded.dot3_rgba_modulate	illdef	0/0	ub	RGBA dot product for colour, modulate for alpha, after a known dot product
+tev.dot3.seeded.one_draw_replace	illdef	3/0	-	RGBA dot product for colour, replace for alpha, same dot product as before
+tev.dot3.seeded.one_draw_modulate	illdef	3/0	-	RGBA dot product for colour, modulate for alpha, same dot product as before
+tev.operand.control	spec	0/0	-	Colour operand source colour
+tev.operand.rgb_inv_color	spec	0/0	-	Colour operand one minus source colour
+tev.operand.rgb_alpha	spec	0/0	-	Colour operand source alpha
+tev.operand.rgb_inv_alpha	spec	0/0	-	Colour operand one minus source alpha
+tev.operand.rgb_red	spec	0/0	-	Colour operand source red
+tev.operand.rgb_inv_red	spec	0/0	-	Colour operand one minus source red
+tev.operand.rgb_green	spec	0/0	-	Colour operand source green
+tev.operand.rgb_inv_green	spec	0/0	-	Colour operand one minus source green
+tev.operand.rgb_blue	spec	0/0	-	Colour operand source blue
+tev.operand.rgb_inv_blue	spec	0/0	-	Colour operand one minus source blue
+# Azahar's software renderer reaches UNREACHABLE on the undefined operands
+tev.operand.rgb_0x06	quirk	0/0	crash_emu	Colour operand undefined value 0x06
+tev.operand.rgb_0x07	quirk	0/0	crash_emu	Colour operand undefined value 0x07
+tev.operand.rgb_0x0A	quirk	0/0	crash_emu	Colour operand undefined value 0x0A
+tev.operand.rgb_0x0B	quirk	0/0	crash_emu	Colour operand undefined value 0x0B
+tev.operand.rgb_0x0E	quirk	0/0	crash_emu	Colour operand undefined value 0x0E
+tev.operand.rgb_0x0F	quirk	0/0	crash_emu	Colour operand undefined value 0x0F
+tev.operand.alpha_inv_alpha	spec	0/0	-	Alpha operand one minus source alpha
+tev.operand.alpha_red	spec	0/0	-	Alpha operand source red
+tev.operand.alpha_inv_red	spec	0/0	-	Alpha operand one minus source red
+tev.operand.alpha_green	spec	0/0	-	Alpha operand source green
+tev.operand.alpha_inv_green	spec	0/0	-	Alpha operand one minus source green
+tev.operand.alpha_blue	spec	0/0	-	Alpha operand source blue
+tev.operand.alpha_inv_blue	spec	0/0	-	Alpha operand one minus source blue
+tev.operand.spare_bits	quirk	0/0	-	Unused bit of the three alpha operands set, alpha is one minus red
+tev.scale.1x	spec	0/0	-	Combiner scale 1x
+tev.scale.2x	spec	0/0	-	Combiner scale 2x
+tev.scale.4x	spec	0/0	-	Combiner scale 4x
+tev.scale.mode3	quirk	0/0	-	Undefined combiner scale 3
+tev.source.primary	spec	2/0	-	Combiner source primary colour
+tev.source.frag_primary	spec	2/4	-	Combiner source fragment primary colour, from one light
+tev.source.frag_secondary	spec	2/4	-	Combiner source fragment secondary colour, from one light
+tev.source.tex0	spec	2/0	-	Combiner source texture 0
+tev.source.tex1	spec	2/0	-	Combiner source texture 1
+tev.source.tex2	spec	2/0	-	Combiner source texture 2
+tev.source.tex3	spec	2/8	-	Combiner source texture 3, a procedural texture
+tev.source.buffer	spec	2/0	-	Combiner source combiner buffer
+tev.source.constant	spec	2/0	-	Combiner source constant colour
+tev.source.previous	spec	2/0	-	Combiner source previous stage
+tev.source.mode7	quirk	2/0	-	Undefined combiner source 7
+tev.source.mode8	quirk	2/0	-	Undefined combiner source 8
+tev.source.mode9	quirk	2/0	-	Undefined combiner source 9
+tev.source.mode10	quirk	2/0	-	Undefined combiner source 10
+tev.source.mode11	quirk	2/0	-	Undefined combiner source 11
+tev.source.mode12	quirk	2/0	-	Undefined combiner source 12
+# Texture 3 with procedural texture off reads a colour earlier draws leave, which changes with the tests run before
+tev.source.tex3_disabled	illdef	0/0	ub	Texture 3 as the first stage source with procedural texture off
+tev.stage0_previous.slot1_third_tex1	quirk	0/0	-	Replace with previous in slot 1 of the first stage, texture 1 in slot 3
+tev.stage0_previous.slot2_third_tex1	quirk	0/0	-	Add with texture 0 in slot 1 and previous in slot 2 of the first stage, texture 1 in slot 3
+tev.stage0_previous.slot1_third_tex2	quirk	0/0	-	Replace with previous in slot 1 of the first stage, texture 2 in slot 3
+tev.stage0_previous.slot1_third_primary	quirk	0/0	-	Replace with previous in slot 1 of the first stage, primary colour in slot 3
+tev.stage0_previous.slot1_third_constant	quirk	0/0	-	Replace with previous in slot 1 of the first stage, constant in slot 3
+tev.stage0_previous.slots1_3	quirk	0/0	-	Add with previous in slots 1 and 3 of the first stage, texture 0 in slot 2
+tev.slot3.reads_previous.mad	quirk	2/0	-	Stage 1 multiply then add, texture 0, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_previous.lerp	quirk	2/0	-	Stage 1 interpolate, texture 0, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_previous.add_mul	quirk	2/0	-	Stage 1 add then multiply, texture 0, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_previous.stage3	quirk	2/0	-	Stage 3 multiply then add, texture 0, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_previous.stage5	quirk	2/0	-	Stage 5 multiply then add, texture 0, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_previous.color_mad	quirk	2/0	-	Stage 1 colour multiply then add, texture 0, texture 1, primary in slots 1 to 3, alpha replace
+tev.slot3.reads_previous.alpha_mad	quirk	2/0	-	Stage 1 alpha multiply then add, texture 0, texture 1, primary in slots 1 to 3, colour replace
+tev.slot3.reads_previous.color_mad_alpha_previous	quirk	2/0	-	Colour multiply then add of texture 0, texture 1, primary, alpha replace with previous
+tev.slot3.reads_previous.alpha_lerp_color_previous	quirk	2/0	-	Interpolate, colour of buffer, previous, previous, alpha of primary, texture 1, texture 1
+tev.slot3.reads_previous.tex1_twice	quirk	2/0	-	Stage 1 multiply then add, texture 0, texture 1, texture 1 in slots 1 to 3
+tev.slot3.reads_previous.tex0_thrice	quirk	2/0	-	Stage 1 multiply then add, texture 0 in slots 1 to 3
+tev.slot3.reads_previous.operand_inv	quirk	2/0	-	Multiply then add, slot 3 operand one minus source for colour and alpha
+tev.slot3.reads_previous.operand_alpha_red	quirk	2/0	-	Multiply then add, slot 3 operand alpha for colour, red for alpha
+tev.slot3.reads_previous.operand_inv_alpha_inv_red	quirk	2/0	-	Multiply then add, slot 3 operand one minus alpha for colour, one minus red for alpha
+tev.slot3.reads_previous.operand_red_green	quirk	2/0	-	Multiply then add, slot 3 operand red for colour, green for alpha
+tev.slot3.reads_previous.operand_inv_red_inv_green	quirk	2/0	-	Multiply then add, slot 3 operand one minus red for colour, one minus green for alpha
+tev.slot3.reads_previous.operand_blue	quirk	2/0	-	Multiply then add, slot 3 operand blue for colour and alpha
+tev.slot3.reads_previous.operand_inv_blue	quirk	2/0	-	Multiply then add, slot 3 operand one minus blue for colour and alpha
+tev.slot3.reads_source.slot1_constant	spec	2/0	-	Stage 1 multiply then add, constant, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_source.slot1_previous	spec	2/0	-	Stage 1 multiply then add, previous, texture 1, primary colour in slots 1 to 3
+tev.slot3.reads_source.slot2_buffer	spec	2/0	-	Stage 1 multiply then add, texture 0, combiner buffer, primary colour in slots 1 to 3
+tev.slot3.reads_source.slot2_previous	spec	2/0	-	Stage 1 multiply then add, texture 0, previous, primary colour in slots 1 to 3
+tev.slot3.reads_source.slot3_constant	spec	2/0	-	Stage 1 multiply then add, texture 0, texture 1, constant in slots 1 to 3
+tev.slot3.reads_source.slot3_buffer	spec	2/0	-	Stage 1 multiply then add, texture 0, texture 1, combiner buffer in slots 1 to 3
+tev.buffer.read_stage0	spec	2/0	-	Combiner buffer read by stage 0
+tev.buffer.initial	spec	2/0	-	Initial colour of the combiner buffer read by stage 1
+tev.buffer.update_read2	spec	2/0	-	Combiner buffer read by stage 2 after two updates
+tev.buffer.update_read3	spec	2/0	-	Combiner buffer read by stage 3 after two updates
+tev.buffer.six_stages	spec	8/0	-	Combiner buffer updated and read along six stages
+tev.six_stages	spec	8/0	-	Six chained stages with different operations, operands and scales
+tev.stage.1	spec	4/0	-	Stage 1 modulate of one minus previous and the constant's red (green for alpha), scale 2
+tev.stage.2	spec	4/0	-	Stage 2 modulate of one minus previous and the constant's red (green for alpha), scale 2
+tev.stage.3	spec	4/0	-	Stage 3 modulate of one minus previous and the constant's red (green for alpha), scale 2
+tev.stage.4	spec	4/0	-	Stage 4 modulate of one minus previous and the constant's red (green for alpha), scale 2
+tev.stage.5	spec	4/0	-	Stage 5 modulate of one minus previous and the constant's red (green for alpha), scale 2
+# Lighting is float math on every path, colours within 2 and a few pixels near LUT entry boundaries more
+light.basic.directional	spec	2/4	-	One directional light, every LUT disabled
+light.basic.positional	spec	2/4	-	One positional light, every LUT disabled
+light.basic.one_sided_back	spec	2/4	-	One-sided light on a surface seen from behind
+light.basic.two_sided_back	spec	2/4	-	Two-sided light on a surface seen from behind
+light.basic.colors_beyond_255	quirk	2/4	-	Light colours beyond 255, diffuse (600, 300, 1000) and ambient (100, 0, 400)
+light.basic.disabled	spec	2/4	-	Lighting disabled with ENABLE1
+light.ambient.light0	spec	2/4	-	Global ambient alone, with a black light 0
+light.ambient.light1	spec	2/4	-	Global ambient alone, with a black light 1
+light.ambient.lights_1_0	spec	2/4	-	Global ambient alone, with black lights 1 and 0
+light.ambient.lights_1_2	spec	2/4	-	Global ambient alone, with black lights 1 and 2
+light.lights.1	spec	2/4	-	1 light in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.2	spec	2/4	-	2 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.3	spec	2/4	-	3 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.4	spec	2/4	-	4 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.5	spec	2/4	-	5 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.6	spec	2/4	-	6 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.7	spec	2/4	-	7 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.8	spec	2/4	-	8 lights in a shuffled order, D0 and spot LUTs on, odd light numbers directional
+light.lights.8_spot_distance	spec	2/4	-	8 lights, each with its own spot and distance attenuation
+light.lights.repeated	quirk	2/4	-	Three lights, numbers 5, 5 and 2 in the light order
+light.specular.geo_factor0	spec	2/4	-	Geometric factor on specular 0
+light.specular.geo_factor1	spec	2/4	-	Geometric factor on specular 1
+light.specular.geo_factor_both	spec	2/4	-	Geometric factor on both speculars
+light.specular.clamp_highlights	spec	2/4	-	Clamped highlights with the light partly behind
+light.fresnel_alpha.primary	spec	2/4	-	FR LUT to the primary alpha
+light.fresnel_alpha.secondary	spec	2/4	-	FR LUT to the secondary alpha
+light.fresnel_alpha.both	spec	2/4	-	FR LUT to both alphas
+light.fresnel_alpha.last_light	spec	2/4	-	FR LUT to both alphas, from the last of three lights
+light.config.luts.0	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 0 applies it
+light.config.luts.1	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 1 applies it
+light.config.luts.2	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 2 applies it
+light.config.luts.3	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 3 applies it
+light.config.luts.4	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 4 applies it
+light.config.luts.5	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 5 applies it
+light.config.luts.6	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 6 applies it
+light.config.luts.8	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where light configuration 8 applies it
+light.config.luts.mode7	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 7 applies it
+light.config.luts.mode9	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 9 applies it
+light.config.luts.mode10	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 10 applies it
+light.config.luts.mode11	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 11 applies it
+light.config.luts.mode12	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 12 applies it
+light.config.luts.mode13	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 13 applies it
+light.config.luts.mode14	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 14 applies it
+light.config.luts.mode15	quirk	2/4	-	Columns D0 D1 FR RB RG RR SP DA, two shades where undefined light configuration 15 applies it
+light.config.surface.0	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 0
+light.config.surface.1	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 1
+light.config.surface.2	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 2
+light.config.surface.3	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 3
+light.config.surface.4	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 4
+light.config.surface.5	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 5
+light.config.surface.6	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 6
+light.config.surface.8	spec	2/4	-	Curved surface with every LUT but distance attenuation on in light configuration 8
+light.config.reflection.0	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 0, a column per combination of their enables
+light.config.reflection.1	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 1, a column per combination of their enables
+light.config.reflection.2	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 2, a column per combination of their enables
+light.config.reflection.3	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 3, a column per combination of their enables
+light.config.reflection.4	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 4, a column per combination of their enables
+light.config.reflection.5	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 5, a column per combination of their enables
+light.config.reflection.6	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 6, a column per combination of their enables
+light.config.reflection.8	spec	2/4	-	RR 0.4, RG 0.6, RB 0.8 in light configuration 8, a column per combination of their enables
+light.config.cp_input.0	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 0
+light.config.cp_input.1	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 1
+light.config.cp_input.2	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 2
+light.config.cp_input.3	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 3
+light.config.cp_input.4	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 4
+light.config.cp_input.5	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 5
+light.config.cp_input.6	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 6
+light.config.cp_input.8	spec	2/4	-	Cosine of phi as brightness through D0 (left) and spot (right), light configuration 8
+light.lut.input.d0.nh	spec	2/4	-	Smooth curve in the D0 LUT, input normal dot half
+light.lut.input.d0.vh	spec	2/4	-	Smooth curve in the D0 LUT, input view dot half
+light.lut.input.d0.nv	spec	2/4	-	Smooth curve in the D0 LUT, input normal dot view
+light.lut.input.d0.ln	spec	2/4	-	Smooth curve in the D0 LUT, input light dot normal
+light.lut.input.d0.sp	spec	2/4	-	Smooth curve in the D0 LUT, input light dot spot direction
+light.lut.input.d0.cp	spec	2/4	-	Smooth curve in the D0 LUT, input cosine of phi
+light.lut.input.d0.mode6	quirk	2/4	-	Smooth curve in the D0 LUT, undefined input 6
+light.lut.input.d0.mode7	quirk	2/4	-	Smooth curve in the D0 LUT, undefined input 7
+light.lut.input.d1.nh	spec	2/4	-	Smooth curve in the D1 LUT, input normal dot half
+light.lut.input.d1.vh	spec	2/4	-	Smooth curve in the D1 LUT, input view dot half
+light.lut.input.d1.nv	spec	2/4	-	Smooth curve in the D1 LUT, input normal dot view
+light.lut.input.d1.ln	spec	2/4	-	Smooth curve in the D1 LUT, input light dot normal
+light.lut.input.d1.sp	spec	2/4	-	Smooth curve in the D1 LUT, input light dot spot direction
+light.lut.input.d1.cp	spec	2/4	-	Smooth curve in the D1 LUT, input cosine of phi
+light.lut.input.fr.nh	spec	2/4	-	Smooth curve in the FR LUT, input normal dot half
+light.lut.input.fr.vh	spec	2/4	-	Smooth curve in the FR LUT, input view dot half
+light.lut.input.fr.nv	spec	2/4	-	Smooth curve in the FR LUT, input normal dot view
+light.lut.input.fr.ln	spec	2/4	-	Smooth curve in the FR LUT, input light dot normal
+light.lut.input.fr.sp	spec	2/4	-	Smooth curve in the FR LUT, input light dot spot direction
+light.lut.input.fr.cp	quirk	2/4	-	Smooth curve in the FR LUT, input cosine of phi
+light.lut.input.rb.nh	spec	2/4	-	Smooth curve in the RB LUT, input normal dot half
+light.lut.input.rb.vh	spec	2/4	-	Smooth curve in the RB LUT, input view dot half
+light.lut.input.rb.nv	spec	2/4	-	Smooth curve in the RB LUT, input normal dot view
+light.lut.input.rb.ln	spec	2/4	-	Smooth curve in the RB LUT, input light dot normal
+light.lut.input.rb.sp	spec	2/4	-	Smooth curve in the RB LUT, input light dot spot direction
+light.lut.input.rb.cp	quirk	2/4	-	Smooth curve in the RB LUT, input cosine of phi
+light.lut.input.rg.nh	spec	2/4	-	Smooth curve in the RG LUT, input normal dot half
+light.lut.input.rg.vh	spec	2/4	-	Smooth curve in the RG LUT, input view dot half
+light.lut.input.rg.nv	spec	2/4	-	Smooth curve in the RG LUT, input normal dot view
+light.lut.input.rg.ln	spec	2/4	-	Smooth curve in the RG LUT, input light dot normal
+light.lut.input.rg.sp	spec	2/4	-	Smooth curve in the RG LUT, input light dot spot direction
+light.lut.input.rg.cp	quirk	2/4	-	Smooth curve in the RG LUT, input cosine of phi
+light.lut.input.rr.nh	spec	2/4	-	Smooth curve in the RR LUT, input normal dot half
+light.lut.input.rr.vh	spec	2/4	-	Smooth curve in the RR LUT, input view dot half
+light.lut.input.rr.nv	spec	2/4	-	Smooth curve in the RR LUT, input normal dot view
+light.lut.input.rr.ln	spec	2/4	-	Smooth curve in the RR LUT, input light dot normal
+light.lut.input.rr.sp	spec	2/4	-	Smooth curve in the RR LUT, input light dot spot direction
+light.lut.input.rr.cp	quirk	2/4	-	Smooth curve in the RR LUT, input cosine of phi
+light.lut.input.sp.nh	spec	2/4	-	Smooth curve in the Spot LUT, input normal dot half
+light.lut.input.sp.vh	spec	2/4	-	Smooth curve in the Spot LUT, input view dot half
+light.lut.input.sp.nv	spec	2/4	-	Smooth curve in the Spot LUT, input normal dot view
+light.lut.input.sp.ln	spec	2/4	-	Smooth curve in the Spot LUT, input light dot normal
+light.lut.input.sp.sp	spec	2/4	-	Smooth curve in the Spot LUT, input light dot spot direction
+light.lut.input.sp.cp	spec	2/4	-	Smooth curve in the Spot LUT, input cosine of phi
+light.lut.input_value.d0.nh	spec	2/4	-	Normal dot half as brightness through D0
+light.lut.input_value.d0.nh_saw	spec	2/4	-	Fraction between LUT entries as brightness, D0 on normal dot half
+light.lut.input_value.d0.ln	spec	2/4	-	Light dot normal as brightness through D0
+light.lut.input_value.d0.ln_saw	spec	2/4	-	Fraction between LUT entries as brightness, D0 on light dot normal
+light.lut.input_value.d0.nh_abs	spec	2/4	-	Absolute normal dot half as brightness through D0
+light.lut.input_value.d0.nh_abs_saw	spec	2/4	-	Fraction between LUT entries as brightness, D0 on absolute normal dot half
+light.lut.input_value.d0.cp	spec	2/4	-	Cosine of phi as brightness through D0
+light.lut.input_value.d0.nh_scale4	spec	2/4	-	Normal dot half as brightness through D0, output scaled by 4x
+light.lut.input_value.d0.cp_1d4_1	spec	2/4	-	Cosine of phi as brightness through D0, register 0x1D4 at 1 as Luigi's Mansion 2 sets it
+light.lut.input_value.fr.cp	quirk	2/4	-	Cosine of phi as alpha through FR
+light.lut.input_value.sp.sp	spec	2/4	-	Light dot spot direction as brightness through the spot LUT
+light.lut.abs.d0	spec	2/4	-	D0 LUT on absolute normal dot half
+light.lut.abs.d1	spec	2/4	-	D1 LUT on absolute normal dot half
+light.lut.abs.fr	spec	2/4	-	FR LUT on absolute normal dot half
+light.lut.abs.rb	spec	2/4	-	RB LUT on absolute normal dot half
+light.lut.abs.rg	spec	2/4	-	RG LUT on absolute normal dot half
+light.lut.abs.rr	spec	2/4	-	RR LUT on absolute normal dot half
+light.lut.abs.sp	spec	2/4	-	Spot LUT on absolute light dot spot direction
+light.lut.abs.d0_two_sided	spec	2/4	-	D0 LUT on absolute normal dot half, two-sided light
+light.lut.abs.d1_two_sided	spec	2/4	-	D1 LUT on absolute normal dot half, two-sided light
+light.lut.abs.fr_two_sided	spec	2/4	-	FR LUT on absolute normal dot half, two-sided light
+light.lut.abs.rb_two_sided	spec	2/4	-	RB LUT on absolute normal dot half, two-sided light
+light.lut.abs.rg_two_sided	spec	2/4	-	RG LUT on absolute normal dot half, two-sided light
+light.lut.abs.rr_two_sided	spec	2/4	-	RR LUT on absolute normal dot half, two-sided light
+light.lut.abs.sp_two_sided	spec	2/4	-	Spot LUT on absolute light dot spot direction, two-sided light
+light.lut.scale.2x	spec	2/4	-	D0 LUT output scaled by 2x
+light.lut.scale.4x	spec	2/4	-	D0 LUT output scaled by 4x, a dark LUT
+light.lut.scale.8x	spec	4/16	-	D0 LUT output scaled by 8x, a dark LUT that saturates at 2 on part of the surface
+light.lut.scale.quarter	spec	2/4	-	D0 LUT output scaled by 1/4x
+light.lut.scale.half	spec	2/4	-	D0 LUT output scaled by 1/2x
+light.lut.scale.mode4	quirk	2/4	-	D0 LUT output with the undefined scale 4
+light.lut.scale.mode5	quirk	2/4	-	D0 LUT output with the undefined scale 5
+light.lut.contents.curve.d0	spec	2/64	-	D0 LUT holding a wavy curve, input light dot normal
+light.lut.contents.curve.d0_ports	spec	2/64	-	D0 LUT with a wavy curve written through the eight data ports, input light dot normal
+light.lut.contents.curve.d1	spec	2/64	-	D1 LUT holding a wavy curve, input light dot normal
+light.lut.contents.curve.fr	spec	2/64	-	FR LUT holding a wavy curve, input light dot normal
+light.lut.contents.curve.rb	spec	2/64	-	RB LUT holding a wavy curve, input light dot normal
+light.lut.contents.curve.rg	spec	2/64	-	RG LUT holding a wavy curve, input light dot normal
+light.lut.contents.curve.rr	spec	2/64	-	RR LUT holding a wavy curve, input light dot normal
+light.lut.contents.curve.sp	spec	2/64	-	Spot LUT holding a wavy curve, input light dot spot direction
+light.lut.contents.noise	spec	2/64	-	D0 LUT holding random raw entries, input light dot normal
+light.lut.enable.reflection.bit20	spec	2/4	-	RR 0.25, RG 0.5, RB 0.75, only CONFIG1 bit 20 clear (enabled)
+light.lut.enable.reflection.bit21	spec	2/4	-	RR 0.25, RG 0.5, RB 0.75, only CONFIG1 bit 21 clear (enabled)
+light.lut.enable.reflection.bit22	spec	2/4	-	RR 0.25, RG 0.5, RB 0.75, only CONFIG1 bit 22 clear (enabled)
+light.lut.enable.reflection.all	spec	2/4	-	RR 0.25, RG 0.5, RB 0.75, CONFIG1 bits 20 to 22 clear (all enabled)
+light.lut.enable.reflection.none	spec	2/4	-	RR 0.25, RG 0.5, RB 0.75, CONFIG1 bits 20 to 22 set (all disabled)
+light.lut.enable.spot.b18_0_b8_0	spec	2/4	-	Spot LUT at 0.5, CONFIG1 bits 18 and 8 clear (both enabled)
+light.lut.enable.spot.b18_0_b8_1	spec	2/4	-	Spot LUT at 0.5, CONFIG1 bit 18 clear (enabled) and bit 8 set (disabled)
+light.lut.enable.spot.b18_1_b8_0	spec	2/4	-	Spot LUT at 0.5, CONFIG1 bit 18 set (disabled) and bit 8 clear (enabled)
+light.lut.enable.spot.b18_1_b8_1	spec	2/4	-	Spot LUT at 0.5, CONFIG1 bits 18 and 8 set (both disabled)
+light.lut.enable.spot_bit31.on	quirk	2/4	-	Spot LUT enabled at 0.5, a smooth curve in LUT table 2, CONFIG0 bit 31 clear
+light.lut.enable.spot_bit31.off	quirk	2/4	-	Spot LUT disabled at 0.5, CONFIG0 bit 31 clear
+light.lut.enable.spot_bit31.value_25	quirk	2/4	-	Spot LUT enabled at 0.5, LUT table 2 at 0.25, CONFIG0 bit 31 clear
+light.lut.enable.spot_bit31.value_75	quirk	2/4	-	Spot LUT enabled at 0.5, LUT table 2 at 0.75, CONFIG0 bit 31 clear
+light.lut.enable.spot_bit31.value_100	quirk	2/4	-	Spot LUT enabled at 0.5, LUT table 2 at 1.00, CONFIG0 bit 31 clear
+light.lut.disabled.nothing_uploaded	spec	2/4	-	Every LUT disabled, tables left as earlier tests set them
+light.lut.disabled.uploaded_while_disabled	spec	2/4	-	Every LUT disabled and holding 1, uploaded while disabled
+light.lut.disabled.each	spec	2/4	-	Columns D0 D1 FR RB RG RR SP DA at 0.5, disabled above, enabled below, RB RG RR together
+light.lut.table.mode2	quirk	2/4	-	Every LUT on and holding 1, after writing 0.25 to LUT table 2, unused with CONFIG0 bit 31 set
+light.lut.table.mode7	quirk	2/4	-	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 7
+# Azahar writes past its 24 tables from table 24 on
+light.lut.table.mode24	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 24
+light.lut.table.mode25	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 25
+light.lut.table.mode26	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 26
+light.lut.table.mode27	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 27
+light.lut.table.mode28	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 28
+light.lut.table.mode29	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 29
+light.lut.table.mode30	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 30
+light.lut.table.mode31	quirk	2/4	crash_emu	Every LUT on and holding 1, after writing 0.25 to the undefined LUT table 31
+light.distance.curve.plain	spec	2/4	-	Distance attenuation, scale 0.6 and a smooth LUT
+light.distance.curve.bias	spec	2/4	-	Distance attenuation, scale 0.6, bias 0.3 and a smooth LUT
+light.distance.input.scale06	spec	2/4	-	Distance attenuation input as brightness, scale 0.6
+light.distance.input.scale03	spec	2/4	-	Distance attenuation input as brightness, scale 0.3
+light.distance.input.bias05	spec	2/4	-	Distance attenuation input as brightness, scale 0 and bias 0.5
+light.distance.input.saw	spec	2/4	-	Distance attenuation input, fraction between LUT entries as brightness, scale 0.6
+light.distance.position.0_0_0	spec	2/4	-	Distance as brightness, scale 0.25, light at (0, 0, 0)
+light.distance.position.1_0_0	spec	2/4	-	Distance as brightness, scale 0.25, light at (1, 0, 0)
+light.distance.position.0_0_1	spec	2/4	-	Distance as brightness, scale 0.25, light at (0, 0, 1)
+light.distance.position.0_0_m1	spec	2/4	-	Distance as brightness, scale 0.25, light at (0, 0, -1)
+light.distance.position.double	spec	2/4	-	Distance as brightness, scale 0.25, light at (0.8, 1.2, 0.6), twice the default
+light.distance.position.3_0_0	spec	2/4	-	Distance as brightness, scale 0.25, light at (3, 0, 0)
+light.distance.unaffected.spot_0_0_m1	spec	2/4	-	Distance as brightness, scale 0.25, spot direction (0, 0, -1), same image in the whole group
+light.distance.unaffected.spot_1_0_0	spec	2/4	-	Distance as brightness, scale 0.25, spot direction (1, 0, 0), same image in the whole group
+light.distance.unaffected.z02	spec	2/4	-	Distance as brightness, scale 0.25, surface depth 0.2, same image in the whole group
+light.distance.unaffected.z09	spec	2/4	-	Distance as brightness, scale 0.25, surface depth 0.9, same image in the whole group
+light.distance.unaffected.w2	spec	2/4	-	Distance as brightness, scale 0.25, surface w 2, same image in the whole group
+light.distance.unaffected.w05	spec	2/4	-	Distance as brightness, scale 0.25, surface w 0.5, same image in the whole group
+light.distance.directional.curve	spec	2/4	-	Distance attenuation, directional light, scale 0.6 and a smooth LUT
+light.distance.directional.input	spec	2/4	-	Distance attenuation input as brightness, directional light at scale 0.6
+light.distance.directional.x025	spec	2/4	-	Distance as brightness, scale 0.25, directional light at (0.25, 0, 0)
+light.distance.directional.x05	spec	2/4	-	Distance as brightness, scale 0.25, directional light at (0.5, 0, 0)
+light.distance.directional.x1	spec	2/4	-	Distance as brightness, scale 0.25, directional light at (1, 0, 0)
+light.distance.directional.yz05	spec	2/4	-	Distance as brightness, scale 0.25, directional light at (0, 0.3, 0.4)
+light.distance.vertex.order0	spec	2/4	-	Distance as brightness, a different one at every vertex
+light.distance.vertex.order1	spec	2/4	-	Distance as brightness, a different one at every vertex, each triangle from its next vertex
+light.distance.vertex.directional	spec	2/4	-	Distance as brightness, a different one at every vertex, directional light
+light.distance.light.1	spec	2/4	-	Distance as brightness, light 1 alone, scale 0.6
+light.distance.light.3	spec	2/4	-	Distance as brightness, light 3 alone, scale 0.6
+light.distance.light.7	spec	2/4	-	Distance as brightness, light 7 alone, scale 0.6
+light.distance.light.1_scale03	spec	2/4	-	Distance as brightness, light 1 alone, scale 0.3
+light.distance.light.1_bit24	spec	2/4	-	Distance as brightness, light 1 with only the attenuation enable bit of light 0, scale 0.6
+light.distance.light.1_slot1	spec	2/4	-	Distance as brightness, light 1 after a black light 0 in the light order, scale 0.6
+light.distance.light.1_directional	spec	2/4	-	Distance as brightness, light 1 alone and directional, scale 0.6
+light.distance.config.0	spec	2/4	-	Distance 0.5 in light configuration 0, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.config.1	spec	2/4	-	Distance 0.5 in light configuration 1, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.config.2	spec	2/4	-	Distance 0.5 in light configuration 2, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.config.3	spec	2/4	-	Distance 0.5 in light configuration 3, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.config.4	spec	2/4	-	Distance 0.5 in light configuration 4, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.config.5	spec	2/4	-	Distance 0.5 in light configuration 5, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.config.6	spec	2/4	-	Distance 0.5 in light configuration 6, after 0.2 (left) and 0.8 (right), halves alike
+light.distance.kept.0	illdef	2/4	-	Distance read by light configuration 0 (top), then by configuration 8 (bottom)
+light.distance.kept.1	illdef	2/4	-	Distance read by light configuration 1 (top), then by configuration 8 (bottom)
+light.distance.kept.2	illdef	2/4	-	Distance read by light configuration 2 (top), then by configuration 8 (bottom)
+light.distance.kept.3	illdef	2/4	-	Distance read by light configuration 3 (top), then by configuration 8 (bottom)
+light.distance.kept.4	illdef	2/4	-	Distance read by light configuration 4 (top), then by configuration 8 (bottom)
+light.distance.kept.5	illdef	2/4	-	Distance read by light configuration 5 (top), then by configuration 8 (bottom)
+light.distance.kept.6	illdef	2/4	-	Distance read by light configuration 6 (top), then by configuration 8 (bottom)
+light.distance.kept.8	illdef	2/4	-	Distance read by light configuration 8 (top), then by configuration 8 (bottom)
+light.distance.kept.mode7	illdef	2/4	-	Distance read by undefined light configuration 7 (top), then by configuration 8 (bottom)
+light.distance.kept.mode9	illdef	2/4	-	Distance read by undefined light configuration 9 (top), then by configuration 8 (bottom)
+light.distance.kept.mode10	illdef	2/4	-	Distance read by undefined light configuration 10 (top), then by configuration 8 (bottom)
+light.distance.kept.mode11	illdef	2/4	-	Distance read by undefined light configuration 11 (top), then by configuration 8 (bottom)
+light.distance.kept.mode12	illdef	2/4	-	Distance read by undefined light configuration 12 (top), then by configuration 8 (bottom)
+light.distance.kept.mode13	illdef	2/4	-	Distance read by undefined light configuration 13 (top), then by configuration 8 (bottom)
+light.distance.kept.mode14	illdef	2/4	-	Distance read by undefined light configuration 14 (top), then by configuration 8 (bottom)
+light.distance.kept.mode15	illdef	2/4	-	Distance read by undefined light configuration 15 (top), then by configuration 8 (bottom)
+light.distance.kept.attenuation_off	illdef	2/4	-	Distance configuration 8 reads after 0.2, then a draw at 0.5 without attenuation
+light.distance.kept.lighting_off	illdef	2/4	-	Distance configuration 8 reads after 0.2, then a draw at 0.5 with lighting disabled
+light.distance.kept.last_light	illdef	2/4	-	Distance configuration 8 reads after 0.2, then a draw with light 0 at 0.5 and light 1 at 0.8
+light.bump.normal	spec	4/16	-	Normal map from texture 0
+light.bump.normal_no_renorm	spec	4/16	-	Normal map from texture 0 without renormalisation
+light.bump.tangent	spec	4/16	-	Tangent map from texture 0, D0 on cosine of phi
+light.bump.normal_tex1	spec	4/16	-	Normal map from texture 1
+light.bump.normal_tex2	spec	4/16	-	Normal map from texture 2
+light.bump.unit3	quirk	4/16	-	Normal map from the undefined texture selector 3, with the procedural texture on
+light.bump.mode3	quirk	4/16	-	Undefined bump mode 3 on texture 0
+light.bump.lut_input.cp_tangent1	spec	2/4	-	Cosine of phi as brightness through D0, tangent map (0.5, -0.25, 0.25)
+light.bump.lut_input.cp_tangent2	spec	2/4	-	Cosine of phi as brightness through D0, tangent map (0.5, 0, 0)
+light.bump.lut_input.cp_tangentx	spec	2/4	-	Cosine of phi as brightness through D0, tangent map (1, 0, 0), the default
+light.bump.lut_input.nh_tangentx	spec	2/4	-	Normal dot half as brightness through D0, tangent map (1, 0, 0), the default
+light.bump.lut_input.ln_tangentx	spec	2/4	-	Light dot normal as brightness through D0, tangent map (1, 0, 0), the default
+light.bump.lut_input.nh_tangent1	spec	2/4	-	Normal dot half as brightness through D0, tangent map (0.5, -0.25, 0.25)
+light.bump.lut_input.ln_tangent1	spec	2/4	-	Light dot normal as brightness through D0, tangent map (0.5, -0.25, 0.25)
+light.bump.lut_input.nv_tangent1	spec	2/4	-	Normal dot view as brightness through D0, tangent map (0.5, -0.25, 0.25)
+light.bump.lut_input.vh_tangent1	spec	2/4	-	View dot half as brightness through D0, tangent map (0.5, -0.25, 0.25)
+light.bump.lut_input.nh_normalz	spec	2/4	-	Normal dot half as brightness through D0, normal map (0, 0, 1), the default
+light.bump.lut_input.cp_normalz	spec	2/4	-	Cosine of phi as brightness through D0, normal map (0, 0, 1), the default
+light.shadow.primary	spec	2/4	-	Shadow on the primary colour
+light.shadow.secondary	spec	2/4	-	Shadow on the secondary colour
+light.shadow.invert	spec	2/4	-	Inverted shadow on the primary colour
+light.shadow.alpha	spec	2/4	-	Shadow on the alpha
+light.shadow.light_excluded	spec	2/4	-	Shadow on the primary colour, light 0 set to ignore shadows
+light.shadow.tex1	spec	2/4	-	Shadow from texture 1
+light.shadow.tex2	spec	2/4	-	Shadow from texture 2
+# Azahar's Vulkan renderer reads past its texture units
+light.shadow.unit3	quirk	2/4	crash_emu	Shadow from the undefined texture selector 3
+light.shadow.alpha_light_excluded	spec	2/4	-	Shadow on the alpha, light 0 set to ignore shadows
+proctex.combiner.u	spec	2/8	-	Procedural texture combiner u
+proctex.combiner.u2	spec	2/8	-	Procedural texture combiner u squared
+proctex.combiner.v	spec	2/8	-	Procedural texture combiner v
+proctex.combiner.v2	spec	2/8	-	Procedural texture combiner v squared
+proctex.combiner.add	spec	2/8	-	Procedural texture combiner add
+proctex.combiner.add2	spec	2/8	-	Procedural texture combiner add of squares
+proctex.combiner.sqrt_add2	spec	2/8	-	Procedural texture combiner square root of the add of squares
+proctex.combiner.min	spec	2/8	-	Procedural texture combiner minimum
+proctex.combiner.max	spec	2/8	-	Procedural texture combiner maximum
+proctex.combiner.rmax	spec	2/8	-	Procedural texture combiner rmax
+proctex.combiner.mode10	quirk	2/8	-	Undefined procedural texture combiner 10 for colour and separate alpha
+proctex.combiner.mode11	quirk	2/8	-	Undefined procedural texture combiner 11 for colour and separate alpha
+proctex.combiner.mode12	quirk	2/8	-	Undefined procedural texture combiner 12 for colour and separate alpha
+proctex.combiner.mode13	quirk	2/8	-	Undefined procedural texture combiner 13 for colour and separate alpha
+proctex.combiner.mode14	quirk	2/8	-	Undefined procedural texture combiner 14 for colour and separate alpha
+proctex.combiner.mode15	quirk	2/8	-	Undefined procedural texture combiner 15 for colour and separate alpha
+proctex.separate_alpha.u	spec	2/8	-	Procedural texture separate alpha with combiner u
+proctex.separate_alpha.v2	spec	2/8	-	Procedural texture separate alpha with combiner v squared
+proctex.separate_alpha.sqrt_add2	spec	2/8	-	Procedural texture separate alpha with combiner square root of the add of squares
+proctex.separate_alpha.rmax	spec	2/8	-	Procedural texture separate alpha with combiner rmax
+proctex.clamp.to_zero	spec	2/8	-	Procedural texture clamp mode clamp to zero
+proctex.clamp.to_edge	spec	2/8	-	Procedural texture clamp mode clamp to edge
+proctex.clamp.symmetrical_repeat	spec	2/8	-	Procedural texture clamp mode symmetrical repeat
+proctex.clamp.mirrored_repeat	spec	2/8	-	Procedural texture clamp mode mirrored repeat
+proctex.clamp.pulse	spec	2/8	-	Procedural texture clamp mode pulse
+proctex.clamp.mode5	quirk	2/8	-	Undefined procedural texture clamp mode 5
+proctex.clamp.mode6	quirk	2/8	-	Undefined procedural texture clamp mode 6
+proctex.clamp.mode7	quirk	2/8	-	Undefined procedural texture clamp mode 7
+proctex.shift.odd_u	spec	2/8	-	Procedural texture odd shift on u
+proctex.shift.even_v	spec	2/8	-	Procedural texture even shift on v
+proctex.shift.odd_u_mirrored	spec	2/8	-	Procedural texture odd shift on u with mirrored repeat
+proctex.shift.even_both	spec	2/8	-	Procedural texture even shift on u and v
+proctex.shift.mode3	quirk	2/8	-	Undefined procedural texture shift 3 on u and v
+proctex.noise.plain	spec	2/8	-	Procedural texture noise
+proctex.noise.high_frequency	spec	2/8	-	Procedural texture noise over a wider coordinate range
+proctex.noise.sqrt_add2	spec	2/8	-	Procedural texture noise under the square root combiner
+proctex.filter.nearest	spec	2/8	-	Procedural texture filter nearest
+proctex.filter.linear	spec	2/8	-	Procedural texture filter linear
+proctex.filter.nearest_mip_nearest	spec	2/8	-	Procedural texture filter nearest with nearest mipmap
+proctex.filter.linear_mip_nearest	spec	2/8	-	Procedural texture filter linear with nearest mipmap
+proctex.filter.nearest_mip_linear	spec	2/8	-	Procedural texture filter nearest with linear mipmap
+proctex.filter.linear_mip_linear	spec	2/8	-	Procedural texture filter linear with linear mipmap
+# Azahar's Vulkan renderer generates an invalid shader for the undefined filters and for a filter with separate alpha
+proctex.filter.mode6	quirk	2/8	crash_emu	Undefined procedural texture filter 6
+proctex.filter.mode7	quirk	2/8	crash_emu	Undefined procedural texture filter 7
+proctex.filter.alpha_nearest_mip_linear	spec	2/8	crash_emu	Procedural texture filter nearest with linear mipmap, with u as the alpha
+proctex.filter.alpha_linear_mip_linear	spec	2/8	crash_emu	Procedural texture filter linear with linear mipmap, with u as the alpha
+proctex.lut.offset64_width64	spec	2/8	-	Procedural texture colour LUT at offset 64 and width 64
+proctex.lut.offset200_width32	spec	2/8	-	Procedural texture colour LUT at offset 200 and width 32
+proctex.lut.offset128_width128	spec	2/8	-	Procedural texture colour LUT at offset 128 and width 128
+proctex.coord.1	spec	2/8	-	Procedural texture from texture coordinate 1
+proctex.coord.2	spec	2/8	-	Procedural texture from texture coordinate 2
+proctex.coord.mode3	quirk	2/8	-	Undefined procedural texture coordinate 3
+proctex.table_write.off_burst128	quirk	2/8	-	Procedural texture tables written while it is off, bursts of 128
+proctex.table_write.off_burst8	quirk	2/8	-	Procedural texture tables written while it is off, bursts of 8
+proctex.table_write.on_burst128	spec	2/8	-	Procedural texture tables written while it is on, bursts of 128
+proctex.table_write.on_ports	spec	2/8	-	Procedural texture tables written while it is on, eight data ports
+proctex.table_write.table1	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 1
+proctex.table_write.table6	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 6
+proctex.table_write.table7	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 7
+proctex.table_write.table8	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 8
+proctex.table_write.table9	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 9
+proctex.table_write.table10	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 10
+proctex.table_write.table11	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 11
+proctex.table_write.table12	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 12
+proctex.table_write.table13	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 13
+proctex.table_write.table14	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 14
+proctex.table_write.table15	quirk	2/8	-	Procedural texture after a write of ones to the undefined table 15
+fog.lut.plain	spec	2/4	-	Fog from a smooth LUT
+fog.lut.flip	spec	2/4	-	Fog with the depth flipped
+fog.lut.curve	spec	2/64	-	Fog from a wavy LUT
+fog.lut.w_buffer	spec	2/4	-	Fog on w-buffer depth
+fog.lut.scale_offset	spec	2/4	-	Fog with a depth scale and offset
+fog.lut.zero_lut	spec	2/4	-	Fog colour alone from an all-zero LUT
+fog.lut.curve_ports	spec	2/64	-	Fog from a wavy LUT written through the eight data ports
+fog.lut.noise	spec	2/64	-	Fog from random raw LUT entries
+fog.linear.plain	spec	2/4	-	Linear fog
+fog.linear.flip	spec	2/4	-	Linear fog with the depth flipped
+fog.linear.clamp	spec	2/4	-	Linear fog clamped at both ends
+fog.linear.w_buffer	spec	2/4	-	Linear fog on w-buffer depth
+fog.linear.lut_ignored	spec	2/4	-	Linear fog with an unused wavy LUT loaded
+fog.linear.scale_offset	spec	2/4	-	Linear fog with a depth scale and offset
+fog.mode2	quirk	2/4	-	Undefined fog mode 2
+fog.mode3	quirk	2/4	-	Undefined fog mode 3
+fog.mode4	quirk	2/4	-	Undefined fog mode 4
+fog.mode6	quirk	2/4	-	Undefined fog mode 6
+# Densities are float16, a step of 1 in the interpolated red density is 8 units there. Depth densities near zero differ by more units,
+# since the fragment depth precision differs between renderers
+gas.accumulate.never	spec	32/32	-	Gas accumulation with function never
+gas.accumulate.always	spec	32/32	-	Gas accumulation with function always
+gas.accumulate.greater	spec	32/32	-	Gas accumulation with function greater
+gas.accumulate.less	spec	32/32	-	Gas accumulation with function less
+gas.accumulate.less_d16	spec	32/32	-	Gas accumulation with function less on D16
+gas.accumulate.always_large_delta	spec	32/32	-	Gas accumulation with a large depth delta
+gas.shade.plain_density	spec	2/4	-	Gas shading by plain density
+gas.shade.depth_density	spec	2/4	-	Gas shading by depth density
+gas.shade.light_factor	spec	2/4	-	Gas shading with a planar light factor
+gas.shade.light_factor_z	spec	2/4	-	Gas shading with a light factor on z
+gas.shade.negative_plain	quirk	2/4	-	Gas shading by negative plain densities
+gas.shade.negative_depth	quirk	2/4	-	Gas shading by negative depth densities
+gas.feedback.update	spec	2/4	-	Gas maximum density fed back to the shading
+gas.feedback.reset	spec	2/4	-	Gas maximum density reset between two accumulations
+gas.feedback.keep	spec	2/4	-	Gas maximum density kept over two accumulations
+# Which LUT writes are lost varies from run to run
+gas.feedback.no_flag_lut_immediate	illdef	2/4	ub	Gas without the GSP update flag, colour LUT written right after the accumulation
+gas.feedback.reset_outside	quirk	2/4	-	Gas maximum density reset between two accumulations, outside gas mode
+gas.feedback.no_flag_lut_delayed	spec	2/4	-	Gas without the GSP update flag, colour LUT written 32 writes after the accumulation
+fragop.alpha.never	spec	2/4	-	Alpha test function never
+fragop.alpha.always	spec	2/4	-	Alpha test function always
+fragop.alpha.equal	spec	2/4	-	Alpha test function equal
+fragop.alpha.notequal	spec	2/4	-	Alpha test function not equal
+fragop.alpha.less	spec	2/4	-	Alpha test function less
+fragop.alpha.lequal	spec	2/4	-	Alpha test function less or equal
+fragop.alpha.greater	spec	2/4	-	Alpha test function greater
+fragop.alpha.gequal	spec	2/4	-	Alpha test function greater or equal
+fragop.depth.func.never	spec	2/4	-	Depth test function never
+fragop.depth.func.always	spec	2/4	-	Depth test function always
+fragop.depth.func.equal	spec	2/4	-	Depth test function equal
+fragop.depth.func.notequal	spec	2/4	-	Depth test function not equal
+fragop.depth.func.less	spec	2/4	-	Depth test function less
+fragop.depth.func.lequal	spec	2/4	-	Depth test function less or equal
+fragop.depth.func.greater	spec	2/4	-	Depth test function greater
+fragop.depth.func.gequal	spec	2/4	-	Depth test function greater or equal
+fragop.depth.d16_less	spec	2/4	-	Depth test function less on D16
+fragop.depth.d24_less	spec	2/4	-	Depth test function less on D24
+fragop.depth.write_off	spec	2/4	-	Depth test with depth writes off
+fragop.depth.equal_same_geometry	spec	2/4	-	Depth test function equal against the same geometry
+fragop.depth.test_off.never_write	spec	2/4	-	Depth writes with the depth test off and function never
+fragop.depth.test_off.less_write	spec	2/4	-	Depth writes with the depth test off and function less
+fragop.stencil.func.never	spec	2/4	-	Stencil test function never
+fragop.stencil.func.always	spec	2/4	-	Stencil test function always
+fragop.stencil.func.equal	spec	2/4	-	Stencil test function equal
+fragop.stencil.func.notequal	spec	2/4	-	Stencil test function not equal
+fragop.stencil.func.less	spec	2/4	-	Stencil test function less
+fragop.stencil.func.lequal	spec	2/4	-	Stencil test function less or equal
+fragop.stencil.func.greater	spec	2/4	-	Stencil test function greater
+fragop.stencil.func.gequal	spec	2/4	-	Stencil test function greater or equal
+fragop.stencil.op.zero	spec	2/4	-	Stencil operation zero
+fragop.stencil.op.replace	spec	2/4	-	Stencil operation replace
+fragop.stencil.op.incr	spec	2/4	-	Stencil operation increment
+fragop.stencil.op.decr	spec	2/4	-	Stencil operation decrement
+fragop.stencil.op.invert	spec	2/4	-	Stencil operation invert
+fragop.stencil.op.incr_wrap	spec	2/4	-	Stencil operation increment with wrap
+fragop.stencil.op.decr_wrap	spec	2/4	-	Stencil operation decrement with wrap
+fragop.stencil.compare_mask	spec	2/4	-	Stencil compare mask
+fragop.stencil.write_mask	spec	2/4	-	Stencil write mask
+fragop.stencil.fail_op	spec	2/4	-	Stencil operation on stencil fail
+fragop.stencil.zfail_op	spec	2/4	-	Stencil operation on depth fail
+fragop.stencil.test_off.replace	spec	2/4	-	Stencil operation replace with the stencil test off
+fragop.stencil.limits.incr	spec	2/4	-	Stencil increment at the ends of the range
+fragop.stencil.limits.decr	spec	2/4	-	Stencil decrement at the ends of the range
+fragop.stencil.limits.incr_wrap	spec	2/4	-	Stencil increment with wrap at the ends of the range
+fragop.stencil.limits.decr_wrap	spec	2/4	-	Stencil decrement with wrap at the ends of the range
+fragop.blend.eq.add	spec	2/4	-	Blend equation add
+fragop.blend.eq.subtract	spec	2/4	-	Blend equation subtract
+fragop.blend.eq.reverse_subtract	spec	2/4	-	Blend equation reverse subtract
+fragop.blend.eq.min	spec	2/4	-	Blend equation minimum
+fragop.blend.eq.max	spec	2/4	-	Blend equation maximum
+fragop.blend.eq.mode5	quirk	2/4	-	Undefined blend equation 5
+fragop.blend.eq.mode6	quirk	2/4	-	Undefined blend equation 6
+fragop.blend.eq.mode7	quirk	2/4	-	Undefined blend equation 7
+fragop.blend.src.zero	spec	2/4	-	Source blend factor zero
+fragop.blend.src.one	spec	2/4	-	Source blend factor one
+fragop.blend.src.src_color	spec	2/4	-	Source blend factor source colour
+fragop.blend.src.inv_src_color	spec	2/4	-	Source blend factor one minus source colour
+fragop.blend.src.dst_color	spec	2/4	-	Source blend factor destination colour
+fragop.blend.src.inv_dst_color	spec	2/4	-	Source blend factor one minus destination colour
+fragop.blend.src.src_alpha	spec	2/4	-	Source blend factor source alpha
+fragop.blend.src.inv_src_alpha	spec	2/4	-	Source blend factor one minus source alpha
+fragop.blend.src.dst_alpha	spec	2/4	-	Source blend factor destination alpha
+fragop.blend.src.inv_dst_alpha	spec	2/4	-	Source blend factor one minus destination alpha
+fragop.blend.src.const_color	spec	2/4	-	Source blend factor constant colour
+fragop.blend.src.inv_const_color	spec	2/4	-	Source blend factor one minus constant colour
+fragop.blend.src.const_alpha	spec	2/4	-	Source blend factor constant alpha
+fragop.blend.src.inv_const_alpha	spec	2/4	-	Source blend factor one minus constant alpha
+fragop.blend.src.src_alpha_saturate	spec	2/4	-	Source blend factor source alpha saturate
+fragop.blend.src.mode15	quirk	2/4	-	Undefined source blend factor 15
+fragop.blend.dst.one	spec	2/4	-	Destination blend factor one
+fragop.blend.dst.src_color	spec	2/4	-	Destination blend factor source colour
+fragop.blend.dst.inv_src_color	spec	2/4	-	Destination blend factor one minus source colour
+fragop.blend.dst.dst_color	spec	2/4	-	Destination blend factor destination colour
+fragop.blend.dst.inv_dst_color	spec	2/4	-	Destination blend factor one minus destination colour
+fragop.blend.dst.src_alpha	spec	2/4	-	Destination blend factor source alpha
+fragop.blend.dst.inv_src_alpha	spec	2/4	-	Destination blend factor one minus source alpha
+fragop.blend.dst.dst_alpha	spec	2/4	-	Destination blend factor destination alpha
+fragop.blend.dst.inv_dst_alpha	spec	2/4	-	Destination blend factor one minus destination alpha
+fragop.blend.dst.const_color	spec	2/4	-	Destination blend factor constant colour
+fragop.blend.dst.inv_const_color	spec	2/4	-	Destination blend factor one minus constant colour
+fragop.blend.dst.const_alpha	spec	2/4	-	Destination blend factor constant alpha
+fragop.blend.dst.inv_const_alpha	spec	2/4	-	Destination blend factor one minus constant alpha
+fragop.blend.dst.src_alpha_saturate	spec	2/4	-	Destination blend factor source alpha saturate
+fragop.blend.dst.mode15	quirk	2/4	-	Undefined destination blend factor 15
+fragop.blend.separate_alpha	spec	2/4	-	Different blend equations and factors for colour and alpha
+fragop.logic.clear	spec	0/0	-	Logic operation clear
+fragop.logic.and	spec	0/0	-	Logic operation and
+fragop.logic.and_reverse	spec	0/0	-	Logic operation and with inverted destination
+fragop.logic.copy	spec	0/0	-	Logic operation copy
+fragop.logic.set	spec	0/0	-	Logic operation set
+fragop.logic.copy_inverted	spec	0/0	-	Logic operation inverted copy
+fragop.logic.noop	spec	0/0	-	Logic operation no operation
+fragop.logic.invert	spec	0/0	-	Logic operation invert destination
+fragop.logic.nand	spec	0/0	-	Logic operation nand
+fragop.logic.or	spec	0/0	-	Logic operation or
+fragop.logic.nor	spec	0/0	-	Logic operation nor
+fragop.logic.xor	spec	0/0	-	Logic operation xor
+fragop.logic.equiv	spec	0/0	-	Logic operation equivalence
+fragop.logic.and_inverted	spec	0/0	-	Logic operation and with inverted source
+fragop.logic.or_reverse	spec	0/0	-	Logic operation or with inverted destination
+fragop.logic.or_inverted	spec	0/0	-	Logic operation or with inverted source
+fragop.color_mask.r	spec	2/4	-	Colour mask writing red only
+fragop.color_mask.g	spec	2/4	-	Colour mask writing green only
+fragop.color_mask.b	spec	2/4	-	Colour mask writing blue only
+fragop.color_mask.a	spec	2/4	-	Colour mask writing alpha only
+fragop.color_mask.rb	spec	2/4	-	Colour mask writing red and blue
+fragop.color_mask.none	spec	2/4	-	Colour mask writing nothing
+fragop.shadow.opaque	spec	32/4	-	Shadow map rendering of opaque occluders
+fragop.shadow.translucent	spec	32/4	-	Shadow map rendering of translucent occluders
+fragop.shadow.mixed	spec	32/4	-	Shadow map rendering of a translucent occluder over an opaque one
+fragop.shadow.penumbra	spec	32/4	-	Shadow map rendering with other penumbra constants
+fragop.shadow.levels	spec	32/4	-	Shadow map density for each of the 256 input levels
+fragop.shadow.levels_pos0	spec	32/4	-	Shadow map density for each input level, linear term +0
+fragop.mode2	quirk	2/4	-	Undefined fragment operation mode 2 with alpha blending
+fb.rgba8.copy	spec	0/0	-	RGBA8 target, texture copy
+fb.rgba8.gradient	spec	2/4	-	RGBA8 target, colour gradient
+fb.rgba8.blend	spec	2/4	-	RGBA8 target, alpha blending
+fb.rgba8.blend_dst_alpha	spec	2/4	-	RGBA8 target, blending by the destination alpha
+fb.rgba8.xor	spec	0/0	-	RGBA8 target, XOR logic operation
+fb.rgba8.mask_rb	spec	2/4	-	RGBA8 target, writes to red and blue only
+fb.rgb8.copy	spec	0/0	-	RGB8 target, texture copy
+fb.rgb8.gradient	spec	2/4	-	RGB8 target, colour gradient
+fb.rgb8.blend	spec	2/4	-	RGB8 target, alpha blending
+fb.rgb8.blend_dst_alpha	quirk	2/4	-	RGB8 target, blending by the destination alpha
+fb.rgb8.xor	spec	0/0	-	RGB8 target, XOR logic operation
+fb.rgb8.mask_rb	spec	2/4	-	RGB8 target, writes to red and blue only
+fb.rgb5a1.copy	spec	0/0	-	RGB5A1 target, texture copy
+fb.rgb5a1.gradient	spec	2/4	-	RGB5A1 target, colour gradient
+fb.rgb5a1.blend	spec	2/4	-	RGB5A1 target, alpha blending
+fb.rgb5a1.blend_dst_alpha	spec	2/4	-	RGB5A1 target, blending by the destination alpha
+fb.rgb5a1.xor	spec	0/0	-	RGB5A1 target, XOR logic operation
+fb.rgb5a1.mask_rb	spec	2/4	-	RGB5A1 target, writes to red and blue only
+fb.rgb565.copy	spec	0/0	-	RGB565 target, texture copy
+fb.rgb565.gradient	spec	2/4	-	RGB565 target, colour gradient
+fb.rgb565.blend	spec	2/4	-	RGB565 target, alpha blending
+fb.rgb565.blend_dst_alpha	quirk	2/4	-	RGB565 target, blending by the destination alpha
+fb.rgb565.xor	spec	0/0	-	RGB565 target, XOR logic operation
+fb.rgb565.mask_rb	spec	2/4	-	RGB565 target, writes to red and blue only
+fb.rgba4.copy	spec	0/0	-	RGBA4 target, texture copy
+fb.rgba4.gradient	spec	2/4	-	RGBA4 target, colour gradient
+fb.rgba4.blend	spec	2/4	-	RGBA4 target, alpha blending
+fb.rgba4.blend_dst_alpha	spec	2/4	-	RGBA4 target, blending by the destination alpha
+fb.rgba4.xor	spec	0/0	-	RGBA4 target, XOR logic operation
+fb.rgba4.mask_rb	spec	2/4	-	RGBA4 target, writes to red and blue only
+# Azahar's software renderer reaches UNREACHABLE on the undefined colour formats
+fb.color_format.mode5	quirk	0/0	crash_emu	Undefined colour buffer format 5 with 32-bit pixels, texture copy
+fb.color_format.mode6	quirk	0/0	crash_emu	Undefined colour buffer format 6 with 32-bit pixels, texture copy
+fb.color_format.mode7	quirk	0/0	crash_emu	Undefined colour buffer format 7 with 32-bit pixels, texture copy
+# Every renderer of Azahar asserts on it
+fb.depth_format.mode1	illdef	2/4	crash_emu	Undefined depth buffer format 1, depth test less in front of and behind the buffer
+fb.pixel_size.rgba8_size0	quirk	0/0	-	RGBA8 colour buffer with the pixel size field 0
+fb.pixel_size.rgba8_size1	quirk	0/0	-	RGBA8 colour buffer with the pixel size field 1
+# The canary after a pixel size field of 3 is wrong on hardware until a reset
+fb.pixel_size.rgba8_size3	illdef	0/0	reset_after	RGBA8 colour buffer with the pixel size field 3
+fb.pixel_size.rgb565_size1	quirk	0/0	-	RGB565 colour buffer with the pixel size field 1
+fb.pixel_size.rgb565_size2	quirk	0/0	-	RGB565 colour buffer with the pixel size field 2
+fb.pixel_size.rgb565_size3	illdef	0/0	reset_after	RGB565 colour buffer with the pixel size field 3
+fb.dst_alpha.flush	quirk	2/4	-	RGB8 destination alpha blending after a framebuffer flush
+fb.dst_alpha.invalidate	quirk	2/4	-	RGB8 destination alpha blending after a framebuffer invalidate
+fb.dst_alpha.flush_invalidate	quirk	2/4	-	RGB8 destination alpha blending after a framebuffer flush and invalidate
+fb.dst_alpha.submit	quirk	2/4	-	RGB8 destination alpha blending in a new command list
+fb.dst_color.rgb5a1	quirk	2/4	-	Gradient to 0.12 doubled three times by blending on RGB5A1
+fb.dst_color.rgb565	quirk	2/4	-	Gradient to 0.12 doubled three times by blending on RGB565
+fb.dst_color.rgba4	quirk	2/4	-	Gradient to 0.12 doubled three times by blending on RGBA4
+fb.dst_color.rgb565_flush_invalidate	spec	2/4	-	Gradient to 0.12 doubled three times on RGB565, flushed and invalidated before each
+fb.block32.rgba8_copy	spec	2/4	-	32x32 block mode, RGBA8 texture copy
+fb.block32.rgb565_gradient	spec	2/4	-	32x32 block mode, RGB565 gradient
+fb.block32.d24s8_depth	spec	2/4	-	32x32 block mode, D24S8 depth
+fb.access.color_read_off_blend	quirk	2/4	-	Alpha blending with colour buffer reads off
+fb.access.color_read_off_xor	quirk	0/0	-	XOR logic operation with colour buffer reads off
+fb.access.color_write_off	illdef	2/4	-	Colour buffer writes off
+fb.access.depth_read_off	quirk	2/4	-	Depth test with depth buffer reads off
+fb.access.depth_write_off	quirk	2/4	-	Depth test with depth buffer writes off
+fb.access.stencil_read_off	quirk	2/4	-	Stencil test with stencil buffer reads off
+fb.access.stencil_write_off	quirk	2/4	-	Stencil replace with stencil buffer writes off
+fb.dim_bit24.clear	quirk	2/4	-	Framebuffer size bit 24 clear
+fb.dim_bit24.clear_both	quirk	2/4	-	Bit 24 clear in both framebuffer size registers
+fb.dim_bit24.clear_cull	quirk	2/4	-	Framebuffer size bit 24 clear with back face culling
+cmdbuf.jump.channel0	spec	0/0	-	Command list jump through channel 0
+cmdbuf.jump.channel1	spec	0/0	-	Command list jump through channel 1
+cmdbuf.jump.return	spec	0/0	-	Command list jump and return
+cmdbuf.jump.chain	spec	0/0	-	Three chained command list jumps
+cmdbuf.jump.trailing	quirk	0/0	-	Register write placed right after a command list jump
+canary.mix	spec	8/0	-	Mix of textures, combiners, blending, depth and stencil

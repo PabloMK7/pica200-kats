@@ -1,0 +1,11 @@
+; Geometry shader stub in fixed mode. libctru configures the mode and the output map from it, and the tests upload the
+; code they assemble
+.gsh particle c8 c0 4
+
+.out o_pos position
+.out o_col color
+
+.entry gmain
+.proc gmain
+	end
+.end

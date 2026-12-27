@@ -1,0 +1,22 @@
+; Scaled attribute, colour = v1 * c0 + c1 with the position from v0 and c2 in every other output
+
+.fvec scale, bias, other
+
+.out o_pos position
+.out o_col color
+.out o_tc0 texcoord0
+.out o_tc12 texcoord1
+.out o_quat normalquat
+.out o_view view
+
+.proc main
+	mov o_pos, v0
+	mov r0, v1
+	mul r0, scale, r0
+	add o_col, bias, r0
+	mov o_tc0, other
+	mov o_tc12, other
+	mov o_quat, other
+	mov o_view, other
+	end
+.end

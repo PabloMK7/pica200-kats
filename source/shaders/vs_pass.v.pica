@@ -1,0 +1,18 @@
+; Pass-through, every attribute goes to one output register. gpu.c sets the output map
+
+.out o_pos position
+.out o_col color
+.out o_tc0 texcoord0
+.out o_tc12 texcoord1
+.out o_quat normalquat
+.out o_view view
+
+.proc main
+	mov o_pos, v0
+	mov o_col, v1
+	mov o_tc0, v2
+	mov o_tc12, v3
+	mov o_quat, v4
+	mov o_view, v5
+	end
+.end

@@ -1,0 +1,112 @@
+# Tests whose target holds values. Columns are the test id, the set in inputs.tsv, the scale and offset that turn a value into
+# 16 bits, and the operands the test reads, t1 to t3 from temporary registers or i1 to i3 from the input ones (tables.py)
+vs.encode.general	general	4096	32768	i1
+vs.encode.special	special	4096	32768	i1
+vs.op.add.general	general	4096	32768	t1 t2
+vs.op.add.special	special	4096	32768	t1 t2
+# Products and dot products of the general inputs stay within 64
+vs.op.mul.general	general	512	32768	t1 t2
+vs.op.mul.special	special	4096	32768	t1 t2
+vs.op.dp3.general	general	512	32768	t1 t2
+vs.op.dp3.special	special	4096	32768	t1 t2
+vs.op.dp4.general	general	512	32768	t1 t2
+vs.op.dp4.special	special	4096	32768	t1 t2
+vs.op.dph.general	general	512	32768	t1 t2
+vs.op.dph.special	special	4096	32768	t1 t2
+vs.op.dphi.general	general	512	32768	t1 t2
+vs.op.dphi.special	special	4096	32768	t1 t2
+vs.op.dst.general	general	512	32768	t1 t2
+vs.op.dst.special	special	4096	32768	t1 t2
+vs.op.dsti.general	general	512	32768	t1 t2
+vs.op.dsti.special	special	4096	32768	t1 t2
+vs.op.sge.general	general	4096	32768	t1 t2
+vs.op.sge.special	special	4096	32768	t1 t2
+vs.op.sgei.general	general	4096	32768	t1 t2
+vs.op.sgei.special	special	4096	32768	t1 t2
+vs.op.slt.general	general	4096	32768	t1 t2
+vs.op.slt.special	special	4096	32768	t1 t2
+vs.op.slti.general	general	4096	32768	t1 t2
+vs.op.slti.special	special	4096	32768	t1 t2
+vs.op.max.general	general	4096	32768	t1 t2
+vs.op.max.special	special	4096	32768	t1 t2
+vs.op.min.general	general	4096	32768	t1 t2
+vs.op.min.special	special	4096	32768	t1 t2
+vs.op.mad.general	general	512	32768	t1 t2 t3
+vs.op.mad.special	special	4096	32768	t1 t2 t3
+vs.op.madi.general	general	512	32768	t1 t2 t3
+vs.op.flr.general	general	4096	32768	t1
+vs.op.flr.special	special	4096	32768	t1
+vs.op.litp.general	general	4096	32768	t1
+vs.op.litp.special	special	4096	32768	t1
+vs.op.rcp.positive	positive	4096	0	t1
+vs.op.rcp.general	general	64	32768	t1
+vs.op.rcp.special	special	4096	32768	t1
+vs.op.rsq.positive	positive	16384	0	t1
+vs.op.rsq.special	special	4096	32768	t1
+vs.op.ex2.range	exponent	8192	0	t1
+vs.op.ex2.special	special	4096	32768	t1
+vs.op.lg2.positive	positive	8192	32768	t1
+vs.op.lg2.special	special	256	32768	t1
+vs.modifier.swizzle_src1	general	4096	32768	t1 t2
+vs.modifier.swizzle_src2	general	512	32768	t1 t2
+vs.modifier.negate_src1	general	4096	32768	t1 t2
+vs.modifier.negate_src2	general	512	32768	t1 t2
+vs.modifier.mad_negate_src3	general	512	32768	t1 t2 t3
+vs.modifier.mad_swizzles	general	512	32768	t1 t2 t3
+vs.modifier.mask_xz	general	512	32768	t1 t2 t3
+vs.modifier.mask_w	general	512	32768	t1 t2 t3
+vs.modifier.mask_yzw	general	512	32768	t1 t2 t3
+vs.modifier.swizzle_repeat	general	512	32768	t1 t2
+vs.input.add_i1_i2	general	4096	32768	i1 i2
+vs.input.add_i2_i1	general	4096	32768	i1 i2
+vs.input.mad_i1_i2_i3	general	512	32768	i1 i2 i3
+vs.input.mad_i1_i3_i1	general	512	32768	i1 i3
+vs.input.add_i1_i1	general	4096	32768	i1
+vs.input.add_i1_i2_nops	general	4096	32768	i1 i2
+vs.hazard.mul_add	general	64	32768	t1 t2
+vs.hazard.dp4_mul	general	64	32768	t1 t2 t3
+vs.hazard.rcp_mul	general	64	32768	t1 t2
+vs.hazard.ex2_add	general	64	32768	t1 t3
+vs.hazard.mask_read	general	64	32768	t1 t2
+vs.hazard.mul_add_nops	general	64	32768	t1 t2
+vs.hazard.dp4_mul_nops	general	64	32768	t1 t2 t3
+vs.hazard.rcp_mul_nops	general	64	32768	t1 t2
+vs.hazard.ex2_add_nops	general	64	32768	t1 t3
+vs.hazard.mask_read_nops	general	64	32768	t1 t2
+vs.uniform.src1	general	1024	32768	t1
+vs.uniform.src2_inverted	general	4096	32768	t1
+vs.uniform.mad_src2	general	256	32768	t1 t2
+vs.uniform.madi_src3	general	512	32768	t1 t2
+vs.uniform.c95	general	4096	32768	t1
+vs.relative.a0	mova	4096	32768	t1
+vs.relative.inverted	mova	4096	32768	t1
+vs.relative.mova_x_only	mova	4096	32768	t1
+vs.cmp.eq	cmp	4096	32768	t1 t2
+vs.cmp.ne	cmp	4096	32768	t1 t2
+vs.cmp.lt	cmp	4096	32768	t1 t2
+vs.cmp.le	cmp	4096	32768	t1 t2
+vs.cmp.gt	cmp	4096	32768	t1 t2
+vs.cmp.ge	cmp	4096	32768	t1 t2
+vs.cmp.unk6	cmp	4096	32768	t1 t2
+vs.cmp.unk7	cmp	4096	32768	t1 t2
+vs.cmp.mixed_lt_eq	cmp	4096	32768	t1 t2
+vs.cmp.mixed_ge_ne	cmp	4096	32768	t1 t2
+vs.flow.ifu_true	flow	256	4096	-
+vs.flow.ifu_false	flow	256	4096	-
+vs.flow.ifu_else	flow	256	4096	-
+vs.flow.ifu_nested	flow	256	4096	-
+vs.flow.ifc_else	flow	256	4096	t1 t2
+vs.flow.call	flow	256	4096	-
+vs.flow.callu	flow	256	4096	-
+vs.flow.callc	flow	256	4096	t1 t2
+vs.flow.call_nested	flow	256	4096	-
+vs.flow.jmpu	flow	256	4096	-
+vs.flow.jmpu_not	flow	256	4096	-
+vs.flow.jmpc	flow	256	4096	t1 t2
+vs.flow.loop	flow	256	4096	t1
+vs.flow.loop_al	flow	256	4096	-
+vs.flow.loop_zero	flow	256	4096	t1
+vs.flow.loop_nested	flow	256	4096	-
+vs.flow.breakc	flow	256	4096	t1
+vs.flow.break_in_if	flow	256	4096	t1
+vs.flow.loop_256	flow	256	4096	-

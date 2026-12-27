@@ -1,0 +1,11 @@
+; Vertex shader in front of the geometry shader tests, which passes on the position and the colour
+
+.out o_pos dummy
+.out o_col dummy
+
+.entry vmain
+.proc vmain
+	mov o_pos, v0
+	mov o_col, v1
+	end
+.end
