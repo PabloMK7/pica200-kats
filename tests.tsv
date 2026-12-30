@@ -162,20 +162,20 @@ raster.earlydepth.enable.test1_only	quirk	2/0	-	Early depth test less with only 
 raster.earlydepth.enable.test2_only	quirk	2/0	-	Early depth test less with only TEST2 enabled
 raster.earlydepth.draws.disabled	spec	2/0	-	Early depth test disabled, a red quad, a green one, then blue ones
 raster.earlydepth.draws.disabled_corner	spec	2/0	-	Early depth test disabled, a red corner, a green full quad, then blue ones
-raster.earlydepth.draws.near_then_far	spec	2/0	-	Early depth test of a red near quad, a green far one, then blue ones between
-raster.earlydepth.draws.corner_then_full	spec	2/0	-	Early depth test of a red near corner, a green far full quad, then blue ones between
-raster.earlydepth.draws.far_then_near	spec	2/0	-	Early depth test of a red far quad, a green near one, then blue ones between
-raster.earlydepth.draws.clear_between	spec	2/0	-	Early depth cleared between a red near quad and a green far one
-raster.earlydepth.draws.ge_far_then_near	spec	2/0	-	Early depth test greater or equal, a red far quad, then a green near one
-raster.earlydepth.draws.ge_near_then_far	spec	2/0	-	Early depth test greater or equal, a red near quad, then a green far one
+raster.earlydepth.draws.near_then_far	quirk	2/0	-	Early depth test of a red near quad, a green far one, then blue ones between
+raster.earlydepth.draws.corner_then_full	quirk	2/0	-	Early depth test of a red near corner, a green far full quad, then blue ones between
+raster.earlydepth.draws.far_then_near	quirk	2/0	-	Early depth test of a red far quad, a green near one, then blue ones between
+raster.earlydepth.draws.clear_between	quirk	2/0	-	Early depth cleared between a red near quad and a green far one
+raster.earlydepth.draws.ge_far_then_near	quirk	2/0	-	Early depth test greater or equal, a red far quad, then a green near one
+raster.earlydepth.draws.ge_near_then_far	quirk	2/0	-	Early depth test greater or equal, a red near quad, then a green far one
 #				Its clear is lost, or not, by the speed of the CPU
 raster.earlydepth.draws.off_first	illdef	2/0	ub	Early depth test off for the red near quad, on for the green far one
 raster.earlydepth.draws.off_first_test1_kept	quirk	2/0	-	Early depth test off for the red near quad with only TEST2, on for the green far one
-raster.earlydepth.draws.off_first_reclear	spec	2/0	-	Early depth test off for the red near quad, on and cleared again for the green far one
-raster.earlydepth.draws.nowrite_first	spec	2/0	-	Early depth test with depth writes off for the red near quad
-raster.earlydepth.draws.gradient_first	spec	2/0	-	Early depth test of a red quad with a depth gradient, then a green flat one
-raster.earlydepth.draws.one_draw	spec	2/0	-	Early depth test of a red near quad and a green far one in a single draw
-raster.earlydepth.draws.nearer_second	spec	2/0	-	Early depth test of a red near quad, then a green nearer one
+raster.earlydepth.draws.off_first_reclear	quirk	2/0	-	Early depth test off for the red near quad, on and cleared again for the green far one
+raster.earlydepth.draws.nowrite_first	quirk	2/0	-	Early depth test with depth writes off for the red near quad
+raster.earlydepth.draws.gradient_first	quirk	2/0	-	Early depth test of a red quad with a depth gradient, then a green flat one
+raster.earlydepth.draws.one_draw	quirk	2/0	-	Early depth test of a red near quad and a green far one in a single draw
+raster.earlydepth.draws.nearer_second	quirk	2/0	-	Early depth test of a red near quad, then a green nearer one
 raster.earlydepth.clear.disabled	spec	2/0	-	Early depth test disabled, the quads of the early depth clears
 raster.earlydepth.clear.test_off	quirk	2/0	-	Early depth clears while the early depth test is off
 raster.earlydepth.clear.test_on	spec	2/0	-	Early depth clears while the early depth test is on
@@ -188,14 +188,14 @@ raster.earlydepth.grain.disabled_sizes	spec	2/0	-	Early depth test disabled, row
 raster.earlydepth.grain.disabled_vertical_sizes	spec	2/0	-	Early depth test disabled, columns of quads of 2 to 16 pixels, vertical gradient
 raster.earlydepth.grain.disabled_triangles	spec	2/0	-	Early depth test disabled, a green and a red triangle per quad
 raster.earlydepth.grain.disabled_two_flat	spec	2/0	-	Early depth test disabled, near and far quads meeting inside a tile
-raster.earlydepth.grain.sizes_ge	spec	2/0	-	Early depth test greater or equal, rows of quads of 2, 4, 8 and 16 pixels over a gradient
-raster.earlydepth.grain.sizes_lt	spec	2/0	-	Early depth test less, rows of quads of 2, 4, 8 and 16 pixels over a gradient
-raster.earlydepth.grain.vertical_sizes_ge	spec	2/0	-	Early depth test greater or equal, columns of quads of 2 to 16 pixels, vertical gradient
-raster.earlydepth.grain.vertical_sizes_lt	spec	2/0	-	Early depth test less, columns of quads of 2 to 16 pixels, vertical gradient
-raster.earlydepth.grain.triangles_ge	spec	2/0	-	Early depth test greater or equal, per quad a green triangle fails and a red one passes
-raster.earlydepth.grain.triangles_lt	spec	2/0	-	Early depth test less, per quad a green triangle fails and a red one passes
-raster.earlydepth.grain.two_flat_lt	spec	2/0	-	Early depth test less, near and far quads meeting inside a tile, one draw
-raster.earlydepth.grain.two_flat_lt_draws	spec	2/0	-	Early depth test less, near and far quads meeting inside a tile, two draws
+raster.earlydepth.grain.sizes_ge	quirk	2/0	-	Early depth test greater or equal, rows of quads of 2, 4, 8 and 16 pixels over a gradient
+raster.earlydepth.grain.sizes_lt	quirk	2/0	-	Early depth test less, rows of quads of 2, 4, 8 and 16 pixels over a gradient
+raster.earlydepth.grain.vertical_sizes_ge	quirk	2/0	-	Early depth test greater or equal, columns of quads of 2 to 16 pixels, vertical gradient
+raster.earlydepth.grain.vertical_sizes_lt	quirk	2/0	-	Early depth test less, columns of quads of 2 to 16 pixels, vertical gradient
+raster.earlydepth.grain.triangles_ge	quirk	2/0	-	Early depth test greater or equal, per quad a green triangle fails and a red one passes
+raster.earlydepth.grain.triangles_lt	quirk	2/0	-	Early depth test less, per quad a green triangle fails and a red one passes
+raster.earlydepth.grain.two_flat_lt	quirk	2/0	-	Early depth test less, near and far quads meeting inside a tile, one draw
+raster.earlydepth.grain.two_flat_lt_draws	quirk	2/0	-	Early depth test less, near and far quads meeting inside a tile, two draws
 raster.earlydepth.update.disabled	spec	2/0	-	Early depth test disabled, left quad, right quad, then full quad
 raster.earlydepth.update.disabled_lower_right	spec	2/0	-	Early depth test disabled, lower right triangle of the full quad last
 raster.earlydepth.update.disabled_upper_left	spec	2/0	-	Early depth test disabled, upper left triangle of the full quad last
@@ -533,6 +533,8 @@ vs.op.flr.general	spec	2/0	-	Floor (FLR), floor(t1), ordinary values
 vs.op.flr.special	spec	2/0	-	Floor (FLR), floor(t1), NaN, inf and extreme values
 vs.op.litp.general	spec	2/0	-	Lighting (LITP), (max(t1.x, 0), t1.y, 0, max(t1.w, 0)), ordinary values
 vs.op.litp.special	spec	2/0	-	Lighting (LITP), (max(t1.x, 0), t1.y, 0, max(t1.w, 0)), NaN, inf and extreme values
+vs.op.litp.flags	spec	2/0	-	Conditional codes of LITP, a = t1.x > 0, b = !(t1.w <= 0), gives a, b, a || b, a && b
+vs.op.litp.limit	spec	2/0	-	Limit of LITP, y = t1.y clamped to +-127.996, gives y / 16, y - 127, y + 127, 0
 vs.op.rcp.positive	spec	16/0	-	Reciprocal (RCP), 1 / t1, positive values
 vs.op.rcp.general	spec	16/0	-	Reciprocal (RCP), 1 / t1, ordinary values
 vs.op.rcp.special	spec	16/0	-	Reciprocal (RCP), 1 / t1, NaN, inf and extreme values
@@ -582,6 +584,8 @@ vs.uniform.past_c95	quirk	2/0	-	Every float uniform after a transfer that goes p
 vs.relative.a0	spec	0/0	-	Relative uniforms (MOVA), a0 = t1.xy, o = u[10 + a0.x], o.zw += u[2 + a0.y].zw * 0.25
 vs.relative.inverted	spec	0/0	-	Relative uniform, inverted (DPHI), as relative.a0, then o.w = t1.xyz1 . u[4 + a0.x]
 vs.relative.mova_x_only	illdef	0/0	-	Relative uniforms (MOVA), a0 = u48.xy, a0.x = t1.x, then as relative.a0, a0.y stays -1
+vs.relative.past_c95	quirk	2/0	-	Relative uniforms (MOVA), u64 to u127 from the bottom left, a NaN in white
+vs.relative.al_range	quirk	2/0	-	Uniforms at u[32 + aL] with aL from 0 to 255, a NaN in white
 vs.cmp.eq	spec	0/0	-	Compare (CMP), a = t1.x == t2.x, b = t1.y == t2.y, gives a, b, a || b, a && b
 vs.cmp.ne	spec	0/0	-	Compare (CMP), a = t1.x != t2.x, b = t1.y != t2.y, gives a, b, a || b, a && b
 vs.cmp.lt	spec	0/0	-	Compare (CMP), a = t1.x < t2.x, b = t1.y < t2.y, gives a, b, a || b, a && b
@@ -612,6 +616,17 @@ vs.flow.breakc	spec	0/0	-	Break on CMP (BREAKC), 256 times { x += 1, break if x 
 vs.flow.break_in_if	spec	0/0	-	Break inside an IFC (BREAK), 256 times { x += 1, if x >= t1.x { break }, y += 1 }
 vs.flow.loop_256	spec	0/0	-	Loop (LOOP), 256 times { x += 0.25 }, longest loop
 vs.flow.entry_offset	spec	2/0	-	Program entry point after another program
+#				The bars of vs.break count how often a part runs, red the loop, green the way out, blue after the break, yellow what should not run
+vs.break.condition_false	quirk	0/0	-	BREAKC after a loop, condition false, goes on, red 4, green 1
+vs.break.in_call	spec	0/0	-	BREAK in a subroutine leaves the loop of its caller, red 1, green 1
+vs.break.breakc_in_call	spec	0/0	-	BREAKC in a subroutine leaves the loop in iteration 3, red 3, green 1, blue 2
+vs.break.call_again	spec	0/0	-	Subroutine called again after its BREAKC left a loop, red 1, green 1, blue 1
+vs.break.call_overflow	quirk	0/0	-	Subroutine called again after its BREAKC left 6 loops, red 6, green 1, blue 1
+vs.break.call_nested	quirk	0/0	-	BREAK two CALL deep, the outer one runs past its end instead of returning, red 1, yellow 1
+vs.break.through_call_end	quirk	0/0	-	Running through a CALL left by BREAKC jumps back to it, red 1, green 2, blue 2, yellow 1
+vs.break.if_nested	quirk	0/0	-	BREAK two IFC deep, the else of the outer one runs too, red 1, green 1, yellow 1
+vs.break.no_loop	illdef	0/0	ub	BREAK after a loop, with none to leave, hangs unless an earlier draw left something
+vs.break.breakc_no_loop	illdef	0/0	ub	BREAKC after a loop, condition true, with none to leave, hangs as no_loop does
 vs.outmap.gap	spec	2/0	-	Disabled output register between position and colour
 vs.outmap.split_color	spec	2/0	-	Colour split over two output registers
 #				Unmapped semantics keep what an earlier draw left
@@ -683,6 +698,7 @@ gs.loop.i0	spec	2/8	-	Geometry shader loop on integer uniform 0 that emits a tri
 gs.loop.i1	spec	2/8	-	Geometry shader loop on integer uniform 1 that emits a triangle in cells 1, 3 and 5 of 8
 gs.loop.i2	spec	2/8	-	Geometry shader loop on integer uniform 2 that emits a triangle in cells 0, 2, 4 and 6 of 8
 gs.loop.i3	spec	2/8	-	Geometry shader loop on integer uniform 3 that emits a triangle in cells 3 to 7 of 8
+gs.uniform.past_c95	quirk	2/0	-	Geometry shader relative uniforms, u64 to u127 from the bottom left, a NaN in white
 #				Azahar asserts on the undefined geometry stage and primitive modes
 gs.mode.stage1	quirk	2/8	crash_emu	Undefined geometry stage mode 1 with a geometry shader set up
 gs.mode.primitive3	quirk	2/8	crash_emu	Undefined geometry shader primitive mode 3
@@ -787,8 +803,7 @@ tex.unit.params.1	spec	0/0	-	Unit 1 with a wrap, border and minimum level unlike
 tex.unit.params.2	spec	0/0	-	Unit 2 with a wrap, border and minimum level unlike unit 0
 tex.mix4.safe.l4_a4.aa	spec	2/0	-	4-bit textures together, L4 and A4 in VRAM bank A
 tex.mix4.safe.l4_rgba8.ab	spec	2/0	-	4-bit texture with a wider one, L4 and RGBA8 in different VRAM banks
-#				Azahar's software renderer can crash with one texture in VRAM and the other in FCRAM
-tex.mix4.safe.l4_rgba8.af	spec	2/0	crash_emu	4-bit texture with a wider one, L4 in VRAM, RGBA8 in FCRAM
+tex.mix4.safe.l4_rgba8.af	spec	2/0	-	4-bit texture with a wider one, L4 in VRAM, RGBA8 in FCRAM
 tex.mix4.safe.l4_rgba8.ff	spec	2/0	-	4-bit texture with a wider one, L4 and RGBA8 in FCRAM
 #				The corruption can carry over to later tests
 tex.mix4.corrupt.l4_rgba8.aa	illdef	2/0	reset_after	4-bit texture corruption, L4 and RGBA8 in VRAM bank A
@@ -910,9 +925,9 @@ tex.mip_format.la4	spec	2/8	-	LA4 mipmap levels 1 and 2
 tex.mip_format.l4	spec	2/8	-	L4 mipmap levels 1 and 2
 tex.mip_format.etc1	spec	2/8	-	ETC1 mipmap levels 1 and 2
 tex.mip_format.etc1a4	spec	2/8	-	ETC1A4 mipmap levels 1 and 2
-#				Azahar's software renderer reads outside the texture with a side of 0
+#				Azahar's software renderer reads outside the texture with a width of 0
 tex.size.w0	quirk	0/0	crash_emu	Unsupported texture size 0x16
-tex.size.h0	quirk	0/0	crash_emu	Unsupported texture size 16x0
+tex.size.h0	quirk	0/0	-	Unsupported texture size 16x0
 tex.size.w12	quirk	0/0	-	Unsupported texture size 12x16
 tex.size.h12	quirk	0/0	-	Unsupported texture size 16x12
 tex.size.w24_h24	quirk	0/0	-	Unsupported texture size 24x24
@@ -1377,11 +1392,11 @@ proctex.filter.nearest_mip_nearest	spec	2/8	-	Procedural texture filter nearest 
 proctex.filter.linear_mip_nearest	spec	2/8	-	Procedural texture filter linear with nearest mipmap
 proctex.filter.nearest_mip_linear	spec	2/8	-	Procedural texture filter nearest with linear mipmap
 proctex.filter.linear_mip_linear	spec	2/8	-	Procedural texture filter linear with linear mipmap
-#				Azahar's Vulkan renderer generates an invalid shader for the undefined filters and for a filter with separate alpha
+#				Azahar's Vulkan renderer generates an invalid shader for the undefined filters
 proctex.filter.mode6	quirk	2/8	crash_emu	Undefined procedural texture filter 6
 proctex.filter.mode7	quirk	2/8	crash_emu	Undefined procedural texture filter 7
-proctex.filter.alpha_nearest_mip_linear	spec	2/8	crash_emu	Procedural texture filter nearest with linear mipmap, with u as the alpha
-proctex.filter.alpha_linear_mip_linear	spec	2/8	crash_emu	Procedural texture filter linear with linear mipmap, with u as the alpha
+proctex.filter.alpha_nearest_mip_linear	spec	2/8	-	Procedural texture filter nearest with linear mipmap, with u as the alpha
+proctex.filter.alpha_linear_mip_linear	spec	2/8	-	Procedural texture filter linear with linear mipmap, with u as the alpha
 proctex.lut.offset64_width64	spec	2/8	-	Procedural texture colour LUT at offset 64 and width 64
 proctex.lut.offset200_width32	spec	2/8	-	Procedural texture colour LUT at offset 200 and width 32
 proctex.lut.offset128_width128	spec	2/8	-	Procedural texture colour LUT at offset 128 and width 128

@@ -38,6 +38,8 @@ vs.op.flr.general	general	4096	32768	t1
 vs.op.flr.special	special	4096	32768	t1
 vs.op.litp.general	general	4096	32768	t1
 vs.op.litp.special	special	4096	32768	t1
+vs.op.litp.flags	litp_flags	4096	32768	t1
+vs.op.litp.limit	litp_limit	4096	32768	t1
 vs.op.rcp.positive	positive	4096	0	t1
 vs.op.rcp.general	general	64	32768	t1
 vs.op.rcp.special	special	4096	32768	t1

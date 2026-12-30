@@ -58,6 +58,9 @@ void vs_patch(vsasm* a, u32 at, u32 dst, u32 num);
 // Shorthands with the identity swizzles
 void vs_mov(vsasm* a, u32 dst, const char* mask, u32 src, const char* sw);
 void vs_op2(vsasm* a, u32 op, u32 dst, const char* mask, u32 src1, const char* sw1, u32 src2, const char* sw2);
+// The colour of any value, dst = 1 where src is a NaN and src / 2 clamped to 0-0.75 elsewhere. dst and the two temporaries
+// after it are written, and consts is a temporary with (0, 0.5, 0.75, 1)
+void vs_nan_colour(vsasm* a, u32 dst, u32 src, u32 consts);
 
 static inline u32 vs_here(const vsasm* a)
 {

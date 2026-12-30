@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#define KAT_VERSION "v1.0.0"
+#define KAT_VERSION "v1.0.1"
 
 // Registers libctru names wrongly (PROCTEX4 and 5) or not at all
 #define REG_CLIPPLANE_ENABLE 0x047

@@ -105,7 +105,7 @@ This is not the same as passing or failing:
 `UNEXPECTED=0` therefore means that nothing changed, not that the emulator is perfect. The number of `FAIL` tells how far it is from the console.
 
 The stored result types are for the default options of the tool and the most accurate settings of each renderer. Other settings, or another graphics
-driver, can give unexpected results. [Finding regressions](#finding-regressions) explains what to do then.
+driver, can give unexpected results. On Vulkan, turn off **Fast precision** in Azahar's graphics settings, which is on by default. [Finding regressions](#finding-regressions) explains what to do then.
 
 ### Numbers
 

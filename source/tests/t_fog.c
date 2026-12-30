@@ -75,12 +75,21 @@ static void depth_quad(kat_ctx* c, float w1)
 	kat_draw_arrays(c, GPU_TRIANGLES, first, 6);
 }
 
+// Sets the fog mode and the flip bit with the framebuffer cache emptied first, so that the switch does not reach
+// earlier draws. The fog tests turn the fog off this way too, before the next test starts
+static void fog_switch(u32 mode)
+{
+	reg(GPUREG_FRAMEBUFFER_FLUSH, 1);
+	reg(GPUREG_FRAMEBUFFER_INVALIDATE, 1);
+	regm(GPUREG_TEXENV_UPDATE_BUFFER, 0x5, mode);
+}
+
 // p 0 plain, 1 flipped, 2 curve LUT entries, 3 w-buffer with perspective, 4 depth scale and offset, 5 fog mode
 // with an all-zero LUT (fog colour only), 6 as 2 with the LUT written through the eight data ports, 7 random raw
 // entries (every bit pattern, differences unlike the step to the next entry)
 static void t_fog(kat_ctx* c, int p)
 {
-	regm(GPUREG_TEXENV_UPDATE_BUFFER, 0x5, 5 | (p == 1 ? BIT(16) : 0));
+	fog_switch(5 | (p == 1 ? BIT(16) : 0));
 	reg(REG_FOG_COLOR, 0x2080C0);
 	if (p == 5)
 	{
@@ -98,6 +107,7 @@ static void t_fog(kat_ctx* c, int p)
 		reg(GPUREG_DEPTHMAP_OFFSET, f32tof24(0.3f));
 	}
 	depth_quad(c, p == 3 ? 3.0f : 1.0f);
+	fog_switch(0);
 }
 
 // Linear fog, fog mode 1 on 3dbrew. f = clamp(slope * depth + offset, 0, 1) on the depth map's output, RGB = f * colour
@@ -111,7 +121,7 @@ static u32 fog_fixed(float v)
 
 static void t_fog_linear(kat_ctx* c, int p)
 {
-	regm(GPUREG_TEXENV_UPDATE_BUFFER, 0x5, 1 | (p == 1 ? BIT(16) : 0));
+	fog_switch(1 | (p == 1 ? BIT(16) : 0));
 	reg(REG_FOG_COLOR, 0x2080C0);
 	fog_lut(p == 4 ? FOG_CURVE : FOG_SMOOTH, false);
 	const float slope = p == 2 ? 3.0f : p == 3 ? -0.5f : -1.0f, offset = p == 2 ? -1.0f : p == 3 ? 1.2f : 1.0f;
@@ -125,6 +135,7 @@ static void t_fog_linear(kat_ctx* c, int p)
 		reg(GPUREG_DEPTHMAP_OFFSET, f32tof24(0.3f));
 	}
 	depth_quad(c, p == 3 ? 3.0f : 1.0f);
+	fog_switch(0);
 }
 
 // Accumulation. The depth buffer holds 0.375, and three overlapping triangles reach in front of it and behind it with

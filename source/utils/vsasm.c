@@ -131,3 +131,17 @@ void vs_op2(vsasm* a, u32 op, u32 dst, const char* mask, u32 src1, const char* s
 {
 	vs_alu(a, op, dst, src1, src2, IDX_NONE, vs_desc(a, mask, sw1, sw2, NULL));
 }
+
+void vs_nan_colour(vsasm* a, u32 dst, u32 src, u32 consts)
+{
+	// max gives its second source for a NaN
+	vs_op2(a, OP_MUL, dst, NULL, src, NULL, consts, "yyyy");
+	vs_op2(a, OP_MAX, dst, NULL, dst, NULL, consts, "xxxx");
+	vs_op2(a, OP_MIN, dst, NULL, dst, NULL, consts, "zzzz");
+	// Only a NaN is neither >= 0 nor < 0
+	vs_op2(a, OP_SGE, dst + 1, NULL, src, NULL, consts, "xxxx");
+	vs_op2(a, OP_SLT, dst + 2, NULL, src, NULL, consts, "xxxx");
+	vs_op2(a, OP_ADD, dst + 1, NULL, dst + 1, NULL, dst + 2, NULL);
+	vs_op2(a, OP_ADD, dst + 1, NULL, consts, "wwww", dst + 1, "-xyzw");
+	vs_op2(a, OP_ADD, dst, NULL, dst, NULL, dst + 1, NULL);
+}

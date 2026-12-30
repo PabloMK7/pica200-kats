@@ -211,6 +211,38 @@ static void t_loop(kat_ctx* c, int p)
 	kat_draw_arrays(c, GPU_GEOMETRY_PRIM, first, 3);
 }
 
+// vs.relative.past_c95 with the uniforms of the geometry shader. 8x8 cells with c64 to c127, coloured by vs_nan_colour
+static void t_past_end(kat_ctx* c, int p)
+{
+	(void)p;
+	kat_target(c, KAT_RGBA8, KAT_NO_DEPTH, 64, 64, 0, 0);
+	kat_program(c, PROG_GS_POINT);
+	kat_gs_uniform_f(0, 0, 0.5f, 0.75f, 1);
+	for (int i = 64; i < 128; i++)
+		kat_gs_uniform_f(i, 1.5f * (i % 8) / 7, 1.5f * (i / 8 % 8) / 7, 0.8f, 1.5f);
+	static vsasm a;
+	vs_init(&a);
+	vs_alu(&a, OP_MOVA, 0, V(1), 0, IDX_NONE, vs_desc(&a, "xy", NULL, NULL, NULL));
+	vs_mov(&a, R(4), NULL, C(0), NULL);
+	vs_alu(&a, OP_MOV, R(5), C(0), 0, IDX_A0X, vs_desc(&a, NULL, NULL, NULL, NULL));
+	vs_nan_colour(&a, R(0), R(5), R(4));
+	for (int k = 0; k < 3; k++)
+		emit(&a, k, k == 2, false, V(2 * k), R(0));
+	vs_simple(&a, OP_END);
+	kat_gs_upload(&a);
+
+	static const u8 order[6] = { 0, 1, 2, 0, 2, 3 };
+	u32 first;
+	kat_vtx* v = kat_vtx_alloc(c, 6 * 64, &first);
+	for (int i = 0; i < 6 * 64; i++)
+	{
+		const int cell = i / 6, k = order[i % 6];
+		const float index[4] = { 64 + cell, 0, 0, 0 };
+		vtx(&v[i], (cell % 8 + (k == 1 || k == 2)) / 4.0f - 1, (cell / 8 + (k >= 2)) / 4.0f - 1, index);
+	}
+	kat_draw_arrays(c, GPU_GEOMETRY_PRIM, first, 6 * 64);
+}
+
 static void t_mode(kat_ctx* c, int p)
 {
 	stage_mode = p == 0 ? 1 : p == 2 ? 3 : 0;
@@ -313,6 +345,7 @@ void kat_register_gs(void)
 		snprintf(id, sizeof(id), "gs.loop.i%d", i);
 		kat_add(id, t_loop, i);
 	}
+	kat_add("gs.uniform.past_c95", t_past_end, 0);
 	kat_add("gs.mode.stage1", t_mode, 0);
 	kat_add("gs.mode.primitive3", t_mode, 1);
 	kat_add("gs.mode.stage3", t_mode, 2);

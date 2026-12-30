@@ -263,7 +263,7 @@ The platforms are `console`, `software`, `opengl` and `vulkan`. The tool detects
 
 - `software` has the shader JIT off.
 - `opengl` and `vulkan` have hardware shaders with accurate multiplication.
-- `vulkan` uses the SPIR-V shader generator.
+- `vulkan` uses the SPIR-V shader generator, with **Fast precision** (`shaders_fast_precision`) off. Azahar has it on by default.
 
 When a change in Azahar gives a test another status, runs fail until its row is updated:
 
